@@ -750,6 +750,7 @@ h1,h2,h3{break-after:avoid}
           <div class="field"><label for="s_g">Geschosse</label><input id="s_g" type="number" min="1" max="12" step="1"></div>
           <div class="field"><label for="s_n">Wohnungen</label><input id="s_n" type="number" min="1" max="200" step="1"></div>
           <div class="field"><label for="s_fl">Wohnfläche aller Wohnungen, m²</label><input id="s_fl" type="number" min="20" step="10"></div>
+          <div class="field"><label for="s_meine">Meine Wohnung, m²</label><input id="s_meine" type="number" min="10" step="1" placeholder="Durchschnitt"><span class="hint">freiwillig: dann gelten die Werte für Mieter für deine Wohnung</span></div>
           <div class="field"><label for="s_miete">Kaltmiete je m² im Monat</label><input id="s_miete" type="number" min="0" step="0.1"></div>
           <div class="field"><label for="s_wert">Wert des Hauses nach der Sanierung</label><input id="s_wert" type="number" min="0" step="10000"></div>
 
@@ -3105,10 +3106,12 @@ const sEur = x => (Math.round(x) < 0 ? "−" : "") + eur(Math.abs(Math.round(x))
 const sPlus = x => (Math.round(x) > 0 ? "+" : Math.round(x) === 0 ? "±" : "") + sEur(x);
 
 function updateSan() {
-  const v = sanLese(), r = sanRechne(v), N = r.n, M = 12 * N, J = SAN.Jahre;
+  const v = sanLese(), r = sanRechne(v), N = r.n, J = SAN.Jahre;
   const traeger = v.trg === "oel" ? "Heizöl" : "Gas";
   $("s_pg").previousElementSibling.textContent = (v.trg === "oel" ? "Heizölpreis" : "Gaspreis") + " heute, Cent je kWh";
-  const qm = Math.round(r.fl / N), r1 = r.rows[0], r4 = r.rows[Math.min(SAN.TilgFrei, J - 1)];
+  const meine = parseFloat($("s_meine").value), eigen = N > 1 && isFinite(meine) && meine >= 10 && meine < r.fl;
+  const qm = eigen ? Math.round(meine) : Math.round(r.fl / N), r1 = r.rows[0], r4 = r.rows[Math.min(SAN.TilgFrei, J - 1)];
+  const M = eigen ? 12 * r.fl / meine : 12 * N;   // Mieterwerte je Wohnung: Anteil nach Fläche, wie bei Kaltmiete und Heizkosten
   const mean = k => r.sum(k) / J;
   const mH = (mean("wH") - mean("w0")) / M, mR = (mean("wR") - mean("w0")) / M;
   const vH = mean("vH"), vR = mean("vR");
@@ -3199,6 +3202,7 @@ function updateSan() {
 }
 $("sanForm").addEventListener("input", e => {
   const id = (e.target.id || "").replace(/^s_/, "");
+  if (id === "meine") { updateSan(); return; }   // eigene Wohnung ändert nur die Sicht des Mieters
   if (SAN_AUTO.includes(id)) sanHand.add(id);
   if (sanAktiv !== -1) { sanAktiv = -1; sanPresets(); }
   sanSchaetze(); updateSan();
