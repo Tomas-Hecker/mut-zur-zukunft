@@ -16,7 +16,10 @@ R = [
  ('<span class="hint">was ohnehin fällig war, darf nicht auf die Miete</span>', '<span class="hint">heutiges Recht: was ohnehin fällig war, darf nicht auf die Miete; 0 % heißt: der höchste erlaubte Aufschlag; in der Reform pauschal 15 % der Raten und 30 % beim Ablösen</span>'),
   ("vR: umlR - gut + b.vOhne, abl: b.abl };", "vR: umlR - gut + b.vTeil, abl: b.abl };   // die Erhaltung hätte er bei der alten Heizung auch bezahlt"),
   ("Von der Ersparnis, die danach übrig bleibt, darf der Vermieter 30 Jahre lang die Hälfte aufschlagen, die Warmmiete steigt also nicht, solange der Staat seinen Anteil hält.",
-   "Nach dem Umbau auf die Wärmepumpe schlägt der Vermieter einen festen Betrag auf die Miete, so hoch, dass er und der Mieter im Schnitt der ersten 20 Jahre gleich viel gewinnen, höchstens die Ersparnis des Mieters bei der Umstellung; gewinnt er schon ohne Aufschlag mehr, schreibt er ihm die Hälfte des Unterschieds gut. Der Aufschlag steigt höchstens wie die Verbraucherpreise und läuft, solange die zinslosen Kredite laufen, höchstens 50 Jahre."),
+   "Nach dem Umbau auf die Wärmepumpe schlägt der Vermieter einen festen Betrag auf die Miete, so hoch, dass er und der Mieter im Schnitt der ersten 20 Jahre gleich viel gewinnen, höchstens die Ersparnis des Mieters bei der Umstellung; gewinnt er schon ohne Aufschlag mehr, schreibt er ihm die Hälfte des Unterschieds gut. Der Aufschlag steigt höchstens wie die Verbraucherpreise und läuft, solange die zinslosen Kredite laufen, höchstens 50 Jahre; alle 20 Jahre wird er nach derselben Regel neu berechnet."),
+  ('r1.umlR > 0 ? `Aufschlag bleibt gleich, solange die zinslosen Kredite laufen${r.Hn > 0 ? " (bis Jahr " + SAN.LaufH + ")" : r.Tn > 0 ? " (bis Jahr " + r.LT + ")" : ""}` : "kein Aufschlag")',
+   '(r1.umlR > 0 || r1.gut > 0) ? `${r1.umlR > 0 ? "Aufschlag" : "Gutschrift"} wird nach derselben Regel für die nächsten 20 Jahre neu berechnet, solange die zinslosen Kredite laufen${r.Hn > 0 ? " (bis Jahr " + SAN.LaufH + ")" : r.Tn > 0 ? " (bis Jahr " + r.LT + ")" : ""}` : "kein Aufschlag")'),
+  ("Nach dem Umbau auf die Wärmepumpe schlägt der Vermieter einen festen Betrag auf die Miete,", "Nach dem Umbau, ob Wärmepumpe, Dämmung oder beides, schlägt der Vermieter einen festen Betrag auf die Miete,"),
 ]
 for a, b in R:
     assert s.count(a) == 1, a[:60]
