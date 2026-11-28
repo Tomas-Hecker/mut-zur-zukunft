@@ -31,6 +31,9 @@ assert s.count(x) == 1; s = s.replace(x, y)
 x = 'solange die zinslosen Kredite laufen${r.Hn > 0 ? " (bis Jahr " + SAN.LaufH + ")" : r.Tn > 0 ? " (bis Jahr " + r.LT + ")" : ""}`'
 y = 'bis Jahr ${r.ende}`'
 assert s.count(x) == 1; s = s.replace(x, y)
+x = 'wird nach derselben Regel für die nächsten 20 Jahre neu berechnet, bis Jahr ${r.ende}`'
+y = 'wird nach derselben Regel neu berechnet und läuft bis Jahr ${r.ende}`'
+assert s.count(x) == 1; s = s.replace(x, y)
 x = '    jahr, S, U, gleich, q0, ue0, mE0, bk0, bk1, bkR,'
 y = '    jahr, S, U, gleich, q0, ue0, mE0, bk0, bk1, bkR, ende: Math.min(SAN.LaufH, Math.max(Tn > 0 ? LT : 0, Hn > 0 ? SAN.LaufH : 0, bau > 0 ? SAN.LaufB : 0, fen > 0 ? SAN.LaufF : 0)),'
 assert s.count(x) == 1; s = s.replace(x, y)

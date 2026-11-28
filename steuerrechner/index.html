@@ -3143,7 +3143,7 @@ function updateSan() {
     + `<tr class="sum"><td>Warmmiete</td><td>${sEur(r1.w0 / M)}</td><td>${sEur(r1.wH / M)}</td><td>${sEur(r1.wR / M)}</td><td>${sEur(r4.wR / M)}</td></tr>`
     + z("Gegenüber heute ohne Sanierung", "", sPlus((r1.wH - r1.w0) / M), sPlus((r1.wR - r1.w0) / M), sPlus((r4.wR - r4.w0) / M))
     + z(`Gegenüber dem Haus, das mit der Reform bei ${traeger} bleibt`, "", "", sPlus((r1.wR - r.w0R) / M), sPlus((r4.wR - r.w0R) / M))
-    + z("Nach 20 Jahren", "", r.uH > 0 ? "Aufschlag bleibt" : "–", "", (r1.umlR > 0 || r1.gut > 0) ? `${r1.umlR > 0 ? "Aufschlag" : "Gutschrift"} wird nach derselben Regel für die nächsten 20 Jahre neu berechnet, bis Jahr ${r.ende}` : "kein Aufschlag")
+    + z("Nach 20 Jahren", "", r.uH > 0 ? "Aufschlag bleibt" : "–", "", (r1.umlR > 0 || r1.gut > 0) ? `${r1.umlR > 0 ? "Aufschlag" : "Gutschrift"} wird nach derselben Regel neu berechnet und läuft bis Jahr ${r.ende}` : "kein Aufschlag")
     + `</tbody>`;
   // Grafik: was der Mieter im Monat mehr oder weniger zahlt als heute ohne Sanierung, Schnitt der 20 Jahre
   {
