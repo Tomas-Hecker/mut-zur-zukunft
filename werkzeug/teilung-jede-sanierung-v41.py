@@ -10,7 +10,7 @@ s = s[:a] + ('Im vermieteten Haus bekommen Heizkörper, Rohre und Einbau beim Um
   'was zur gleichen Warmmiete fehlt, schreibt er gut. Aufschlag und Gutschrift steigen wie die Rate um 2 % im Jahr, höchstens wie die Verbraucherpreise, laufen, solange die zinslosen Kredite laufen, '
   'mit Dämmung 50 Jahre und mit neuen Fenstern mindestens 40, höchstens 50 Jahre, und werden alle 20 Jahre nach derselben Regel neu berechnet. '
   'Löst der Vermieter den Anteil für Dämmung oder Fenster ab, zählt das mit, höchstens der ursprüngliche Betrag, Dämmung verteilt auf 50 Jahre, Fenster auf 40; '
-  'bis dahin zählt das Geld des Staats bei der Vergleichsmiete als Fremdmittel (§ 558 Abs. 5 BGB), danach zählt der Umbau dort nicht, solange der Aufschlag läuft. ') + s[b:]
+  'bis dahin zählt das Geld des Staats bei der Vergleichsmiete als Fremdmittel (§ 558 Abs. 5 BGB), danach zählt der Umbau dort nicht, solange der Aufschlag läuft. Alle zinslosen Kredite haben eine Rate, die jedes Jahr um 2 % steigt (Anhang B19). ') + s[b:]
 R = [
  # q) FHGebKurz wie i)
  ("Bei Mietwohnungen legt der Vermieter die ganze Tilgung der Technik um, die Umlage endet mit ihr, und von der Ersparnis, die danach übrig bleibt, darf er die Hälfte aufschlagen; für die Bauteile steigt die Miete sonst nicht, solange der Staat seinen Anteil hält.",
