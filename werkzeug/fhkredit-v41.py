@@ -32,4 +32,14 @@ for a, b, n in [
   'Mit dem Saldo der Reform allein wüchse der Kredit für den Übergang in der Arbeitsmappe auf höchstens rund 332 Mrd. € und wäre 2051 getilgt (Blatt Kredit). Im Buch hilft 2028 und 2029 ein Zuschlag für den Start auf die Ausgabensteuer, er bringt rund 33 und 24 Mrd. €, darin je 2,5 Mrd. € für den Zuschuss für Forschung in Firmen, und der Überschuss des übrigen Staates deckt zuerst einen Teil der Lücke und die Zinsen. So wächst der Kredit im mittleren Fall bis 2036 auf rund 324 Mrd. € und ist 2049 getilgt; die Hälfte des Überschusses geht ab 2038 an alle zurück, sobald der Kredit dabei nicht mehr wächst (Kapitel 6).', 1),
 ]:
     rep(a, b, n)
+# Zeile im Register der Werte wie im Buch-Anhang (ann-FHKredit)
+B = 'https://tomas-hecker.github.io/mut-zur-zukunft/buch/stelle.html#'
+zeile = ["FHKredit", "Förderprogramme für Firmen als Kredit statt Zuschuss", "Schätzung", "1,85 Mrd. €",
+ "Wärmenetze (Bau 80 % von 1,9 Mrd. €) 0,8, Effizienz in Betrieben (0,9 Mrd. €) 0,5, Wasserstoff (Anlagen 50 % von 2,9 Mrd. €) 0,3, E-Busse, Nutzfahrzeuge und kommunale Einrichtungen 0,2 und § 35c EStG 0,15 Mrd. €, abzüglich 0,15 Mrd. € erwartetem Ausfall beim Nachrangdarlehen für Stadtwerke; im Buch gerundet rund 1,8 Mrd. €, vorsichtig 1,0, zuversichtlich 2,55. Mit der Regel zur Lücke kostet die Förderung je Programm 30 bis 70 % weniger, bei Wasserstoff 10 bis 35 %. Ab 2029 in den Schritten der übrigen Kürzungen (2029 ein Drittel, 2030 zwei Drittel, ab 2031 ganz), danach real gleich; die Ersparnis geht in die Tilgung. Nicht doppelt gezählt mit der Kürzung bei den Gebäuden. Die neuen Kredite zum Zins des Bundes, rund 9 Mrd. € im Jahr, sind eine Forderung des Staates ohne Zinsverzicht; eigene Schätzung nach den Ansätzen 2027.",
+ [["heute im bundestag 646/2026: Klima- und Transformationsfonds, Entwurf 2027", "https://www.bundestag.de/presse/hib/kurzmeldungen-1205230"],
+  ["Wissenschaftliche Dienste, WD 4-3000-043/26", "https://www.bundestag.de/resource/blob/1201078/WD-4-043-26.pdf"],
+  ["ZfK: Wärmenetzförderung BEW 2027", "https://www.zfk.de/politik/deutschland/waermenetz-foerderung-bew-2027-spuerbar-aufstocken"]],
+ [["Kap. 5", "Was wird aus den Förderprogrammen von heute?", B + "was-wird-aus-den-foerderprogrammen-von-heute"],
+  ["Anhang B20", "Förderung: Kredit oder Zuschuss", B + "anh-B20"]], 1, "", ""]
+rep('["FHEnVerk",', json.dumps(zeile, ensure_ascii=False, separators=(',', ':')) + ',["FHEnVerk",')
 open(P, 'w', encoding='utf-8').write(s); print('ok')
