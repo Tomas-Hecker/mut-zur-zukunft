@@ -21,6 +21,7 @@ rep('+ ketteJ(y) + fhJ(y);', '+ ketteJ(y) + fhJ(y) + dwJ(y);')
 # Texte nach saldo-verlauf-v41.json 02.12. 18:32 UTC und Satzdatei 02.12. (2029 -67,7, 2030 -55,7, ab 2036 Überschuss, 2070 36,9 Mrd. €;
 # Kredit 283 Mrd. € 2035, getilgt 2046, Hälfte ab 2037, schuldenfrei 2092, zuversichtlich 2055, vorsichtig 8,4 Punkte und 2091)
 for a, b, n in [
+ ('fehlen im ersten Jahr rund 61 Mrd.', 'fehlen im ersten Jahr rund 60 Mrd.', 4),
  ('im zweiten rund 69 Mrd.', 'im zweiten rund 68 Mrd.', 3),
  ('im dritten rund 58 Mrd.', 'im dritten rund 56 Mrd.', 2),
  ('ab 2039 bleibt ein Überschuss', 'ab 2036 bleibt ein Überschuss', 4),
