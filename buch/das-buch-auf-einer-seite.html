@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Buch auf einer Seite · Mut zur Zukunft</title>
+<meta name="description" content="Das Buch „Wir können uns die Zukunft leisten“ auf einer Seite: dreißig Menschen stehen für Arbeit, Vermögen und Gesellschafter. Wer heute was zahlt und was sich mit der Reform ändert.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../schriften/schriften.css">
+<style>
+/* VOICE work: ein Merkblatt, das das ganze Buch auf einen Bogen bringt, ehrlich und nachrechenbar
+   IDEA der Steuerbescheid eines ganzen Landes, auf dreißig Menschen verdichtet: zehn für Arbeit, zehn für Vermögen, zehn Gesellschafter
+   PICTURE je Person zwei gestapelte Balken: was sie heute und mit der Reform zahlt, nach Steuerart
+   COLOUR Buchfarben: Tiefgrün #12372a, Papier #fbf8f1, Gold #f2b33d, Minze #9fd8b0, Rostrot für Auszahlungen, Schieferblau für Firmensteuern
+   TYPE Archivo 800 + Source Sans 3 (wie das Buch)
+   LAYOUT grünes Kopfband mit Befund und drei Zahlen; dann fünf Quellen des Geldes, drei Spalten mit je zehn Menschen, Tabellen; Telefon: alles untereinander */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0d1f18);--card:light-dark(#fff,#132a21);--ink:light-dark(#16261f,#eef0e9);--mut:light-dark(#56645c,#a9b8ae);--line:light-dark(#ddd6c6,#2a4337);--brand:light-dark(#12372a,#0a1913);
+--c1:light-dark(#12372a,#cfe9d8);--c2:light-dark(#4f8a6c,#6fb08e);--c3:light-dark(#9fd8b0,#3f7a5e);--c4:light-dark(#f2b33d,#f2b33d);--c5:light-dark(#a8661c,#c98a3a);--c7:light-dark(#3d5a80,#8fb3d9);--neg:light-dark(#c4553a,#e07a5f);--gold:light-dark(#8a5f08,#f2b33d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,4vw,46px);font-weight:800}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+a{color:var(--gold);text-underline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--brand);color:#fbf8f1}
+.top a{color:#f2b33d}
+.top p{max-width:72ch;color:#d6e3da;font-size:17px;margin:0 0 1em}
+.idea{font-size:clamp(19px,2vw,23px)!important;color:#fbf8f1!important;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:2px solid #f2b33d;padding-top:10px}
+.kpi b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;color:#f2b33d;white-space:nowrap}
+.kpi span{color:#d6e3da;font-size:15px}
+.lead{color:var(--mut);max-width:74ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.p{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 11.5em;gap:6px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.who b{font-family:Archivo,sans-serif;font-size:17px}
+.who small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35}
+.bars{display:grid;gap:5px}
+.bar{position:relative;height:16px}
+.bar .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.seg{position:absolute;top:0;height:100%}
+.ag{background:repeating-linear-gradient(135deg,var(--c3) 0 3px,color-mix(in srgb,var(--c3) 40%,transparent) 3px 6px)}
+.neg{background:repeating-linear-gradient(135deg,var(--neg) 0 3px,transparent 3px 6px);border:1px solid var(--neg)}
+.sum{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
+.sum b{font-family:Archivo,sans-serif}
+.up{color:var(--neg)}.dn{color:var(--c2)}
+.totline{font:700 17px Archivo,sans-serif;border-top:2px solid var(--ink);padding-top:10px;margin:0 0 10px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px clamp(24px,3vw,44px);align-items:start}
+.pan .meta{font-size:14px;color:var(--mut);margin:0 0 8px}
+.pan .find{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid var(--c4)}
+.pp{padding:7px 0 8px;border-top:1px solid var(--line)}
+.pw{display:flex;gap:8px;align-items:baseline;font-size:13.5px;color:var(--mut);margin-bottom:3px}
+.pw b{font:700 16px Archivo,sans-serif;color:var(--ink);min-width:1.3em}
+.pb{display:grid;grid-template-columns:3.3em minmax(0,1fr) 8.6em;gap:8px;align-items:center;font-size:13.5px;line-height:1.3}
+.pb .bar{height:12px}
+.pb .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb .lab{color:var(--mut)}
+.pan .tl{font-size:14.5px;border-top:2px solid var(--ink);padding-top:8px;margin:0 0 6px}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--gold);font-size:14.5px;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mut);font-size:13.5px;vertical-align:bottom;white-space:normal}
+td:first-child,th:first-child{text-align:left}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+tr.h td{background:var(--bg);font-weight:700;font-family:Archivo,sans-serif;text-align:left}
+.band:not(.card) tr.h td{background:var(--card)}
+.grp{border-left:2px solid var(--line)}
+.sm table{font-size:13px}.sm th,.sm td{padding:5px 6px}
+.card{background:var(--card)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.lev td{white-space:normal;vertical-align:top}
+.lev td:nth-child(2),.lev td:nth-child(3){white-space:nowrap;width:7em}
+.note{font-size:14px;color:var(--mut);max-width:80ch}
+.dchart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;align-items:end;margin:6px 0 2px}
+.dc{display:grid;grid-template-rows:auto 150px auto;justify-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.dc .area{display:flex;align-items:flex-end;gap:2px;width:100%;height:150px;justify-content:center;border-bottom:1px solid var(--mut)}
+.dst{position:relative;width:52%;display:flex;flex-direction:column-reverse}
+.dst u{position:absolute;left:-3px;right:-3px;height:2px;background:var(--ink)}
+.dm{width:26%;background:var(--c1)}
+.dc .x{color:var(--mut);padding-top:2px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:2px 24px;padding:0;margin:0;list-style:none}
+.path li{padding:8px 0;border-top:1px solid var(--line)}
+.path b{font-family:Archivo,sans-serif;color:var(--gold);margin-right:6px}
+.foot{background:var(--brand);color:#d6e3da}
+.foot h2{color:#fbf8f1}
+.foot .note{color:#d6e3da}.foot a{color:#f2b33d}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.p{grid-template-columns:1fr}.sum{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.lev td:nth-child(2),.lev td:nth-child(3){white-space:normal;width:4.6em}.lev th:nth-child(2),.lev td:nth-child(2){display:none}}
+</style>
+<style>/* Kopf und Fuß der Internetseite */.site-top,.site-foot{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.site-top{background:#12372a;color:#fbf8f1}.site-wrap{max-width:1240px;margin:0 auto}.site-top .site-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;border-bottom:1px solid rgba(251,248,241,.15)}.site-top .logo{height:48px;width:auto;display:block}.site-top nav{display:flex;gap:4px 18px;flex-wrap:wrap}.site-top nav a{color:#fbf8f1;text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent;font-family:system-ui,sans-serif}.site-top nav a:hover,.site-top nav a[aria-current]{border-color:#f2b33d}.site-foot{padding:32px 0 48px;color:var(--mut);font-size:.9rem}.site-foot .site-wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}.site-foot nav{display:flex;gap:18px;flex-wrap:wrap}.site-foot a{color:inherit}@media (max-width:760px){.site-top .logo{height:40px}}</style>
+</head>
+<body>
+<header class="site-top"><div class="site-wrap"><a href="../" aria-label="Zur Startseite"><svg class="logo" viewBox="0 0 360 100" role="img" aria-label="Mut zur Zukunft"><g transform="translate(4,4) scale(0.92)"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="1.6"/><line x1="27.5" y1="51.0" x2="21.4" y2="47.5" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="37.0" y1="41.5" x2="33.5" y2="35.4" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="63.0" y1="41.5" x2="66.5" y2="35.4" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="72.5" y1="51.0" x2="78.6" y2="47.5" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="3.2" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="2.4" stroke-linecap="round"/><line x1="28" y1="71" x2="72" y2="71" stroke="#fbf8f1" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><line x1="38" y1="77" x2="62" y2="77" stroke="#fbf8f1" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/></g><text x="110" y="50" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fbf8f1">MUT ZUR</text><text x="110" y="80" font-family="system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="1.5" fill="#f2b33d">ZUKUNFT</text></svg></a><nav aria-label="Hauptmenü"><a href="../">Start</a><a href="./" aria-current="page">Das Buch</a><a href="../steuerrechner/">Steuerrechner</a><a href="../eauto-rechner/">E-Auto-Rechner</a><a href="../heizungsrechner/">Heizungsrechner</a><a href="../energie-rechner/">Energie-Rechner</a><a href="../balkon-rechner/">Balkon-Rechner</a><a href="../ueber-mich.html">Über mich</a></nav></div></header>
+<header class="band top"><div class="in">
+<h1>Dreißig Menschen, ein Land: Neun von zehn, die arbeiten, zahlen weniger. Wer von Vermögen lebt, zahlt mehr.</h1>
+<p class="idea">Was du verdienst, sparst und investierst, bleibt frei. Steuer zahlst du erst, wenn du Geld für dich ausgibst. Die ersten 1.200&nbsp;€ im Monat bleiben auch dann frei, dazu 600&nbsp;€ für jedes&nbsp;Kind.</p>
+<p>Der Gedanke dahinter: Wer investiert, leistet etwas für alle. Aus Forschung, Bildung, neuer Technik und besseren Abläufen entstehen die Erträge, mit denen wir Löhne, Renten und die Schulden des Alterns bezahlen. Darum bleibt frei, was arbeitet.</p>
+<p>Stell dir vor, ganz Deutschland wären dreißig Menschen: zehn, die von ihrer Arbeit leben, zehn, die von ihrem Vermögen leben, und zehn Gesellschafter großer Betriebe. Jeder steht für ein Zehntel seiner Gruppe. Dafür ist jeder Euro Einkommen und jeder Euro Steuer nach seiner Quelle aufgeteilt und genau einmal gezählt. So siehst du auf einen Blick, wer heute was bezahlt, was sich mit der Reform ändert und wohin das Land wachsen kann.</p>
+<div class="kpis">
+<div class="kpi"><b>72 von 100</b><span>Menschen haben zum Start mehr Geld als ohne Reform, wenn alle so viel einkaufen wie heute. Gegen heute sind es 67 von 100, von den Erwachsenen 64 (<a href="kapitel-6.html#wer-weniger-hat-und-warum">Kapitel 6</a>)</span></div>
+<div class="kpi"><b>2092</b><span>schuldenfrei im mittleren Fall. Ohne Reform stünden die Schulden 2070 bei 330 % der Wirtschaftsleistung (<a href="kapitel-6.html#der-zukunftsplan-so-sinken-die-schulden">Kapitel 6</a>)</span></div>
+<div class="kpi"><b>+9 %</b><span>Wirtschaftsleistung nach rund zwanzig Jahren aus dreizehn Hebeln, rund 4.200 € je Einwohner im Jahr (<a href="anhang-c.html#c13">Anhang C13</a>)</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Woher das Geld heute kommt und woher mit der Reform</h2>
+<p class="lead">Alles, was an Staat und Sozialkassen geht, in Mrd. € im Jahr, geordnet nach der Quelle des Einkommens. Erstes Jahr der Reform, bei gleichem Einkauf wie heute. Oberer Balken: heute. Unterer Balken: mit der Reform. Die Prozentzahl sagt, wie viel von 100 € Einkommen aus dieser Quelle abgegeben wird.</p>
+<div class="legend" id="leg"></div>
+<div id="quellen"></div>
+<p class="totline" id="totline"></p>
+<p class="note" id="qnote"></p>
+</div></section>
+
+<section class="band card"><div class="in">
+<h2>Dreimal zehn Menschen: was jeder im Monat zahlt</h2>
+<p class="lead">€ je Erwachsenem und Monat, dahinter der Anteil am Einkommen aus dieser Quelle. Jede Gruppe hat ihren eigenen Maßstab. Schraffiert links der Linie: was der Staat mit der Reform zusätzlich auszahlt.</p>
+<div class="trio" id="trio"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="grid2"><div>
+<h2>Jede Steuerart, Gruppe für Gruppe</h2>
+<p class="lead">Mrd. € im Jahr. Zeilen und Spalten lassen sich zusammenzählen. Die Zahlen sind einzeln gerundet, darum kann eine Summe um 1 abweichen.</p>
+<div class="scroll"><table id="tab"></table></div>
+</div><div>
+<h2>Was wirklich ausgezahlt wird</h2>
+<p class="lead">Mit der Reform fließen 460 Mrd. € im Jahr zusätzlich an die Menschen. Nur ein Teil davon kommt vom Staat.</p>
+<div class="scroll"><table id="zahl"></table></div>
+<p class="note" id="znote"></p>
+</div></div>
+</div></section>
+
+<section class="band card"><div class="in">
+<h2>Was Wachstum bringt, ohne und mit Reform</h2>
+<p class="lead">Mehr Wirtschaftsleistung nach rund zwanzig Jahren, Schätzungen aus Studien und eigene Schätzungen, keine Garantie. Jeder Hebel führt zur Stelle im Buch.</p>
+<div class="scroll"><table class="lev" id="lev"></table></div>
+<p class="note">Die ersten dreizehn Hebel zusammen bringen rund 11 %. Weil sich manches überschneidet, rechnet das Buch mit rund 9 %. Im vorsichtigen Fall sind es zusammen nur gut 3 %. Im mittleren Fall wächst die Wirtschaft mit Reform bis 2047 um rund 2 % im Jahr, danach um rund 1 %.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was die Schulden für jeden der dreißig bedeuten</h2>
+<p class="lead">Staatsschulden in Tausend € je Erwachsenem. Verteilt nach dem Anteil, den jede Person an Steuern und Beiträgen trägt, und gerechnet, als wäre die Wirtschaft so groß wie heute. Ohne Reform kommen bis 2070 die Kosten des Alterns dazu, die heute schon zugesagt sind. Bezahlen lassen sie sich nur aus Erträgen, für die heute investiert wird.</p>
+<div class="legend" id="legd"></div>
+<div class="trio" id="debt"></div>
+<p class="note" id="debtnote" style="margin-top:14px"></p>
+</div></section>
+
+<section class="band card"><div class="in">
+<h2>Der Weg durch das Buch</h2>
+<ol class="path" id="path"></ol>
+</div></section>
+
+<footer class="band foot"><div class="in">
+<h2>Wie gerechnet wurde</h2>
+<p class="note">Mikrosimulation des Buchs mit rund 46.000 künstlichen Haushalten, geeicht auf die Volkswirtschaftliche Gesamtrechnung 2025, die Steuereinnahmen 2025 und die Vermögensbefragung der Bundesbank 2023 (<a href="anhang-c.html#c3">Anhang C3</a>). Regeln wie im Buch vom 03.12.2026: Freibetrag 1.200 €, Ausgabensteuer 50 %, über 5.000 € im Monat 75 %, Mehrwertsteuer 50 % mit Grundbedarf 0 und 5 %. Der Abbau des Dienstwagenprivilegs ist mit <span id="dw"></span> bei der Arbeit eingerechnet.</p>
+<p class="note"><b>Die Steuern jedes Haushalts kommen genau aus dem Rechenmodell des Buchs, erstes Jahr 2028, mittlerer Fall. Die Aufteilung nach der Quelle des Einkommens ist eine eigene Festlegung, noch nicht im Buch.</b> Jeder Haushalt wird nach seinen Einkommen in Scheiben geteilt: Arbeit (Lohn, Minijob, Gewinn aus selbständiger Arbeit, Besoldung), Vermögen (Zinsen, Dividenden, Mieten), Gesellschafter (Gewinn der Betriebe von Haushalten mit über 1 Mio. € Vermögen, im Modell 7 % vom Wert des Betriebs, halb ausgeschüttet, halb im Betrieb) sowie Renten und Sozialleistungen. Steuern mit klarer Quelle gehen an diese Quelle: Lohnsteuer und Beiträge an die Arbeit, Abgeltungsteuer an das Vermögen. Steuern auf den Einkauf (Mehrwertsteuer, Ausgabensteuer, Krankenkasse) sind nach dem Geld verteilt, das im Haushalt ankommt. Die Erbschaftsteuer ist nach der Art des Vermögens verteilt. Je Erwachsenem heißt: Betrag des Haushalts geteilt durch seine Erwachsenen.</p>
+<p class="note">Steuern der Firmen heute: Das Buch nennt 117,5 Mrd. € Gewerbe- und Körperschaftsteuer mit Soli, rund 30 € je 100 € Gewinn (<a href="kapitel-4.html#was-im-betrieb-arbeitet-bleibt-ganz-frei">Kapitel 4</a>). Mit diesem Satz sind sie den Gesellschaftern zugerechnet, eigene Zuordnung. Die Abgeltungsteuer fällt nur auf die ausgeschüttete Hälfte an, also auf Gewinn, der schon versteuert ist. Probe: Das Modell kommt so auf 55 Mrd. € Abgeltung- und Kapitalertragsteuer, nach den Zahlen des Rechenmodells nimmt der Staat tatsächlich 56 Mrd. € ein. Der Rest steht bei den übrigen Firmen. Abgezogen ist, dass Reiche der Stufe von 75 % ausweichen. Bei gleichem Einkauf brächte die Stufe <span id="s4b"></span> im Jahr, davon sind <span id="ausw"></span> abgezogen, so wie in der Rechnung des Buchs (<a href="anhang-a.html#a8">Anhang A8</a>). Das Buch leitet das in zwei Schritten her: 61 Mrd. € bei einem Satz von zwei Dritteln, der Rest beim Schritt auf 75 % (<a href="anhang-c.html#c10">Anhang C10</a>).</p>
+<p class="note">Schulden: 2,8 Bio. € oder 63 % der Wirtschaftsleistung Ende 2025 (Bundesbank), 2070 ohne Reform 330 %, mit Reform und Zukunftsplan 29 % im mittleren Fall (<a href="kapitel-1.html">Kapitel 1</a>, <a href="kapitel-6.html">Kapitel 6</a>).</p>
+</div></footer>
+
+<script>
+{
+const D={"gruppen":{"A":{"rows":[{"z":1,"erw":4.35,"ek":505.0,"vm":130358.57,"h":[0.06,0.0,49.2,110.35,48.42,0.0,0.0],"r":[38.6,87.05,18.87,0.0,0.0,-0.18],"el":0.0,"voll":615.35,"s":[4.81,8.78,6.89,9.31,1.55]},{"z":2,"erw":4.35,"ek":1615.96,"vm":83447.77,"h":[24.92,0.0,295.01,284.98,135.96,0.0,0.0],"r":[120.77,253.02,33.85,0.0,0.0,-13.88],"el":0.0,"voll":1900.94,"s":[17.12,31.27,24.53,33.16,4.24]},{"z":3,"erw":4.35,"ek":2249.24,"vm":118289.22,"h":[116.9,0.0,421.44,389.94,179.7,0.0,0.0],"r":[403.48,346.71,35.53,0.0,0.0,-36.11],"el":0.0,"voll":2639.18,"s":[25.6,46.76,36.68,49.58,8.07]},{"z":4,"erw":4.35,"ek":2740.09,"vm":144088.08,"h":[213.82,0.0,514.16,467.3,209.62,0.0,0.0],"r":[700.19,408.97,37.38,0.0,0.0,-61.88],"el":0.0,"voll":3207.38,"s":[32.46,59.29,46.52,62.87,11.68]},{"z":5,"erw":4.35,"ek":3186.17,"vm":182330.41,"h":[306.49,0.0,597.27,538.41,235.09,0.0,0.0],"r":[949.01,461.09,39.87,0.0,0.0,-76.67],"el":0.0,"voll":3724.58,"s":[38.75,70.79,55.53,75.06,14.78]},{"z":6,"erw":4.35,"ek":3657.86,"vm":212080.23,"h":[412.99,0.0,676.32,606.33,262.88,0.0,0.0],"r":[1240.04,518.21,44.93,0.0,0.0,-111.41],"el":0.0,"voll":4264.19,"s":[45.25,82.66,64.85,87.65,18.21]},{"z":7,"erw":4.35,"ek":4203.78,"vm":269775.87,"h":[543.84,0.0,771.04,676.74,292.44,0.0,0.0],"r":[1549.16,578.76,45.0,0.0,0.0,-127.42],"el":0.0,"voll":4880.52,"s":[52.77,96.4,75.62,102.22,22.02]},{"z":8,"erw":4.35,"ek":4870.33,"vm":311902.95,"h":[716.36,0.0,868.9,749.78,327.81,0.0,0.0],"r":[1918.29,651.38,49.93,0.0,0.0,-128.52],"el":0.0,"voll":5620.11,"s":[61.52,112.39,88.17,119.17,26.82]},{"z":9,"erw":4.35,"ek":5949.27,"vm":438965.73,"h":[1039.54,0.0,991.74,847.1,382.51,0.0,0.0],"r":[2489.06,763.56,72.36,0.0,0.0,-139.31],"el":0.0,"voll":6796.37,"s":[75.34,137.63,107.97,145.93,34.29]},{"z":10,"erw":4.35,"ek":11206.92,"vm":1095737.62,"h":[3175.69,0.0,1118.46,899.64,597.43,0.0,0.0],"r":[5708.1,1203.8,85.54,0.0,0.0,-65.82],"el":0.0,"voll":12106.55,"s":[133.8,244.42,191.74,259.17,74.62]}],"erw":43.49,"hh":28.15,"h":[341.84,0.0,328.96,290.71,139.43,0.0,0.0],"r":[788.86,275.15,24.18,0.0,0.0,-39.73],"erbLang":0.0,"ek":2097.05,"voll":2387.76},"V":{"rows":[{"z":1,"erw":6.16,"ek":0.05,"vm":-5949.48,"h":[0.0,0.0,5.09,0.0,1.93,0.0,0.0],"r":[-0.07,3.5,0.99,0.0,0.0,0.0],"el":0.0,"voll":0.05,"s":[0.16,0.3,0.23,0.31,0.05]},{"z":2,"erw":6.16,"ek":2.11,"vm":2253.83,"h":[0.01,0.0,4.54,0.0,1.8,0.0,0.0],"r":[0.42,3.28,0.89,0.0,0.0,0.0],"el":0.0,"voll":2.11,"s":[0.15,0.27,0.21,0.28,0.05]},{"z":3,"erw":6.16,"ek":10.01,"vm":10928.75,"h":[0.05,0.0,0.9,0.0,1.2,0.13,0.0],"r":[2.6,2.28,0.37,0.0,0.0,0.0],"el":0.0,"voll":10.01,"s":[0.05,0.1,0.08,0.1,0.06]},{"z":4,"erw":6.16,"ek":26.35,"vm":28903.78,"h":[0.14,0.0,0.41,0.0,2.42,1.09,0.0],"r":[7.49,4.7,0.54,0.18,0.0,0.0],"el":0.37,"voll":26.35,"s":[0.09,0.17,0.13,0.18,0.14]},{"z":5,"erw":6.16,"ek":45.6,"vm":57675.62,"h":[0.4,0.0,0.1,0.0,3.91,3.55,0.0],"r":[13.72,7.64,0.78,1.05,0.0,0.0],"el":2.11,"voll":45.6,"s":[0.18,0.34,0.26,0.36,0.25]},{"z":6,"erw":6.16,"ek":68.51,"vm":99455.81,"h":[0.85,0.98,0.28,0.0,5.81,5.05,0.0],"r":[22.0,11.38,1.11,1.78,0.0,0.0],"el":3.56,"voll":68.51,"s":[0.3,0.55,0.43,0.58,0.39]},{"z":7,"erw":6.16,"ek":111.73,"vm":163712.31,"h":[1.84,4.86,0.13,0.0,9.1,9.6,0.0],"r":[37.43,17.9,1.61,3.64,0.0,0.0],"el":7.28,"voll":111.73,"s":[0.59,1.08,0.85,1.14,0.65]},{"z":8,"erw":6.16,"ek":248.76,"vm":254408.18,"h":[5.32,10.27,0.0,0.0,19.1,19.39,0.0],"r":[84.6,37.64,3.33,10.14,0.0,0.0],"el":20.28,"voll":248.76,"s":[1.25,2.28,1.79,2.42,1.46]},{"z":9,"erw":6.16,"ek":499.95,"vm":377659.27,"h":[13.04,35.56,0.06,0.0,35.24,26.23,0.0],"r":[176.34,69.72,5.56,32.94,0.0,0.0],"el":65.89,"voll":499.95,"s":[2.54,4.65,3.65,4.93,3.06]},{"z":10,"erw":6.16,"ek":2046.29,"vm":1105412.83,"h":[93.27,206.01,0.0,0.0,99.27,164.49,0.0],"r":[826.89,199.12,11.15,165.92,0.0,0.0],"el":331.84,"voll":2046.29,"s":[13.01,23.76,18.64,25.2,12.95]}],"erw":61.57,"hh":41.25,"h":[8.49,19.04,0.85,0.0,13.28,16.96,0.0],"r":[86.54,26.39,1.95,15.93,0.0,0.0],"erbLang":31.87,"ek":226.02,"voll":226.02},"G":{"rows":[{"z":1,"erw":0.44,"ek":790.24,"vm":135469.09,"h":[0.0,104.21,0.0,0.0,25.79,2.14,235.49],"r":[136.24,51.13,3.47,18.26,0.0,0.0],"el":36.52,"voll":790.24,"ent":395.12,"s":[8.49,15.52,12.17,16.45,2.25]},{"z":2,"erw":0.44,"ek":814.72,"vm":139666.39,"h":[0.0,107.44,0.0,0.0,26.41,1.03,242.79],"r":[134.47,52.28,4.01,17.03,0.0,0.0],"el":34.07,"voll":814.72,"ent":407.36,"s":[8.73,15.94,12.5,16.9,2.24]},{"z":3,"erw":0.44,"ek":857.26,"vm":146958.91,"h":[0.0,113.05,0.0,0.0,27.08,1.5,255.46],"r":[148.65,53.71,4.2,16.08,0.0,0.0],"el":32.15,"voll":857.26,"ent":428.63,"s":[9.17,16.76,13.15,17.77,2.4]},{"z":4,"erw":0.44,"ek":979.62,"vm":167935.36,"h":[0.0,129.19,0.0,0.0,31.01,2.36,291.93],"r":[169.77,61.55,4.61,24.37,0.0,0.0],"el":48.74,"voll":979.62,"ent":489.81,"s":[10.5,19.18,15.05,20.34,2.8]},{"z":5,"erw":0.44,"ek":1186.67,"vm":203428.96,"h":[0.0,156.49,0.0,0.0,35.81,3.37,353.63],"r":[201.05,71.13,5.35,29.79,0.0,0.0],"el":59.58,"voll":1186.67,"ent":593.33,"s":[12.69,23.18,18.19,24.58,3.31]},{"z":6,"erw":0.44,"ek":1572.88,"vm":269636.75,"h":[0.0,207.42,0.0,0.0,46.42,5.79,468.72],"r":[296.62,92.69,6.12,41.18,0.0,0.0],"el":82.36,"voll":1572.88,"ent":786.44,"s":[16.83,30.74,24.12,32.6,4.7]},{"z":7,"erw":0.44,"ek":1870.89,"vm":320724.82,"h":[0.0,246.72,0.0,0.0,54.03,7.51,557.53],"r":[368.95,108.07,6.86,55.45,0.0,0.0],"el":110.89,"voll":1870.89,"ent":935.45,"s":[20.0,36.54,28.67,38.75,5.81]},{"z":8,"erw":0.44,"ek":2597.01,"vm":445201.48,"h":[0.0,342.48,0.0,0.0,68.47,11.99,773.91],"r":[485.07,137.12,8.26,75.35,0.0,0.0],"el":150.7,"voll":2597.01,"ent":1298.5,"s":[27.65,50.51,39.63,53.56,7.6]},{"z":9,"erw":0.44,"ek":4293.05,"vm":735950.64,"h":[0.0,566.15,0.0,0.0,99.27,27.04,1279.33],"r":[770.3,199.41,10.67,153.82,0.0,0.0],"el":307.64,"voll":4293.05,"ent":2146.52,"s":[45.56,83.22,65.28,88.24,12.21]},{"z":10,"erw":0.44,"ek":35577.2,"vm":6098948.61,"h":[0.0,4691.74,0.0,0.0,523.79,206.06,10602.01],"r":[7656.85,1066.33,17.28,882.62,0.0,0.0],"el":1765.24,"voll":35577.2,"ent":17788.6,"s":[370.21,676.28,530.53,717.09,103.59]}],"erw":4.44,"hh":2.69,"h":[0.0,35.5,0.0,0.0,5.0,1.43,80.22],"r":[55.23,10.09,0.38,7.02,0.0,0.0],"erbLang":14.04,"ek":269.21,"voll":269.21,"ent":134.6}},"R":{"h":[29.07,0.0,51.87,0.0,51.27,0.0,0.0],"r":[176.98,97.63,9.88,0.0,0.0,-129.92],"ek":553.41},"F":{"h":37.28,"r":15.9},"SH":1451.19,"SR":1422.45,"AUSW":133.87,"S4brutto":235.67,"DW":2.5,"zahl":{"ag":290.71,"umgeleitet":52.27,"staatA":39.73,"staatR":129.92,"posten":{"rentePlus":30.27,"beihilfe":21.96,"bezuege_anpassung":29.05,"zulage":22.45,"bestandsschutz_bsz":62.11,"rentenzuschlag_ausgl":9.56,"grundsicherung_gsPlus":9.34,"traeger":0.14,"jung":0.01,"leistP":-15.23,"summe":169.66},"posten_hinweis":"Mrd. € 2028, Lauf des Buchs (9AKU). Höhere Bezüge (beamtePlus 30,2 %) geteilt in Beihilfe (13 %) und Anpassung (17,2 %) wie simulation.js. leistP: Leistungen in Geld nach den Regeln des Buchs (negativ = weniger). Summe = staatA + staatR. Arbeitgeberanteile (ag) zahlt kein Staat."},"Rrein":{"hh":9.58,"h":96.08,"r":89.86},"V10":0.67,"gesellschafter_heute":{"gewinn_vor_firmensteuer_mrd":269.2,"hinweis":"Im Modell (kern.js) ist der Gewinn der Betriebe ab 1 Mio. € Vermögen 7 % des Betriebsvermögens vor Firmensteuern: zur Hälfte ausgeschüttet (aus, 134,6 Mrd. €), zur Hälfte im Betrieb (gmbh, 134,6 Mrd. €). Firmensteuern 29,8 % auf den ganzen Gewinn (80,2 Mrd. € der 117,5), Abgeltungsteuer 26,375 % auf die Ausschüttung (35,5 Mrd. €). Die Ausschüttung (134,6) ist kleiner als der Gewinn nach Firmensteuer (188,8), sie kommt also aus versteuertem Gewinn: keine Doppelzählung."}};
+const B="";
+const f=n=>Math.round(n).toLocaleString("de-DE");
+const sg=n=>n<0?"−"+f(-n):f(n);
+const eur=n=>sg(n)+"\u00a0€";
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const HN=["Lohn- und Einkommensteuer","Abgeltungsteuer","Sozialbeiträge der Beschäftigten, Rentner und privat Versicherten","Sozialbeiträge der Arbeitgeber","Mehrwertsteuer","Erbschaftsteuer","Steuern der Firmen"];
+const HC=["--c1","--c2","--c3","ag","--c4","--c5","--c7"];
+const RN=["Ausgabensteuer","Mehrwertsteuer","Krankenkasse (40 € Prämie)","Anteil am Erbe","Ergänzungssteuer großer Konzerne","Vom Staat zusätzlich ausgezahlt"];
+const RC=["--c1","--c4","--c3","--c5","--c7",null];
+const sw=c=>c==="ag"?`class="ag"`:`style="background:var(${c})"`;
+document.getElementById("leg").innerHTML=
+ [["--c1","Lohn- und Einkommensteuer, mit Reform Ausgabensteuer"],["--c2","Abgeltungsteuer"],["--c3","Sozialbeiträge, mit Reform nur Krankenkasse"],["ag","Sozialbeiträge, die der Arbeitgeber zahlt"],["--c4","Mehrwertsteuer"],["--c5","Erbe"],["--c7","Steuern der Firmen"]]
+ .map(([c,n])=>`<span><i ${sw(c)}></i>${n}</span>`).join("")+`<span><i class="neg"></i>Vom Staat zusätzlich ausgezahlt</span>`;
+const bar=(vals,cols,span,z0)=>{const pc=v=>100*v/span;let x=z0,o=`<div class="z" style="left:${z0}%"></div>`;
+ vals.forEach((v,i)=>{if(v<=0||!cols[i])return;const w=pc(v);o+=cols[i]==="ag"?`<div class="seg ag" style="left:${x}%;width:${w}%"></div>`:`<div class="seg" style="left:${x}%;width:${w}%;background:var(${cols[i]})"></div>`;x+=w});
+ const n=cols.findIndex(c=>c===null);if(n>=0&&vals[n]<0)o+=`<div class="seg neg" style="left:${z0-pc(-vals[n])}%;width:${pc(-vals[n])}%"></div>`;
+ return `<div class="bar">${o}</div>`};
+const scale=rows=>{const maxP=Math.max(...rows.map(r=>Math.max(sum(r.h),sum(r.r.slice(0,5))))),maxN=Math.max(...rows.map(r=>-r.r[5]));const span=maxP+maxN;return [span,100*maxN/span]};
+const pct=(v,b)=>b>0?Math.round(100*v/b)+" %":"";
+const G=D.gruppen;
+
+/* 1 Quellen */
+const Q=[["Arbeit","Lohn, Gewinn aus selbständiger Arbeit, Besoldung; Prozent vom vollen Lohn mit Arbeitgeberanteil",G.A.h,G.A.r,G.A.voll],
+["Rente und Sozialleistungen","Renten, Pensionen, Kindergeld, Grundsicherung",D.R.h,D.R.r,D.R.ek],
+["Vermögen","Zinsen, Dividenden, Mieten",G.V.h,G.V.r,G.V.voll],
+["Gesellschafter","Gewinne großer Betriebe. Was im Betrieb investiert bleibt, ist mit der Reform frei, Steuer fällt beim Herausnehmen an",G.G.h,G.G.r,G.G.voll],
+["Übrige Firmen","Firmen, die das Modell keinem Haushalt zuordnet: Eigentümer im Ausland, Staat, Stiftungen, kleinere Betriebe",[0,0,0,0,0,0,D.F.h],[0,0,0,0,D.F.r,0],0]];
+{const [span,z0]=scale(Q.map(q=>({h:q[2],r:q[3]})));
+document.getElementById("quellen").innerHTML=Q.map(q=>{const h=sum(q[2]),s=sum(q[3]),d=s-h;
+ return `<div class="p"><div class="who"><b>${q[0]}</b><small>${q[1]}</small></div><div class="bars">${bar(q[2],HC,span,z0)}${bar(q[3],RC,span,z0)}</div>
+ <div class="sum">heute <b>${f(h)} Mrd. €</b>${q[4]?" · "+pct(h,q[4]):""}<br>Reform <b>${f(s)} Mrd. €</b>${q[4]?" · "+pct(s,q[4]):""}<br><span class="${d>0?"up":"dn"}">${d>0?"+":"−"}${f(Math.abs(d))} Mrd. €</span></div></div>`}).join("");}
+document.getElementById("totline").textContent=`Zusammen heute ${f(D.SH)} Mrd. €, mit der Reform ${f(D.SR)} Mrd. €`;
+document.getElementById("qnote").innerHTML=`Arbeit trägt heute ${pct(sum(G.A.h),D.SH)} von allem. Dazu zählen die ${f(G.A.h[3])} Mrd. € Sozialbeiträge, die der Arbeitgeber zahlt, denn auch sie gehören zu dem, was Arbeit kostet. Mit der Reform werden sie Lohn. Bei Rente und Sozialleistungen zahlen reine Rentnerhaushalte weniger als heute (${f(D.Rrein.r)} statt ${f(D.Rrein.h)} Mrd. €). Mehr fällt auf Renten, Kindergeld und andere Leistungen in Haushalten an, die auch arbeiten: Die Steuer auf den Einkauf steigt, die Entlastung steht bei der Arbeit. Im ersten Jahr kommt bei gleichem Einkauf rund ${f(D.SH-D.SR)} Mrd. € weniger herein als heute. Das Buch rechnet anders ab, mit geändertem Einkauf und den neuen Ausgaben: Dort fehlen im ersten Jahr rund 60 Mrd. €, nach 2029 jedes Jahr weniger (<a href="${B}kapitel-6.html#koennen-wir-uns-das-leisten">Kapitel 6</a>).`;
+
+/* 2 Dreimal zehn */
+const wert=v=>v<0?f(Math.round(-v/1000)*1000)+"\u00a0€ Schulden":v>=1e6?(v/1e6).toFixed(2).replace(".",",")+" Mio. €":f(Math.round(v/1000)*1000)+"\u00a0€";
+const ekr=v=>v<100?Math.round(v):Math.round(v/10)*10;
+const k4=B+"kapitel-4.html";
+const P={A:{t:"Zehn, die von Arbeit leben",m:`${G.A.erw.toFixed(1).replace(".",",")} Mio. Erwachsene in Haushalten mit Lohn, Gewinn aus selbständiger Arbeit oder Besoldung, geordnet nach dem Arbeitseinkommen. Prozent vom vollen Lohn, also mit dem Anteil des Arbeitgebers.`,
+  w:r=>`${eur(ekr(r.ek))} Arbeitseinkommen · ${wert(r.vm)} Vermögen`},
+ V:{t:"Zehn, die von Vermögen leben",m:`Alle ${G.V.erw.toFixed(1).replace(".",",")} Mio. Erwachsenen, geordnet nach ihrem privaten Vermögen ohne Betriebe. Gezählt sind Zinsen, Dividenden und Mieten.`,
+  w:r=>`${eur(ekr(r.ek))} aus Vermögen · ${wert(r.vm)}${r.vm<0?"":" Vermögen"}`},
+ G:{t:"Zehn Gesellschafter",m:`${G.G.erw.toFixed(1).replace(".",",")} Mio. Erwachsene in Haushalten mit über 1 Mio. € Vermögen und einem Betrieb, geordnet nach dem Wert des Betriebs. Im Modell bleibt die Hälfte des Gewinns im Betrieb. Prozent vom ganzen Gewinn.`,
+  w:r=>`${eur(ekr(r.ek))} Gewinn, davon ${eur(ekr(r.ent))} entnommen · Betrieb ${wert(r.vm)}`}};
+const a5=G.A.rows[4],wen=G.A.rows.filter(r=>sum(r.r)<sum(r.h)).length;
+const ZW=["Keiner","Einer","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Alle zehn"];
+P.A.f=`${ZW[wen]} von zehn zahlen weniger. Person 5 gibt ${pct(sum(a5.r),a5.voll).replace(" %","")} statt ${pct(sum(a5.h),a5.voll).replace(" %","")} von 100 € ab. Mehr zahlt nur Person 10.`;
+P.V.f=`Rund ${Math.round(100*D.V10)} von 100 € dieser Einkommen fließen an Person 10. Heute gehen im Schnitt ${pct(sum(G.V.h),G.V.voll).replace(" %","")} von 100 € an den Staat, mit der Reform ${pct(sum(G.V.r),G.V.voll).replace(" %","")}, wenn alle so viel einkaufen wie heute. Wer Erträge wieder anlegt, zahlt darauf nichts.`;
+const gEnt=pct(sum(G.G.r.slice(0,3)),G.G.ent).replace(" %",""),aRef=pct(sum(G.A.r),G.A.voll).replace(" %","");
+P.G.f=`Gesellschafter tragen Verantwortung für Betrieb und Arbeitsplätze. Was sie vom Gewinn investieren, ist eine Leistung für alle und bleibt frei. Steuer zahlen sie, wenn sie Geld für sich herausnehmen: im Schnitt ${gEnt} von 100 €, mehr als die Arbeit mit ${aRef}.`;
+const hk=["ESt","Abgelt.","Sozial","Arbeit­geber","MwSt","Erbe","Firma"],rk=["Ausgaben­steuer","MwSt","Kranken­kasse","Erbe","Konzerne","vom Staat"];
+const dtab=x=>{const g=G[x],hi=g.h.map((v,i)=>Math.abs(v)>0.05?i:-1).filter(i=>i>=0),ri=g.r.map((v,i)=>Math.abs(v)>0.05?i:-1).filter(i=>i>=0);
+ return `<details><summary>Alle Zahlen, Person für Person</summary><div class="scroll sm"><table><thead><tr><th></th><th colspan="${hi.length+1}" class="grp" style="text-align:center">heute</th><th colspan="${ri.length+1}" class="grp" style="text-align:center">mit Reform</th></tr>
+ <tr><th>Person</th>${hi.map((i,n)=>`<th${n?"":" class=grp"}>${hk[i]}</th>`).join("")}<th>Summe</th>${ri.map((i,n)=>`<th${n?"":" class=grp"}>${rk[i]}</th>`).join("")}<th>Summe</th></tr></thead><tbody>`+
+ g.rows.map(r=>`<tr><td>${r.z}</td>${hi.map((i,n)=>`<td${n?"":" class=grp"}>${f(r.h[i])}</td>`).join("")}<td><b>${f(sum(r.h))}</b></td>${ri.map((i,n)=>`<td${n?"":" class=grp"}>${sg(r.r[i])}</td>`).join("")}<td><b>${f(sum(r.r))}</b></td></tr>`).join("")+
+ `<tr class="tot"><td>Mrd. €</td>${hi.map((i,n)=>`<td${n?"":" class=grp"}>${f(g.h[i])}</td>`).join("")}<td>${f(sum(g.h))}</td>${ri.map((i,n)=>`<td${n?"":" class=grp"}>${sg(g.r[i])}</td>`).join("")}<td>${f(sum(g.r))}</td></tr></tbody></table></div></details>`};
+document.getElementById("trio").innerHTML=["A","V","G"].map(x=>{const g=G[x],[span,z0]=scale(g.rows);
+ return `<div class="pan"><h3>${P[x].t}</h3><p class="meta">${P[x].m}</p><p class="find">${P[x].f}</p>`+
+ g.rows.map(r=>{const h=sum(r.h),s=sum(r.r),q=r.voll>=40;return `<div class="pp"><div class="pw"><b>${r.z}</b><span>${P[x].w(r)}</span></div>
+ <div class="pb"><span class="lab">heute</span>${bar(r.h,HC,span,z0)}<span class="val">${eur(h)}${q?" · "+pct(h,r.voll):""}</span></div>
+ <div class="pb"><span class="lab">Reform</span>${bar(r.r,RC,span,z0)}<span class="val ${Math.round(s)>Math.round(h)?"up":Math.round(s)<Math.round(h)?"dn":""}"><b>${eur(s)}</b>${q?" · "+pct(s,r.voll):""}</span></div></div>`}).join("")+
+ `<p class="tl">Zusammen im Jahr: heute <b>${f(sum(g.h))} Mrd. €</b>, Reform <b>${f(sum(g.r))} Mrd. €</b></p>`+(x==="G"?`<p class="note">Auf den ganzen Gewinn gerechnet zahlen sie im Jahr ${pct(sum(g.r),g.voll).replace(" %","")} statt heute ${pct(sum(g.h),g.voll).replace(" %","")} von 100 €, weil die Hälfte im Betrieb bleibt. Das ist der Kern der Reform: Investitionen in Forschung, Entwicklung, Bildung, neue Technik und bessere Abläufe bringen erst die Erträge, aus denen Löhne, Renten und die Schulden des Alterns bezahlt werden. Das Buch rechnet dafür mit rund 2 % mehr Wirtschaftsleistung (<a href="${k4}#warum-das-gerecht-ist">Kapitel 4</a>). Frei ist das Geld nur, solange es arbeitet.</p><p class="note">Zum Vergleich heute: Wird ein Gewinn ganz ausgeschüttet, fallen rund 48 von 100 € an, Firmensteuer und Abgeltungsteuer zusammen (eigene Rechnung). Wer ihn im Betrieb oder in einer Holding lässt, zahlt rund 30. Im Modell wird die Hälfte ausgeschüttet. Beim Erbe wird abgerechnet. Hier steht davon nur, was im ersten Jahr als Geld fließt: ${f(g.r[3])} Mrd. €, später rund ${f(g.erbLang)} Mrd. €. Das Buch verteilt den ganzen Anteil der Gemeinschaft am Erbe auf eine Generation. Dann zahlt die Unternehmerin zusammen rund 39 statt 32 %, die Milliardärsfamilie rund 56 statt 31 % (<a href="${k4}#wer-heute-wie-viel-zahlt-und-wer-kuenftig-mehr-zahlt">Kapitel 4</a>).</p>`:x==="V"?`<p class="note">Die Beispiele im Buch zeigen dasselbe: Vermieterpaar und Privatier zahlen heute rund 9 %, mit der Reform zwischen 48 und 65 % (<a href="${k4}#wer-heute-wie-viel-zahlt-und-wer-kuenftig-mehr-zahlt">Kapitel 4</a>). Hier sind heute auch Erbschaftsteuer und Mehrwertsteuer mitgezählt. Wie Vermögende heute fast ohne Steuern leben, steht <a href="${k4}#wie-vermoegende-heute-fast-ohne-steuern-leben-und-vererben">dort</a>.</p>`:`<p class="note">Gerechnet je Erwachsenem im Haushalt. Jede Person ist der Durchschnitt ihres Zehntels, einzelne Menschen darin können mehr oder weniger zahlen. Person 1 steht vor allem für Minijobs und Nebenverdienste, oft neben einer Rente. Schraffiert: höhere Bezüge und Zulage für Beamte, die von wegfallenden Beiträgen nichts haben. Der Facharbeiter Jonas im Buch gibt 44 statt 52 % ab (<a href="${k4}#wer-heute-wie-viel-zahlt-und-wer-kuenftig-mehr-zahlt">Kapitel 4</a>).</p>`)+dtab(x)+`</div>`}).join("");
+
+/* 3 Tabellen */
+const cols=[G.A,D.R,G.V,G.G,{h:[0,0,0,0,0,0,D.F.h],r:[0,0,0,0,D.F.r,0]}];
+const cn=["Arbeit","Rente, Sozial­leistungen","Vermögen","Gesell­schafter","Übrige Firmen","Summe"];
+const zeile=(n,k,i)=>{const v=cols.map(c=>c[k][i]);return `<tr><td style="white-space:normal">${n}</td>${v.map(x=>`<td>${Math.abs(x)<0.05?"–":sg(x)}</td>`).join("")}<td><b>${sg(sum(v))}</b></td></tr>`};
+const sz=(n,k)=>{const v=cols.map(c=>sum(c[k]));return `<tr class="tot"><td>${n}</td>${v.map(x=>`<td>${sg(x)}</td>`).join("")}<td>${sg(sum(v))}</td></tr>`};
+document.getElementById("tab").innerHTML=`<thead><tr><th></th>${cn.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody><tr class="h"><td colspan="7">Heute</td></tr>`+HN.map((n,i)=>zeile(n,"h",i)).join("")+sz("Zusammen heute","h")+
+ `<tr class="h"><td colspan="7">Mit der Reform, erstes Jahr</td></tr>`+RN.map((n,i)=>zeile(n,"r",i)).join("")+sz("Zusammen mit Reform","r")+`</tbody>`;
+const st=D.zahl.staatA+D.zahl.staatR,ZP=D.zahl.posten,uml=ZP.rentePlus+ZP.beihilfe;
+const Z=[["Arbeitgeber zahlen ihre Sozialbeiträge als Lohn aus",D.zahl.ag,"kein Geld vom Staat"],
+["Vom Staat nur umgeleitet",uml,"dieses Geld fließt heute schon, nur auf anderem Weg"],
+["Die Rentenkasse zahlt ihren Anteil an der Krankenkasse als Rente aus",ZP.rentePlus,"s"],
+["Die Beihilfe für Beamte und Pensionäre wird als Bezüge ausgezahlt",ZP.beihilfe,"s"],
+["Vom Staat neu",st-uml,"zusätzliches Geld aus der Staatskasse"],
+["Bestandsschutz für heutige Rentner",ZP.bestandsschutz_bsz,"s"],
+["Bezüge von Beamten und Pensionären werden angepasst",ZP.bezuege_anpassung,"s"],
+["Zulage für Beamte und Pensionäre",ZP.zulage,"s"],
+["Rentenzuschlag: Die Rente kauft 4 % mehr",ZP.rentenzuschlag_ausgl,"s"],
+["Höhere Grundsicherung",ZP.grundsicherung_gsPlus,"s"],
+["Arbeitslosen-, Kranken- und Elterngeld: Der Einkauf wird teurer, als die Leistung steigt",ZP.leistP+ZP.traeger+ZP.jung,"s"]];
+document.getElementById("zahl").innerHTML=`<thead><tr><th></th><th style="white-space:nowrap">Mrd. € im Jahr</th></tr></thead><tbody>`+Z.map(z=>`<tr><td style="white-space:normal${z[2]==="s"?";padding-left:1.4em;color:var(--mut)":""}">${z[2]==="s"?z[0]:`<b>${z[0]}</b>`}${z[2]&&z[2]!=="s"?`<br><small style="color:var(--mut)">${z[2]}</small>`:""}</td><td>${z[2]==="s"?sg(z[1]):`<b>${sg(z[1])}</b>`}</td></tr>`).join("")+`<tr class="tot"><td>Zusammen an die Menschen</td><td>${f(D.zahl.ag+st)}</td></tr></tbody>`;
+document.getElementById("znote").textContent=`Die ${f(D.zahl.ag)} Mrd. € der Arbeitgeber stehen oben heute bei der Last der Arbeit. Mit der Reform sind sie Lohn und tauchen deshalb nicht mehr als Abgabe auf. Vom Staat kommen zusammen ${f(st)} Mrd. €, davon ${f(D.zahl.staatR)} Mrd. € an Rentner, Pensionäre und Grundsicherung und ${f(D.zahl.staatA)} Mrd. € an aktive Beamte. Die Zahlen sind einzeln gerundet, darum kann eine Summe um 1 abweichen.`;
+
+/* 4 Wachstum */
+const L=[["h","Was ohne Reform Wachstum bringt"],
+["Grundwachstum, wie das Finanzministerium es bis 2070 erwartet","½ bis 2 % im Jahr","gleich","kapitel-6.html#mehr-arbeit-mehr-koennen-mehr-wachstum"],
+["KI und autonomes Fahren, die auch ohne Reform kommen","gezählt","gezählt","kapitel-9.html"],
+["h","Was die Reform zusätzlich bringt"],
+["Gewinne, die im Betrieb bleiben, sind frei; Gewerbe- und Körperschaftsteuer fallen weg","–","+2 %","kapitel-4.html#was-im-betrieb-arbeitet-bleibt-ganz-frei"],
+["KI schneller nutzen, mit Berufscoach und KI-Lernguthaben","–","+2 %","kapitel-5.html#baustein-3-ein-berufscoach-fuer-jeden"],
+["Weniger Bürokratie, Verwaltung mit KI, einfache Steuer","–","+2 %","kapitel-5.html#baustein-9-gesetze-so-klar-dass-eine-software-sie-ausfuehrt"],
+["Mehr Fachkräfte kommen und bleiben: Anerkennung in sechs Wochen, Umzugshilfe, Hilfe für die Familie","–","+1½ %","kapitel-5.html#talente-aus-aller-welt-gewinnen-und-halten"],
+["Weiterbildung vom Facharbeiter zur Meisterin oder zum Ingenieur, wer lernt, hat mindestens 1.200 €","–","+1 %","kapitel-5.html#baustein-1-wer-lernt-hat-mindestens-1-200-im-monat"],
+["Forschung in Firmen: 50 % Zuschuss auf zusätzliche Forschung","–","knapp 1 %","kapitel-5.html#deutschland-wird-wieder-erfinderland"],
+["Mehr Forschung des Staates: ein Viertel mehr Geld, 1.000 neue Stellen im Jahr","–","knapp 1 %","kapitel-5.html#deutschland-wird-wieder-erfinderland"],
+["Bürgerjobs in Schulen, Pflege und im Viertel","–","+½ %","kapitel-5.html#baustein-2-wer-arbeiten-kann-bekommt-arbeit"],
+["Mehr Gründungen, Zuschuss für den ersten Prototyp","–","unter ½ %","kapitel-4.html#gruenden-wird-leichter-der-staat-legt-die-haelfte-dazu"],
+["In der Grundsicherung lohnt sich jede Stunde Arbeit","–","unter ½ %","kapitel-4.html#einfache-menschliche-arbeit-lohnt-sich"],
+["Erben arbeiten mehr","–","unter ½ %","kapitel-4.html#beim-erbe-wird-abgerechnet"],
+["Gute Kitas ab dem ersten Geburtstag, bei kleinem Einkommen kostenlos","–","unter ½ %","kapitel-5.html#familien-tragen-die-rente-von-morgen"],
+["Zehn Cent von jedem zusätzlichen Euro für Verteidigung gehen in Forschung","–","unter ½ %","kapitel-5.html#deutschland-wird-wieder-erfinderland"],
+["h","Dazu, im mittleren Fall mitgerechnet"],
+["Bessere Schule statt längere Schule: früher ins Berufsleben","–","+½ bis 1 %","kapitel-6.html#mehr-arbeit-mehr-koennen-mehr-wachstum"],
+["Chancen für alle: Schulessen, Mentor, Abschluss neben der Arbeit","–","unter ½ %","kapitel-5.html#chancen-fuer-alle-die-heute-zurueckbleiben"],
+["Binnenmarkt in der EU ohne Hürden","–","+2 %","kapitel-6.html"]];
+document.getElementById("lev").innerHTML=`<thead><tr><th>Hebel</th><th>ohne Reform</th><th>mit Reform</th><th>im Buch</th></tr></thead><tbody>`+
+ L.map(x=>x[0]==="h"?`<tr class="h"><td colspan="4">${x[1]}</td></tr>`:`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td><td style="white-space:nowrap"><a href="${B+x[3]}">${x[3].replace(/\.html.*/,"").replace("kapitel-","Kapitel ")}</a></td></tr>`).join("")+`</tbody>`;
+
+/* 5 Schulden */
+const DC=[["var(--c2)","2070 ohne Reform: Altschulden und Kredite für Verteidigung"],["var(--c4)","weil wir länger leben"],["var(--neg)","Demografieschulden: weil weniger Kinder geboren werden"],["var(--c1)","2070 mit Reform und Zukunftsplan"]];
+document.getElementById("legd").innerHTML=DC.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")+`<span><i style="height:2px;background:var(--ink);vertical-align:4px"></i>Schulden heute</span>`;
+const DT={A:"Arbeit",V:"Vermögen",G:"Gesellschafter"};
+document.getElementById("debt").innerHTML=["A","V","G"].map(x=>{const g=G[x],mx=Math.max(...g.rows.map(r=>r.s[1]+r.s[2]+r.s[3]));
+ const an=k=>pct(sum(g[k]),k==="h"?D.SH:D.SR);
+ return `<div class="pan"><h3>${DT[x]}</h3><p class="meta">Trägt heute ${an("h")} der Last und damit der Schulden, mit der Reform ${an("r")}. Zahl über der Säule: 2070 ohne Reform.</p><div class="dchart">`+
+ g.rows.map(r=>{const o=r.s[1]+r.s[2]+r.s[3],H=100*o/mx;
+  return `<div class="dc"><div>${f(o)}</div><div class="area"><div class="dst" style="height:${H}%"><i style="height:${100*r.s[1]/o}%;background:var(--c2)"></i><i style="height:${100*r.s[2]/o}%;background:var(--c4)"></i><i style="height:${100*r.s[3]/o}%;background:var(--neg)"></i><u style="bottom:${100*r.s[0]/o}%"></u></div><div class="dm" style="height:${100*r.s[4]/mx}%" title="mit Reform ${f(r.s[4])} Tsd. €"></div></div><div class="x">${r.z}</div></div>`}).join("")+`</div></div>`}).join("");
+const sA=G.A.rows[4],sA10=G.A.rows[9],sG10=G.G.rows[9],so=r=>f(r.s[1]+r.s[2]+r.s[3]);
+document.getElementById("debtnote").textContent=`Lesebeispiel: Hinter der Arbeit von Person 5 stehen heute rund ${f(sA.s[0])}.000 € Staatsschulden. 2070 wären es ohne Reform rund ${so(sA)}.000 €, davon ${f(sA.s[3])}.000 € Demografieschulden. Mit Reform und Zukunftsplan sind es rund ${f(sA.s[4])}.000 €. Bei Person 10 der Arbeitenden sind es ohne Reform ${so(sA10)}.000 €, beim größten Gesellschafter ${so(sG10)}.000 €. Der Rest der Schulden liegt bei Renten und Sozialleistungen (${pct(sum(D.R.h),D.SH)}) und den übrigen Firmen (${pct(D.F.h,D.SH)}). Die Zahlen sind eine grobe Veranschaulichung, keine Rechnung für einzelne Menschen.`;
+
+/* 6 Weg */
+const W=[["1","Was auf uns zukommt, wenn wir nichts tun","kapitel-1"],["2","Was die Reform dir bringt","kapitel-2"],["3","Warum wir uns auf die Zukunft freuen können","kapitel-3"],["4","Gleiche Regeln für jedes Einkommen","kapitel-4"],["5","Damit sich Leistung lohnt: Bildung, Arbeit, Gesundheit, moderner Staat","kapitel-5"],["6","Rechnet sich das? Die Ergebnisse","kapitel-6"],["7","300 Jahre Fortschritt: Woher wir kommen","kapitel-7"],["8","Arbeit verschwindet nicht, sie wandert","kapitel-8"],["9","Deutschland 2035: was Forschung und Unternehmen erwarten","kapitel-9"],["10","Was du selbst tun kannst","kapitel-10"],["11","Wie jeder Millionär werden kann","kapitel-11"],["12","Ein Tag im Jahr 2035","kapitel-12"]];
+document.getElementById("path").innerHTML=W.map(([n,t,l])=>`<li><b>${n}</b><a href="${B+l}.html">${t}</a></li>`).join("");
+document.getElementById("ausw").textContent=f(D.AUSW)+" Mrd. €";document.getElementById("s4b").textContent=f(D.S4brutto)+" Mrd. €";
+document.getElementById("dw").textContent=String(D.DW).replace(".",",")+" Mrd. €";
+}
+</script>
+<footer class="site-foot"><div class="site-wrap"><span>© 2026 Tomas Hecker · Mut zur Zukunft · Alle Angaben ohne Gewähr</span><nav aria-label="Rechtliches"><a href="Wir-koennen-uns-die-Zukunft-leisten.pdf?v=30cd8439" download>Buch als PDF</a><a href="Wir-koennen-uns-die-Zukunft-leisten-auf-einer-Seite.pdf?v=84e13361" download>Diese Seite als Blatt A4</a><a href="../impressum.html#haftung">Haftungsausschluss</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav></div></footer>
+</body>
+</html>
