@@ -64,3 +64,12 @@ ersetze('steuerlast/index.html', '<div class="methode">',
         '<p>Hier ist nach der Höhe von Einkommen und Vermögen sortiert. Wer wissen will, was Arbeit, Vermögen und Gesellschafter großer Betriebe heute und mit der Reform tragen, findet das auf der Seite <a href="../buch/das-buch-auf-einer-seite.html">Das Buch auf einer Seite</a>.</p>\n<div class="methode">',
         'das-buch-auf-einer-seite.html')
 print('eingebaut:', SEITE, 'buch/' + PDF)
+
+# Doppelseite im Vorwort (aus dem Buchbau): am Bildschirm fließend statt fester A5-Seite, Druck bleibt
+WEB = ('<style id="bas-bildschirm">@media screen{.bas-wrap .seite{width:auto;max-width:148mm;height:auto;overflow:visible;margin:0 auto 6mm;padding:16px max(16px,4vw)!important}'
+       '.bas-wrap .pn{display:none}.bas-wrap .fuss{position:static;margin-top:3mm}}'
+       '@media screen and (max-width:600px){.bas-wrap .kpis{grid-template-columns:1fr 1fr}.bas-wrap .weg ol{columns:1}}</style>')
+t = open('buch/vorwort.html', encoding='utf-8').read()
+if 'id="bas-bildschirm"' not in t and '<section class="bas-wrap"' in t:
+    i = t.index('<section class="bas-wrap"'); j = t.index('</style>', i) + len('</style>')
+    open('buch/vorwort.html', 'w', encoding='utf-8').write(t[:j] + WEB + t[j:])
