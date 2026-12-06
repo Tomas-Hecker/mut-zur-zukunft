@@ -39,7 +39,7 @@ DOCS = {
 }
 # Feste Sprungziele (unabhängig von Seitenzahlen): Seite, deren Titel so beginnt -> id
 ANKER = {
-    'ratgeber': [('Gesund und glücklich', 'gluecklich'), ('So funktioniert der Ratgeber', 'legende'), ('Das Tellerprinzip', 'teller'), ('Gemeinsam kochen', 'gemeinsam'),
+    'ratgeber': [('Gesund und glücklich', 'gluecklich'), ('So funktioniert der Ratgeber', 'legende'), ('Das Tellerprinzip', 'teller'), ('Gemeinsam kochen', 'gemeinsam'), ('Besonders gesund', 'besonders-gesund'),
                  ('Der Bauch-Index', 'bauch-index'), ('Was macht so satt wie 2 Bananen', 'bananen'),
                  ('Eine Woche nach dem Teller', 'rezepte'), ('Tauschliste', 'tauschliste'),
                  ('Woher die Angaben stammen', 'quellen'), ('Register', 'register'), ('Bildnachweis', 'bildnachweis')],
@@ -186,9 +186,13 @@ def main():
     if key == 'broschuere':
         # Zeilen „Mehr dazu: Ratgeber S. N“ führen online zur Lesefassung des Ratgebers
         for d in soup.select('div.mehr'):
-            m = re.search(r'Ratgeber (?:ab )?S\. (\d+)', d.get_text())
+            t = d.get_text()
+            m = re.search(r'Ratgeber (?:ab )?S\. (\d+)', t)
             if not m: continue
-            a = soup.new_tag('a', attrs={'href': f'../ratgeber/#p{m.group(1)}', 'style': 'color:inherit'})
+            # nach Thema verlinken, nicht nach Seitenzahl: die Seiten im Ratgeber verschieben sich
+            ziel = next((z for w, z in (('Glücksspirale', 'gluecklich'), ('alle 150 Lebensmittel', 'bauch-index'), ('Tellerprinzip', 'teller'),
+                                        ('Bananen', 'bananen'), ('Tauschliste', 'tauschliste'), ('Rezepte', 'rezepte'), ('Gemeinsam kochen', 'gemeinsam')) if w in t), 'p' + m.group(1))
+            a = soup.new_tag('a', attrs={'href': f'../ratgeber/#{ziel}', 'style': 'color:inherit'})
             for c in list(d.contents): a.append(c.extract())
             d.append(a)
     # Externe Links in neuem Tab
