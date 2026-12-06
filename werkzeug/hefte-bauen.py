@@ -181,6 +181,7 @@ def main():
         for a in soup.find_all('a', href=True):
             m = re.match(re.escape(basis) + r'broschuere-kleine-schritte-grosse-wirkung\.pdf#page=(\d+)$', a['href'])
             if m: a['href'] = f'../broschuere/#p{m.group(1)}'
+            elif a['href'].startswith(basis + 'ratgeber/#'): a['href'] = a['href'][len(basis + 'ratgeber/'):]
             elif a['href'].startswith(basis) and '.pdf' not in a['href']: a['href'] = '../' + a['href'][len(basis):]
         toc = sorted(dict(((t[0], t[1]), t) for t in toc).values())
     if key == 'broschuere':
@@ -200,9 +201,20 @@ def main():
         if a['href'].startswith('http'):
             a['target'] = '_blank'; a['rel'] = 'noopener'
     body = ''.join(str(p) for p in pages)
+    # Bildnachweis: steht nicht mehr im Heft, sondern nur hier. Die „Foto n“ im Heft und im PDF zeigen auf #f1 … #fN.
+    nachweis = ''; bn = os.path.join(imgroot, 'bildnachweis_tabelle.html')
+    if key == 'ratgeber' and os.path.exists(bn):
+        t = BeautifulSoup(open(bn, encoding='utf-8').read(), 'html.parser').find('table')
+        for a in t.find_all('a', href=True): a['target'] = '_blank'; a['rel'] = 'noopener'
+        t.insert(0, BeautifulSoup('<thead><tr><th>Foto</th><th>Motiv</th><th>Urheber</th><th>Lizenz</th><th>Quelle</th></tr></thead>', 'html.parser'))
+        n = len(t.select('tr[id]'))
+        nachweis = (f'<section class="bn-sec" id="bildnachweis" aria-labelledby="bn_h"><h2 id="bn_h">Bildnachweis</h2>'
+                    f'<p>Alle {n} Fotos des Ratgebers mit Urheber, Lizenz und Quelle. Die Nummer steht im Heft bei jedem Eintrag als „Foto“. '
+                    f'Alle Bilder sind gemeinfrei, unter CC0 freigegeben oder mit KI erzeugt.</p><div class="bn-wrap">{t}</div></section>')
 
     side_items = ''.join(
         f'<li><a href="#p{n}"><span class="no">{n}</span><span>{html.escape(t)}</span></a></li>' for n, t, _ in toc)
+    if nachweis: side_items += '<li><a href="#bildnachweis"><span class="no">·</span><span>Bildnachweis</span></a></li>'
     andere = 'broschuere' if key == 'ratgeber' else 'ratgeber'
     A = DOCS[andere]
     andere_txt = 'Broschüre „Kleine Schritte. Große Wirkung.“' if andere == 'broschuere' else 'Lebensmittel-Ratgeber „Erkennen statt zählen“'
@@ -234,6 +246,7 @@ def main():
 <div class="heft heft-{key}">
 {body}
 </div>
+{nachweis}
 <nav class="pn" aria-label="Weiter"><a class="prev" href="../"><small>Zurück</small>Zum Gesundheitsrechner</a><a class="next" href="../{A['dir']}/"><small>Weiter lesen</small>{andere_txt}</a></nav>
 </main></div>
 <footer><div class="wrap"><span>© 2026 Tomas Hecker · Mut zur Zukunft · Alle Angaben ohne Gewähr</span><nav aria-label="Rechtliches"><a href="{pdf}" download>Als PDF</a><a href="../../impressum.html#haftung">Haftungsausschluss</a><a href="../../impressum.html">Impressum</a><a href="../../datenschutz.html">Datenschutz</a></nav></div></footer>

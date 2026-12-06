@@ -21,3 +21,15 @@
 .heft-side a{text-decoration:none;font-weight:600;padding:4px 8px}
 .btoc a.on{background:var(--tint);font-weight:700}
 @media print{header.top,.bbar,.bside,.bhero,.heft-hinweis,.pn,footer{display:none!important}.heft .page{zoom:1;box-shadow:none;margin:0!important;break-after:page}}
+/* Bildnachweis des Ratgebers: nur online, Ziel der Links „Foto n“ aus Heft und PDF */
+.bn-sec{max-width:980px;margin:36px auto 0;padding:0 16px;scroll-margin-top:70px}
+.bn-sec h2{margin:0 0 6px}.bn-sec p{color:var(--muted);margin:0 0 14px;max-width:760px}
+.bn-wrap{overflow-x:auto}
+.bn{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.35}
+.bn th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
+.bn td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bn .nr{font-weight:700;white-space:nowrap}.bn .u{word-break:break-all;font-size:.8rem}
+.bn tr[id]{scroll-margin-top:80px}
+.bn tr:target td{background:color-mix(in srgb,#F5C044 30%,transparent)}
+@media (max-width:640px){.bn thead{display:none}.bn tr{display:grid;grid-template-columns:auto 1fr;gap:0 8px;padding:8px 0;border-bottom:1px solid var(--line)}.bn td{border:0;padding:1px 0}.bn .nr{grid-row:span 4}.bn td:not(.nr){grid-column:2}}
+@media print{.bn-sec{display:none}}
