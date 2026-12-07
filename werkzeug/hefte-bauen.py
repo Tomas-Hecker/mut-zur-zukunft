@@ -50,7 +50,7 @@ ANKER = {
                    ('Ihr Startplan', 'startplan'), ('Lebensfreude als Motor', 'gluecklich'),
                    ('Gemeinsam geht es leichter', 'gemeinsam'), ('Die Gesundheitskette', 'gesundheitskette'),
                    ('Ein Tag voller Genuss', 'rezepte'), ('Fortschritt sichtbar machen', 'fortschritt'),
-                   ('Bauch und Langzeitzucker', 'tafel'), ('Zum Nachlesen', 'quellen'), ('Sie sind nicht allein', 'unterstuetzung')],
+                   ('Bauch und Langzeitzucker', 'tafel'), ('Gut für Sie, gut für die Welt', 'klima'), ('Zum Nachlesen', 'quellen'), ('Sie sind nicht allein', 'unterstuetzung')],
 }
 
 LOGO = '<svg class="logo" viewBox="0 0 360 100" role="img" aria-label="Mut zur Zukunft"><g transform="translate(4,4) scale(0.92)"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="1.6"/><line x1="27.5" y1="51.0" x2="21.4" y2="47.5" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="37.0" y1="41.5" x2="33.5" y2="35.4" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="63.0" y1="41.5" x2="66.5" y2="35.4" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><line x1="72.5" y1="51.0" x2="78.6" y2="47.5" stroke="#f2b33d" stroke-width="2.4" stroke-linecap="round"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="3.2" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="2.4" stroke-linecap="round"/><line x1="28" y1="71" x2="72" y2="71" stroke="#fbf8f1" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><line x1="38" y1="77" x2="62" y2="77" stroke="#fbf8f1" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/></g><text x="110" y="50" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fbf8f1">MUT ZUR</text><text x="110" y="80" font-family="system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="1.5" fill="#f2b33d">ZUKUNFT</text></svg>'
@@ -191,7 +191,7 @@ def main():
             m = re.search(r'Ratgeber (?:ab )?S\. (\d+)', t)
             if not m: continue
             # nach Thema verlinken, nicht nach Seitenzahl: die Seiten im Ratgeber verschieben sich
-            ziel = next((z for w, z in (('Glücksspirale', 'gluecklich'), ('Lebensmittel ab S.', 'bauch-index'), ('Tellerprinzip', 'teller'),
+            ziel = next((z for w, z in (('Glücksspirale', 'gluecklich'), ('Klima und Regenwald', 'klima'), ('Lebensmittel ab S.', 'bauch-index'), ('Tellerprinzip', 'teller'),
                                         ('Bananen', 'bananen'), ('Tauschliste', 'tauschliste'), ('Rezepte', 'rezepte'), ('Gemeinsam kochen', 'gemeinsam')) if w in t), 'p' + m.group(1))
             a = soup.new_tag('a', attrs={'href': f'../ratgeber/#{ziel}', 'style': 'color:inherit'})
             for c in list(d.contents): a.append(c.extract())
