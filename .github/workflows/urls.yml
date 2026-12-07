@@ -1,0 +1,31 @@
+name: URL-Pruefung
+on:
+  push:
+    branches: [ratgeber-fotos]
+    paths: [urls.txt]
+permissions:
+  contents: write
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruefen
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,html
+          out=[]
+          for u in open('urls.txt').read().split():
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 ratgeber-check'}),timeout=40)
+                  b=r.read(400000)
+                  t=re.search(rb'<title[^>]*>(.*?)</title>',b,re.S|re.I)
+                  t=html.unescape(t.group(1).decode('utf8','ignore').strip()) if t else r.headers.get('Content-Type','')
+                  out.append('\t'.join([u,str(r.status),r.geturl(),' '.join(t.split())[:150]]))
+              except Exception as e:
+                  out.append(u+'\tFEHLER\t'+str(e)[:150])
+          open('url_check.tsv','w').write('\n'.join(out)+'\n')
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add url_check.tsv; git commit -m "URL-Pruefung" || true; git push
