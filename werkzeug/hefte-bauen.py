@@ -26,8 +26,8 @@ DOCS = {
         dir='ratgeber', pdf='lebensmittel-ratgeber.pdf',
         title='Erkennen statt zählen',
         eyebrow='Lebensmittel-Ratgeber online lesen',
-        lead='Welche Lebensmittel lange satt machen und welche den Bauch wachsen lassen: 150 Lebensmittel mit echten Fotos, Sättigungs-Ampel und Bauch-Index, dazu 21 Rezepte und eine Tauschliste.',
-        desc='Lebensmittel-Ratgeber „Erkennen statt zählen“ von Tomas Hecker online lesen: 150 Lebensmittel mit Sättigungs-Ampel und Bauch-Index, Rezepte und Tauschliste.',
+        lead='Welche Lebensmittel lange satt machen und welche den Bauch wachsen lassen: 171 Lebensmittel mit echten Fotos, Sättigungs-Ampel und Bauch-Index, dazu 21 Rezepte und eine Tauschliste.',
+        desc='Lebensmittel-Ratgeber „Erkennen statt zählen“ von Tomas Hecker online lesen: 171 Lebensmittel mit Sättigungs-Ampel und Bauch-Index, Rezepte und Tauschliste.',
         foot='Erkennen statt zählen · Der Lebensmittel-Ratgeber'),
     'broschuere': dict(
         dir='broschuere', pdf='broschuere-kleine-schritte-grosse-wirkung.pdf',
@@ -191,7 +191,7 @@ def main():
             m = re.search(r'Ratgeber (?:ab )?S\. (\d+)', t)
             if not m: continue
             # nach Thema verlinken, nicht nach Seitenzahl: die Seiten im Ratgeber verschieben sich
-            ziel = next((z for w, z in (('Glücksspirale', 'gluecklich'), ('alle 150 Lebensmittel', 'bauch-index'), ('Tellerprinzip', 'teller'),
+            ziel = next((z for w, z in (('Glücksspirale', 'gluecklich'), ('Lebensmittel ab S.', 'bauch-index'), ('Tellerprinzip', 'teller'),
                                         ('Bananen', 'bananen'), ('Tauschliste', 'tauschliste'), ('Rezepte', 'rezepte'), ('Gemeinsam kochen', 'gemeinsam')) if w in t), 'p' + m.group(1))
             a = soup.new_tag('a', attrs={'href': f'../ratgeber/#{ziel}', 'style': 'color:inherit'})
             for c in list(d.contents): a.append(c.extract())
