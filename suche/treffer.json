@@ -1,789 +1,186 @@
 [
  [
-  "Joghurt_01",
-  "File:Cacao in Jar.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Cacao_in_Jar.jpg/500px-Cacao_in_Jar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/01/Cacao_in_Jar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Cacao_in_Jar.jpg",
+  "Frikadellen_01",
+  "File:Frikadeller - Hallwylska museet - 86897.tif",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Frikadeller_-_Hallwylska_museet_-_86897.tif/lossy-page1-500px-Frikadeller_-_Hallwylska_museet_-_86897.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/3/30/Frikadeller_-_Hallwylska_museet_-_86897.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Frikadeller_-_Hallwylska_museet_-_86897.tif",
+  "Public domain",
+  "\nUnknown authorUnknown author"
+ ],
+ [
+  "Frikadellen_02",
+  "File:Karbanatek kapustovy.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Karbanatek_kapustovy.jpg/500px-Karbanatek_kapustovy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/1/15/Karbanatek_kapustovy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Karbanatek_kapustovy.jpg",
+  "Public domain",
+  "Czeva"
+ ],
+ [
+  "Frikadellen_03",
+  "File:Kotleta.JPG",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Kotleta.JPG/500px-Kotleta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/d/d0/Kotleta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Kotleta.JPG",
+  "Public domain",
+  "Digr"
+ ],
+ [
+  "Frikadellen_04",
+  "File:Minced-meat-74241 640.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Minced-meat-74241_640.jpg/500px-Minced-meat-74241_640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/6/61/Minced-meat-74241_640.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Minced-meat-74241_640.jpg",
+  "CC0",
+  "Lebensmittelfotos"
+ ],
+ [
+  "flavored_yogurt_01",
+  "File:01755jfMilka Crem Philippine Carabao Science City Munozfvf 10.JPG",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01755jfMilka_Crem_Philippine_Carabao_Science_City_Munozfvf_10.JPG/500px-01755jfMilka_Crem_Philippine_Carabao_Science_City_Munozfvf_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/e/ed/01755jfMilka_Crem_Philippine_Carabao_Science_City_Munozfvf_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:01755jfMilka_Crem_Philippine_Carabao_Science_City_Munozfvf_10.JPG",
+  "Public domain",
+  "Judgefloro"
+ ],
+ [
+  "flavored_yogurt_02",
+  "File:Cotton Candy Flavored Ice Cream Transgender.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cotton_Candy_Flavored_Ice_Cream_Transgender.jpg/500px-Cotton_Candy_Flavored_Ice_Cream_Transgender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/2/2c/Cotton_Candy_Flavored_Ice_Cream_Transgender.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Cotton_Candy_Flavored_Ice_Cream_Transgender.jpg",
+  "CC0",
+  "SnickerzzWP"
+ ],
+ [
+  "flavored_yogurt_03",
+  "File:Freeze-dried fruit yogurt crisps.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Freeze-dried_fruit_yogurt_crisps.jpg/500px-Freeze-dried_fruit_yogurt_crisps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/f/f0/Freeze-dried_fruit_yogurt_crisps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Freeze-dried_fruit_yogurt_crisps.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
+ ],
+ [
+  "flavored_yogurt_04",
+  "File:Fruit yogurt crisp.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fruit_yogurt_crisp.jpg/500px-Fruit_yogurt_crisp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/e/ea/Fruit_yogurt_crisp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Fruit_yogurt_crisp.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
+ ],
+ [
+  "flavored_yogurt_05",
+  "File:It is kind of like yogurt, but so much more full flavored- (3020941080).jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/It_is_kind_of_like_yogurt%2C_but_so_much_more_full_flavored-_%283020941080%29.jpg/500px-It_is_kind_of_like_yogurt%2C_but_so_much_more_full_flavored-_%283020941080%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/a/ae/It_is_kind_of_like_yogurt%2C_but_so_much_more_full_flavored-_%283020941080%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:It_is_kind_of_like_yogurt,_but_so_much_more_full_flavored-_(3020941080).jpg",
+  "CC0",
+  "cogdogblog"
+ ],
+ [
+  "flavored_yogurt_06",
+  "File:MyPlate gov Cultural Food (20241025-USDA-FNS-UNK-0027).jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0027%29.jpg/500px-MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0027%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/1/15/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0027%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0027).jpg",
+  "Public domain",
+  "USDAgov"
+ ],
+ [
+  "flavored_yogurt_07",
+  "File:MyPlate gov Cultural Food (20241025-USDA-FNS-UNK-0028).jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0028%29.jpg/500px-MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0028%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/e/e7/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0028%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0028).jpg",
+  "Public domain",
+  "USDAgov"
+ ],
+ [
+  "flavored_yogurt_08",
+  "File:MyPlate gov Cultural Food (20241025-USDA-FNS-UNK-0029).jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0029%29.jpg/500px-MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0029%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/2/2a/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0029%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0029).jpg",
+  "Public domain",
+  "USDAgov"
+ ],
+ [
+  "flavored_yogurt_09",
+  "File:MyPlate gov Cultural Food (20241025-USDA-FNS-UNK-0076).jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0076%29.jpg/500px-MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0076%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/d/da/MyPlate_gov_Cultural_Food_%2820241025-USDA-FNS-UNK-0076%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0076).jpg",
+  "Public domain",
+  "USDAgov"
+ ],
+ [
+  "flavored_yogurt_10",
+  "File:Stir-fry passion fruit yogurt.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Stir-fry_passion_fruit_yogurt.jpg/500px-Stir-fry_passion_fruit_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/b/b8/Stir-fry_passion_fruit_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Stir-fry_passion_fruit_yogurt.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
+ ],
+ [
+  "flavored_yogurt_11",
+  "File:Yogurt flavored hemp flowers.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Yogurt_flavored_hemp_flowers.jpg/500px-Yogurt_flavored_hemp_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/6/60/Yogurt_flavored_hemp_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Yogurt_flavored_hemp_flowers.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
+ ],
+ [
+  "yogurt_jam_01",
+  "File:Inside domestic refrigerator.JPG",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Inside_domestic_refrigerator.JPG/500px-Inside_domestic_refrigerator.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/8/8b/Inside_domestic_refrigerator.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Inside_domestic_refrigerator.JPG",
+  "Public domain",
+  "Cosoleto"
+ ],
+ [
+  "yogurt_jam_02",
+  "File:Rio de Janeiro, Brasilien Jan 25, 2025 06-50-48 AM.jpeg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rio_de_Janeiro%2C_Brasilien_Jan_25%2C_2025_06-50-48_AM.jpeg/500px-Rio_de_Janeiro%2C_Brasilien_Jan_25%2C_2025_06-50-48_AM.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/a/a5/Rio_de_Janeiro%2C_Brasilien_Jan_25%2C_2025_06-50-48_AM.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro,_Brasilien_Jan_25,_2025_06-50-48_AM.jpeg",
+  "CC0",
+  "Grandmaster Huon"
+ ],
+ [
+  "yogurt_jam_03",
+  "File:صن رايز رويال مكادي أكوا 278.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%D8%B5%D9%86_%D8%B1%D8%A7%D9%8A%D8%B2_%D8%B1%D9%88%D9%8A%D8%A7%D9%84_%D9%85%D9%83%D8%A7%D8%AF%D9%8A_%D8%A3%D9%83%D9%88%D8%A7_278.jpg/500px-%D8%B5%D9%86_%D8%B1%D8%A7%D9%8A%D8%B2_%D8%B1%D9%88%D9%8A%D8%A7%D9%84_%D9%85%D9%83%D8%A7%D8%AF%D9%8A_%D8%A3%D9%83%D9%88%D8%A7_278.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/e/ef/%D8%B5%D9%86_%D8%B1%D8%A7%D9%8A%D8%B2_%D8%B1%D9%88%D9%8A%D8%A7%D9%84_%D9%85%D9%83%D8%A7%D8%AF%D9%8A_%D8%A3%D9%83%D9%88%D8%A7_278.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%86_%D8%B1%D8%A7%D9%8A%D8%B2_%D8%B1%D9%88%D9%8A%D8%A7%D9%84_%D9%85%D9%83%D8%A7%D8%AF%D9%8A_%D8%A3%D9%83%D9%88%D8%A7_278.jpg",
+  "CC0",
+  "ديفيد عادل وهبة خليل 2"
+ ],
+ [
+  "yogurt_with_fruit_01",
+  "File:Apples,plums and yogurt.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Apples%2Cplums_and_yogurt.jpg/500px-Apples%2Cplums_and_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/3/3c/Apples%2Cplums_and_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Apples,plums_and_yogurt.jpg",
+  "CC0",
+  "Chandapiwa Malema"
+ ],
+ [
+  "yogurt_with_fruit_02",
+  "File:Cacao mass in yogurt.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Cacao_mass_in_yogurt.jpg/500px-Cacao_mass_in_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cacao_mass_in_yogurt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Cacao_mass_in_yogurt.jpg",
   "CC0",
   "OXpatR"
  ],
  [
-  "Joghurt_02",
-  "File:Turkish eggs - Cafe Coho, Queens Road, Brighton 2024-03-06.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Turkish_eggs_-_Cafe_Coho%2C_Queens_Road%2C_Brighton_2024-03-06.jpg/500px-Turkish_eggs_-_Cafe_Coho%2C_Queens_Road%2C_Brighton_2024-03-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/13/Turkish_eggs_-_Cafe_Coho%2C_Queens_Road%2C_Brighton_2024-03-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Turkish_eggs_-_Cafe_Coho,_Queens_Road,_Brighton_2024-03-06.jpg",
-  "CC0",
-  "Andy Li"
- ],
- [
-  "Joghurt_03",
-  "File:Yoghurt and spoon.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Yoghurt_and_spoon.jpg/500px-Yoghurt_and_spoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/fa/Yoghurt_and_spoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Yoghurt_and_spoon.jpg",
-  "CC0",
-  "Julikalucky"
- ],
- [
-  "Konfitüre_01",
-  "File:Crêpe à la confiture de fruit.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cr%C3%AApe_%C3%A0_la_confiture_de_fruit.jpg/500px-Cr%C3%AApe_%C3%A0_la_confiture_de_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/2/2e/Cr%C3%AApe_%C3%A0_la_confiture_de_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Cr%C3%AApe_%C3%A0_la_confiture_de_fruit.jpg",
-  "CC0",
-  "Line 1921"
- ],
- [
-  "Konfitüre_02",
-  "File:Fruits jam variants.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Fruits_jam_variants.jpg/500px-Fruits_jam_variants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/2/21/Fruits_jam_variants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Fruits_jam_variants.jpg",
-  "CC0",
-  "毒島みるく"
- ],
- [
-  "Konfitüre_03",
-  "File:Hallonsylt och apelsinmarmelad.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Hallonsylt_och_apelsinmarmelad.jpg/500px-Hallonsylt_och_apelsinmarmelad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/4/45/Hallonsylt_och_apelsinmarmelad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Hallonsylt_och_apelsinmarmelad.jpg",
-  "Public domain",
-  "Bianca Brandon-Cox"
- ],
- [
-  "Konfitüre_04",
-  "File:Mother Earth's Children p.26.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mother_Earth%27s_Children_p.26.jpg/500px-Mother_Earth%27s_Children_p.26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/d/d9/Mother_Earth%27s_Children_p.26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Mother_Earth%27s_Children_p.26.jpg",
-  "Public domain",
-  "Elizabeth Gordon (author)M. T. Penny Ross (illustrator)"
- ],
- [
-  "Konfitüre_05",
-  "File:Preserving-jam-frederick-daniel-hardy.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Preserving-jam-frederick-daniel-hardy.jpg/500px-Preserving-jam-frederick-daniel-hardy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a4/Preserving-jam-frederick-daniel-hardy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Preserving-jam-frederick-daniel-hardy.jpg",
-  "Public domain",
-  "Frederick Daniel Hardy"
- ],
- [
-  "Konfitüre_06",
-  "File:Reçel Satıcısı, Safranbolu 2014.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Re%C3%A7el_Sat%C4%B1c%C4%B1s%C4%B1%2C_Safranbolu_2014.jpg/500px-Re%C3%A7el_Sat%C4%B1c%C4%B1s%C4%B1%2C_Safranbolu_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/4/47/Re%C3%A7el_Sat%C4%B1c%C4%B1s%C4%B1%2C_Safranbolu_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Re%C3%A7el_Sat%C4%B1c%C4%B1s%C4%B1,_Safranbolu_2014.jpg",
-  "CC0",
-  "Hamdigumus"
- ],
- [
-  "Konfitüre_07",
-  "File:Scone with clotted cream and jam - Dyke Road Park Cafe 2025-08-10.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Scone_with_clotted_cream_and_jam_-_Dyke_Road_Park_Cafe_2025-08-10.jpg/500px-Scone_with_clotted_cream_and_jam_-_Dyke_Road_Park_Cafe_2025-08-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/09/Scone_with_clotted_cream_and_jam_-_Dyke_Road_Park_Cafe_2025-08-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Scone_with_clotted_cream_and_jam_-_Dyke_Road_Park_Cafe_2025-08-10.jpg",
-  "CC0",
-  "Andy Li"
- ],
- [
-  "Konfitüre_08",
-  "File:Sultana scone with Rodda's clotted cream and GAIL's organic jam - GAIL's 2024-05-31.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sultana_scone_with_Rodda%27s_clotted_cream_and_GAIL%27s_organic_jam_-_GAIL%27s_2024-05-31.jpg/500px-Sultana_scone_with_Rodda%27s_clotted_cream_and_GAIL%27s_organic_jam_-_GAIL%27s_2024-05-31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sultana_scone_with_Rodda%27s_clotted_cream_and_GAIL%27s_organic_jam_-_GAIL%27s_2024-05-31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Sultana_scone_with_Rodda%27s_clotted_cream_and_GAIL%27s_organic_jam_-_GAIL%27s_2024-05-31.jpg",
-  "CC0",
-  "Andy Li"
- ],
- [
-  "Konfitüre_09",
-  "File:The Little Jam Thief.jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3b/The_Little_Jam_Thief.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3b/The_Little_Jam_Thief.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:The_Little_Jam_Thief.jpg",
-  "Public domain",
-  "This book is part of the Pearl Series by McLoughlin Bros. Publishers."
- ],
- [
-  "Kräuterlikör_01",
-  "File:(Barcelona) A Bridge over a mountain Stream - Gorges du Guiers Mort, Chartreuse - 1802 - William Turner - Tate Britain.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%28Barcelona%29_A_Bridge_over_a_mountain_Stream_-_Gorges_du_Guiers_Mort%2C_Chartreuse_-_1802_-_William_Turner_-_Tate_Britain.jpg/500px-%28Barcelona%29_A_Bridge_over_a_mountain_Stream_-_Gorges_du_Guiers_Mort%2C_Chartreuse_-_1802_-_William_Turner_-_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/50/%28Barcelona%29_A_Bridge_over_a_mountain_Stream_-_Gorges_du_Guiers_Mort%2C_Chartreuse_-_1802_-_William_Turner_-_Tate_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:(Barcelona)_A_Bridge_over_a_mountain_Stream_-_Gorges_du_Guiers_Mort,_Chartreuse_-_1802_-_William_Turner_-_Tate_Britain.jpg",
-  "Public domain",
-  "Didier Descouens"
- ],
- [
-  "Kräuterlikör_02",
-  "File:Aug2024. Herbal liquors in Thailand reputed to increase libido.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Aug2024._Herbal_liquors_in_Thailand_reputed_to_increase_libido.jpg/500px-Aug2024._Herbal_liquors_in_Thailand_reputed_to_increase_libido.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/c/c6/Aug2024._Herbal_liquors_in_Thailand_reputed_to_increase_libido.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Aug2024._Herbal_liquors_in_Thailand_reputed_to_increase_libido.jpg",
-  "CC0",
-  "Ridiculopathy"
- ],
- [
-  "Kräuterlikör_03",
-  "File:Chartreuse-fake-2.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chartreuse-fake-2.jpg/500px-Chartreuse-fake-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5c/Chartreuse-fake-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Chartreuse-fake-2.jpg",
-  "Public domain",
-  "TwoWings"
- ],
- [
-  "Kräuterlikör_04",
-  "File:Chartreuse-fake-3.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chartreuse-fake-3.jpg/500px-Chartreuse-fake-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e8/Chartreuse-fake-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Chartreuse-fake-3.jpg",
-  "Public domain",
-  "TwoWings"
- ],
- [
-  "Kräuterlikör_05",
-  "File:Chartreuse-fake-4.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Chartreuse-fake-4.jpg/500px-Chartreuse-fake-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/6/62/Chartreuse-fake-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Chartreuse-fake-4.jpg",
-  "Public domain",
-  "TwoWings"
- ],
- [
-  "Kräuterlikör_06",
-  "File:Chartreuse-fake.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Chartreuse-fake.jpg/500px-Chartreuse-fake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/4/46/Chartreuse-fake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Chartreuse-fake.jpg",
-  "Public domain",
-  "TwoWings"
- ],
- [
-  "Kräuterlikör_07",
-  "File:Chartreuse-fake2.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Chartreuse-fake2.jpg/500px-Chartreuse-fake2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/d/d8/Chartreuse-fake2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Chartreuse-fake2.jpg",
-  "Public domain",
-  "[User:TwoWings]"
- ],
- [
-  "Kräuterlikör_08",
-  "File:Douai - Musée de la Chartreuse - Marie Madeleine méditant (1625-1631) - Jan Lievens.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Marie_Madeleine_m%C3%A9ditant_%281625-1631%29_-_Jan_Lievens.jpg/500px-Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Marie_Madeleine_m%C3%A9ditant_%281625-1631%29_-_Jan_Lievens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5a/Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Marie_Madeleine_m%C3%A9ditant_%281625-1631%29_-_Jan_Lievens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Marie_Madeleine_m%C3%A9ditant_(1625-1631)_-_Jan_Lievens.jpg",
-  "Public domain",
-  "Didier Descouens"
- ],
- [
-  "Kräuterlikör_09",
-  "File:Douai - Musée de la Chartreuse - Saint Jérôme méditant Vers 1540 - Marinus van Reymerswaele Inv. 234 75x107.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Saint_J%C3%A9r%C3%B4me_m%C3%A9ditant_Vers_1540_-_Marinus_van_Reymerswaele_Inv._234_75x107.jpg/500px-Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Saint_J%C3%A9r%C3%B4me_m%C3%A9ditant_Vers_1540_-_Marinus_van_Reymerswaele_Inv._234_75x107.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a9/Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Saint_J%C3%A9r%C3%B4me_m%C3%A9ditant_Vers_1540_-_Marinus_van_Reymerswaele_Inv._234_75x107.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Douai_-_Mus%C3%A9e_de_la_Chartreuse_-_Saint_J%C3%A9r%C3%B4me_m%C3%A9ditant_Vers_1540_-_Marinus_van_Reymerswaele_Inv._234_75x107.jpg",
-  "Public domain",
-  "Didier Descouens"
- ],
- [
-  "Kräuterlikör_10",
-  "File:Kümmerling.JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/K%C3%BCmmerling.JPG/500px-K%C3%BCmmerling.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/32/K%C3%BCmmerling.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:K%C3%BCmmerling.JPG",
-  "Public domain",
-  "joho345"
- ],
- [
-  "Kräuterlikör_11",
-  "File:Kümmerlinghaupt.JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/K%C3%BCmmerlinghaupt.JPG/500px-K%C3%BCmmerlinghaupt.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/84/K%C3%BCmmerlinghaupt.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:K%C3%BCmmerlinghaupt.JPG",
-  "Public domain",
-  "joho345"
- ],
- [
-  "Kräuterlikör_12",
-  "File:Le Bateau de sauvetage par Édouard Houssin.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Le_Bateau_de_sauvetage_par_%C3%89douard_Houssin.jpg/500px-Le_Bateau_de_sauvetage_par_%C3%89douard_Houssin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/7/72/Le_Bateau_de_sauvetage_par_%C3%89douard_Houssin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Le_Bateau_de_sauvetage_par_%C3%89douard_Houssin.jpg",
-  "Public domain",
-  "JackyM59"
- ],
- [
-  "Margarine_Brot_01",
-  "File:Feldpost von Hans 1943-02-13 4.JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Feldpost_von_Hans_1943-02-13_4.JPG/500px-Feldpost_von_Hans_1943-02-13_4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/53/Feldpost_von_Hans_1943-02-13_4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Feldpost_von_Hans_1943-02-13_4.JPG",
-  "Public domain",
-  "Thirunavukkarasye-Raveendran"
- ],
- [
-  "Obstler_01",
-  "File:Beniamin Obstler por. kawaler VM.jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/d/d6/Beniamin_Obstler_por._kawaler_VM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/d/d6/Beniamin_Obstler_por._kawaler_VM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Beniamin_Obstler_por._kawaler_VM.jpg",
-  "Public domain",
-  "Unknown authorUnknown author"
- ],
- [
-  "Obstler_02",
-  "File:Cusenier Peach brandy, liqueur de pêches - affiche - Pal - btv1b9016396c.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_-_affiche_-_Pal_-_btv1b9016396c.jpg/500px-Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_-_affiche_-_Pal_-_btv1b9016396c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/f0/Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_-_affiche_-_Pal_-_btv1b9016396c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Cusenier_Peach_brandy,_liqueur_de_p%C3%AAches_-_affiche_-_Pal_-_btv1b9016396c.jpg",
-  "Public domain",
-  "\nPal (1855-1942). Illustrateur"
- ],
- [
-  "Obstler_03",
-  "File:Cusenier Peach brandy, liqueur de pêches affiche, Pal.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_affiche%2C_Pal.jpg/500px-Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_affiche%2C_Pal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/f9/Cusenier_Peach_brandy%2C_liqueur_de_p%C3%AAches_affiche%2C_Pal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Cusenier_Peach_brandy,_liqueur_de_p%C3%AAches_affiche,_Pal.jpg",
-  "Public domain",
-  "Pal (1855-1942). Illustrateur"
- ],
- [
-  "Obstler_04",
-  "File:Havellaender Obstler.jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5d/Havellaender_Obstler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5d/Havellaender_Obstler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Havellaender_Obstler.jpg",
-  "Public domain",
-  "User:Mahlum"
- ],
- [
-  "Obstler_05",
-  "File:Hölzernes Relief am Haus Bahnhofstr. 26 (1).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%281%29.jpg/500px-H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/fe/H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_(1).jpg",
-  "CC0",
-  "Koffeeinist"
- ],
- [
-  "Obstler_06",
-  "File:Hölzernes Relief am Haus Bahnhofstr. 26 (2).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%282%29.jpg/500px-H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5e/H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:H%C3%B6lzernes_Relief_am_Haus_Bahnhofstr._26_(2).jpg",
-  "CC0",
-  "Koffeeinist"
- ],
- [
-  "Obstler_07",
-  "File:Pálinkafőző kunyhó.jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e3/P%C3%A1linkaf%C5%91z%C5%91_kunyh%C3%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e3/P%C3%A1linkaf%C5%91z%C5%91_kunyh%C3%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:P%C3%A1linkaf%C5%91z%C5%91_kunyh%C3%B3.jpg",
-  "Public domain",
-  "Unknown authorUnknown author"
- ],
- [
-  "Obstler_08",
-  "File:Zwack Kosher.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Zwack_Kosher.jpg/500px-Zwack_Kosher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/e/eb/Zwack_Kosher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Zwack_Kosher.jpg",
-  "CC0",
-  "Vorann Gencov"
- ],
- [
-  "mango_cut_01",
-  "File:Cut Miyazaki mango.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cut_Miyazaki_mango.jpg/500px-Cut_Miyazaki_mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a8/Cut_Miyazaki_mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Cut_Miyazaki_mango.jpg",
-  "CC0",
-  "Sundar"
- ],
- [
-  "mango_cut_02",
-  "File:Fruit Vendor Cutting Mango.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Fruit_Vendor_Cutting_Mango.jpg/500px-Fruit_Vendor_Cutting_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/14/Fruit_Vendor_Cutting_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Fruit_Vendor_Cutting_Mango.jpg",
-  "CC0",
-  "safaritravelplus"
- ],
- [
-  "mango_cut_03",
-  "File:Hedgehog mangoes.JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Hedgehog_mangoes.JPG/500px-Hedgehog_mangoes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/6/61/Hedgehog_mangoes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Hedgehog_mangoes.JPG",
-  "Public domain",
-  "Macaddct1984 at en.wikipedia"
- ],
- [
-  "mango_cut_04",
-  "File:Mango Majesty Artful Ambrosia Arrangement by Raju C Reddy.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mango_Majesty_Artful_Ambrosia_Arrangement_by_Raju_C_Reddy.jpg/500px-Mango_Majesty_Artful_Ambrosia_Arrangement_by_Raju_C_Reddy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/88/Mango_Majesty_Artful_Ambrosia_Arrangement_by_Raju_C_Reddy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Mango_Majesty_Artful_Ambrosia_Arrangement_by_Raju_C_Reddy.jpg",
-  "CC0",
-  "rajucreddy"
- ],
- [
-  "mango_cut_05",
-  "File:Mango dish.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Mango_dish.jpg/500px-Mango_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/1d/Mango_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Mango_dish.jpg",
-  "CC0",
-  "Acmekool"
- ],
- [
-  "mango_cut_06",
-  "File:RECALLED – Mango Products (8010223009).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e7/RECALLED_%E2%80%93_Mango_Products_%288010223009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e7/RECALLED_%E2%80%93_Mango_Products_%288010223009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_Products_(8010223009).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_07",
-  "File:RECALLED – Mango Products (8010223443).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/b/b7/RECALLED_%E2%80%93_Mango_Products_%288010223443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/b/b7/RECALLED_%E2%80%93_Mango_Products_%288010223443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_Products_(8010223443).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_08",
-  "File:RECALLED – Mango Products (8010230886).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/8/85/RECALLED_%E2%80%93_Mango_Products_%288010230886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/8/85/RECALLED_%E2%80%93_Mango_Products_%288010230886%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_Products_(8010230886).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_09",
-  "File:RECALLED – Mango products (8001061268).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/RECALLED_%E2%80%93_Mango_products_%288001061268%29.jpg/500px-RECALLED_%E2%80%93_Mango_products_%288001061268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/1f/RECALLED_%E2%80%93_Mango_products_%288001061268%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_products_(8001061268).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_10",
-  "File:RECALLED – Mango products (8001061786).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/f/ff/RECALLED_%E2%80%93_Mango_products_%288001061786%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/f/ff/RECALLED_%E2%80%93_Mango_products_%288001061786%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_products_(8001061786).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_11",
-  "File:RECALLED – Mango products (8001063938).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/RECALLED_%E2%80%93_Mango_products_%288001063938%29.jpg/500px-RECALLED_%E2%80%93_Mango_products_%288001063938%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/15/RECALLED_%E2%80%93_Mango_products_%288001063938%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_products_(8001063938).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "mango_cut_12",
-  "File:RECALLED – Mango products (8001064132).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/RECALLED_%E2%80%93_Mango_products_%288001064132%29.jpg/500px-RECALLED_%E2%80%93_Mango_products_%288001064132%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3f/RECALLED_%E2%80%93_Mango_products_%288001064132%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Mango_products_(8001064132).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "margarine_tub_01",
-  "File:Brelett 550g.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Brelett_550g.jpg/500px-Brelett_550g.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/a/a5/Brelett_550g.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Brelett_550g.jpg",
-  "Public domain",
-  "Alasdair McLellan"
- ],
- [
-  "margarine_tub_02",
-  "File:Brelett Oliven.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Brelett_Oliven.jpg/500px-Brelett_Oliven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/e/ed/Brelett_Oliven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Brelett_Oliven.jpg",
-  "Public domain",
-  "Alasdair McLellan"
- ],
- [
-  "margarine_tub_03",
-  "File:Drug Disposal (5664574925).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Drug_Disposal_%285664574925%29.jpg/500px-Drug_Disposal_%285664574925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/02/Drug_Disposal_%285664574925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Drug_Disposal_(5664574925).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "margarine_tub_04",
-  "File:HOMANN Resi-Schmelz1.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/HOMANN_Resi-Schmelz1.jpg/500px-HOMANN_Resi-Schmelz1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/12/HOMANN_Resi-Schmelz1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:HOMANN_Resi-Schmelz1.jpg",
-  "CC0",
-  "Seli82"
- ],
- [
-  "margarine_tub_05",
-  "File:HOMANN Resi-Schmelz2.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HOMANN_Resi-Schmelz2.jpg/500px-HOMANN_Resi-Schmelz2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/9/95/HOMANN_Resi-Schmelz2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:HOMANN_Resi-Schmelz2.jpg",
-  "CC0",
-  "Seli82"
- ],
- [
-  "margarine_tub_06",
-  "File:Lätta - (halbfettmargarine).JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/L%C3%A4tta_-_%28halbfettmargarine%29.JPG/500px-L%C3%A4tta_-_%28halbfettmargarine%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/06/L%C3%A4tta_-_%28halbfettmargarine%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:L%C3%A4tta_-_(halbfettmargarine).JPG",
-  "CC0",
-  "Capun"
- ],
- [
-  "margarine_tub_07",
-  "File:Skizzenbuch II 1910 pg. 47.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Skizzenbuch_II_1910_pg._47.jpg/500px-Skizzenbuch_II_1910_pg._47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5a/Skizzenbuch_II_1910_pg._47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Skizzenbuch_II_1910_pg._47.jpg",
-  "Public domain",
-  "Heinrich Kley"
- ],
- [
-  "pineapple_slices_01",
-  "File:Ananas comosus slices.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ananas_comosus_slices.jpg/500px-Ananas_comosus_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ananas_comosus_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Ananas_comosus_slices.jpg",
-  "Public domain",
-  ""
- ],
- [
-  "pineapple_slices_02",
-  "File:Hawaiian canned pineapple, 1914.png",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hawaiian_canned_pineapple%2C_1914.png/500px-Hawaiian_canned_pineapple%2C_1914.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hawaiian_canned_pineapple%2C_1914.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Hawaiian_canned_pineapple,_1914.png",
-  "Public domain",
-  "Hawaiian Pineapple Packers' Association\n\n(Life time: n/a)"
- ],
- [
-  "pineapple_slices_03",
-  "File:Pineapple, compliment to our diet.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Pineapple%2C_compliment_to_our_diet.jpg/500px-Pineapple%2C_compliment_to_our_diet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/82/Pineapple%2C_compliment_to_our_diet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Pineapple,_compliment_to_our_diet.jpg",
-  "CC0",
-  "Synkubito"
- ],
- [
-  "pineapple_slices_04",
-  "File:Pineapple-2540622.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pineapple-2540622.jpg/500px-Pineapple-2540622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3f/Pineapple-2540622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Pineapple-2540622.jpg",
-  "CC0",
-  "public domain"
- ],
- [
-  "pineapple_slices_05",
-  "File:Pineapple - Massachusetts.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pineapple_-_Massachusetts.jpg/500px-Pineapple_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/8/88/Pineapple_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Pineapple_-_Massachusetts.jpg",
-  "CC0",
-  "Daderot"
- ],
- [
-  "shot_glass_01",
-  "File:Becherovka02.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Becherovka02.jpg/500px-Becherovka02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/9/9c/Becherovka02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Becherovka02.jpg",
-  "Public domain",
-  "Priwo"
- ],
- [
-  "shot_glass_02",
-  "File:Exterieuraffiche 'Elixir Op Signorken' voor stokerij Breckpot-Crabeels, Mechelen, ca. 1905.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Exterieuraffiche_%27Elixir_Op_Signorken%27_voor_stokerij_Breckpot-Crabeels%2C_Mechelen%2C_ca._1905.jpg/500px-Exterieuraffiche_%27Elixir_Op_Signorken%27_voor_stokerij_Breckpot-Crabeels%2C_Mechelen%2C_ca._1905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/f7/Exterieuraffiche_%27Elixir_Op_Signorken%27_voor_stokerij_Breckpot-Crabeels%2C_Mechelen%2C_ca._1905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Exterieuraffiche_%27Elixir_Op_Signorken%27_voor_stokerij_Breckpot-Crabeels,_Mechelen,_ca._1905.jpg",
-  "Public domain",
-  "\nOnbekend"
- ],
- [
-  "shot_glass_03",
-  "File:Kieliszki Ząbkowice 1920 Model 1089 shot glasses.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg/500px-Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/c/c6/Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Kieliszki_Z%C4%85bkowice_1920_Model_1089_shot_glasses.jpg",
-  "Public domain",
-  "Стеклозавод «Зомбковицы», до 1917 года"
- ],
- [
-  "shot_glass_04",
-  "File:Pekmez.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pekmez.jpg/500px-Pekmez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/d/da/Pekmez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Pekmez.jpg",
-  "CC0",
-  "Martin Henke"
- ],
- [
-  "shot_glass_05",
-  "File:Ruby Stained Shot Glass Personalized to Fennie.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Ruby_Stained_Shot_Glass_Personalized_to_Fennie.jpg/500px-Ruby_Stained_Shot_Glass_Personalized_to_Fennie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/c/ca/Ruby_Stained_Shot_Glass_Personalized_to_Fennie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Ruby_Stained_Shot_Glass_Personalized_to_Fennie.jpg",
-  "Public domain",
-  "Unknown authorUnknown author"
- ],
- [
-  "shot_glass_06",
-  "File:Ruby Stained Shot Glass Personalized to Marie Hund.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ruby_Stained_Shot_Glass_Personalized_to_Marie_Hund.jpg/500px-Ruby_Stained_Shot_Glass_Personalized_to_Marie_Hund.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/9/95/Ruby_Stained_Shot_Glass_Personalized_to_Marie_Hund.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Ruby_Stained_Shot_Glass_Personalized_to_Marie_Hund.jpg",
-  "Public domain",
-  "Unknown authorUnknown author"
- ],
- [
-  "shot_glass_07",
-  "File:Ruby Stained Shot Glass With Pressed Nail Pattern.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg/500px-Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/09/Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg",
-  "Public domain",
-  "Unknown authorUnknown author"
- ],
- [
-  "shot_glass_08",
-  "File:Shot Glass Huta Telekhany Cieliachany Russian Empire before 1915 01.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_01.jpg/500px-Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/f4/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_01.jpg",
-  "Public domain",
-  "Chernikhov, Turok and Rosenblum"
- ],
- [
-  "shot_glass_09",
-  "File:Shot Glass Huta Telekhany Cieliachany Russian Empire before 1915 02.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_02.jpg/500px-Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3a/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_02.jpg",
-  "Public domain",
-  "Chernikhov, Turok and Rosenblum"
- ],
- [
-  "shot_glass_10",
-  "File:Shot Glass Huta Telekhany Cieliachany Russian Empire before 1915 03.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_03.jpg/500px-Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/b/bd/Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Shot_Glass_Huta_Telekhany_Cieliachany_Russian_Empire_before_1915_03.jpg",
-  "Public domain",
-  "Chernikhov, Turok and Rosenblum"
- ],
- [
-  "sliced_mango_01",
-  "File:3535Mango slices 02.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/3535Mango_slices_02.jpg/500px-3535Mango_slices_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/3d/3535Mango_slices_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_02.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_02",
-  "File:3535Mango slices 03.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/3535Mango_slices_03.jpg/500px-3535Mango_slices_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/b/be/3535Mango_slices_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_03.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_03",
-  "File:3535Mango slices 05.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/3535Mango_slices_05.jpg/500px-3535Mango_slices_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e7/3535Mango_slices_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_05.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_04",
-  "File:3535Mango slices 07.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/3535Mango_slices_07.jpg/500px-3535Mango_slices_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/d/db/3535Mango_slices_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_07.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_05",
-  "File:3535Mango slices 08.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/3535Mango_slices_08.jpg/500px-3535Mango_slices_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/4/4f/3535Mango_slices_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_08.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_06",
-  "File:3535Mango slices 09.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/3535Mango_slices_09.jpg/500px-3535Mango_slices_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/7/7d/3535Mango_slices_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_09.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_07",
-  "File:3535Mango slices 10.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/3535Mango_slices_10.jpg/500px-3535Mango_slices_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/7/7c/3535Mango_slices_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_10.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_08",
-  "File:3535Mango slices 11.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/3535Mango_slices_11.jpg/500px-3535Mango_slices_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/3/35/3535Mango_slices_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_11.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_09",
-  "File:3535Mango slices 12.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/3535Mango_slices_12.jpg/500px-3535Mango_slices_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/9/9d/3535Mango_slices_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_12.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_10",
-  "File:3535Mango slices 15.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/3535Mango_slices_15.jpg/500px-3535Mango_slices_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/b/b9/3535Mango_slices_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_15.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_11",
-  "File:3535Mango slices 17.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/3535Mango_slices_17.jpg/500px-3535Mango_slices_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/fe/3535Mango_slices_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:3535Mango_slices_17.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "sliced_mango_12",
-  "File:5553Jollibee products Sliced mangoes 13.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/5553Jollibee_products_Sliced_mangoes_13.jpg/500px-5553Jollibee_products_Sliced_mangoes_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/9/93/5553Jollibee_products_Sliced_mangoes_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:5553Jollibee_products_Sliced_mangoes_13.jpg",
-  "CC0",
-  "Judgefloro"
- ],
- [
-  "strawberry_jam_01",
-  "File:Comparison of Strawberry Jam and Jelly.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Comparison_of_Strawberry_Jam_and_Jelly.jpg/500px-Comparison_of_Strawberry_Jam_and_Jelly.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/1/1d/Comparison_of_Strawberry_Jam_and_Jelly.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Comparison_of_Strawberry_Jam_and_Jelly.jpg",
-  "CC0",
-  "Alabama Extension"
- ],
- [
-  "strawberry_jam_02",
-  "File:Delicious pancakes.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Delicious_pancakes.jpg/500px-Delicious_pancakes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/b/b3/Delicious_pancakes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Delicious_pancakes.jpg",
-  "CC0",
-  ""
- ],
- [
-  "strawberry_jam_03",
-  "File:Exploding Strawberry Jar.JPG",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Exploding_Strawberry_Jar.JPG/500px-Exploding_Strawberry_Jar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/d/d2/Exploding_Strawberry_Jar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Exploding_Strawberry_Jar.JPG",
-  "Public domain",
-  "Hughespr"
- ],
- [
-  "strawberry_jam_04",
-  "File:Hamantaschen, strawberry on pan.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hamantaschen%2C_strawberry_on_pan.jpg/500px-Hamantaschen%2C_strawberry_on_pan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/f/f3/Hamantaschen%2C_strawberry_on_pan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Hamantaschen,_strawberry_on_pan.jpg",
-  "CC0",
-  "Eden Aviv"
- ],
- [
-  "strawberry_jam_05",
-  "File:Home-canned strawberry jam.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Home-canned_strawberry_jam.jpg/500px-Home-canned_strawberry_jam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/c/cf/Home-canned_strawberry_jam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Home-canned_strawberry_jam.jpg",
-  "CC0",
-  "Nutrition, Food Safety &amp; Health"
- ],
- [
-  "strawberry_jam_06",
-  "File:Jam pan 002.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Jam_pan_002.jpg/500px-Jam_pan_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/0/00/Jam_pan_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Jam_pan_002.jpg",
-  "CC0",
-  "Ocdp"
- ],
- [
-  "strawberry_jam_07",
-  "File:Strawberry jam (home preservation).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Strawberry_jam_%28home_preservation%29.jpg/500px-Strawberry_jam_%28home_preservation%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/4/43/Strawberry_jam_%28home_preservation%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Strawberry_jam_(home_preservation).jpg",
-  "CC0",
-  "Nutrition, Food Safety &amp; Health"
- ],
- [
-  "strawberry_jam_08",
-  "File:Strawberry jam close up.jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Strawberry_jam_close_up.jpg/500px-Strawberry_jam_close_up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/5/5f/Strawberry_jam_close_up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:Strawberry_jam_close_up.jpg",
-  "CC0",
-  "Nutrition, Food Safety &amp; Health"
- ],
- [
-  "yogurt_cup_01",
+  "yogurt_with_fruit_03",
   "File:Girl Eating Fruit Cup With Yogurt - DPLA - ac1407901ecacd55b6b463fefb632198.jpg",
   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Girl_Eating_Fruit_Cup_With_Yogurt_-_DPLA_-_ac1407901ecacd55b6b463fefb632198.jpg/500px-Girl_Eating_Fruit_Cup_With_Yogurt_-_DPLA_-_ac1407901ecacd55b6b463fefb632198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "https://upload.wikimedia.org/wikipedia/commons/2/2b/Girl_Eating_Fruit_Cup_With_Yogurt_-_DPLA_-_ac1407901ecacd55b6b463fefb632198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -792,66 +189,39 @@
   "Department of Agriculture. Office of Governmental and Public Affairs. Photography Division.??"
  ],
  [
-  "yogurt_cup_02",
-  "File:RECALLED - YoBaby Peach-Pear Yogurt Cups (14312958189).jpg",
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/RECALLED_-_YoBaby_Peach-Pear_Yogurt_Cups_%2814312958189%29.jpg/500px-RECALLED_-_YoBaby_Peach-Pear_Yogurt_Cups_%2814312958189%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "https://upload.wikimedia.org/wikipedia/commons/2/27/RECALLED_-_YoBaby_Peach-Pear_Yogurt_Cups_%2814312958189%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_-_YoBaby_Peach-Pear_Yogurt_Cups_(14312958189).jpg",
+  "yogurt_with_fruit_04",
+  "File:Girl eating yogurt parfait - Flickr - USDAgov.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Girl_eating_yogurt_parfait_-_Flickr_-_USDAgov.jpg/500px-Girl_eating_yogurt_parfait_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/5/56/Girl_eating_yogurt_parfait_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Girl_eating_yogurt_parfait_-_Flickr_-_USDAgov.jpg",
   "Public domain",
-  "The U.S. Food and Drug Administration"
+  "U.S. Department of Agriculture"
  ],
  [
-  "yogurt_cup_03",
-  "File:RECALLED – Parfait Yogurt Cups (22038331129).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/5/50/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822038331129%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/5/50/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822038331129%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22038331129).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
+  "yogurt_with_fruit_05",
+  "File:Yogurt-coated dehydrated orange slices.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Yogurt-coated_dehydrated_orange_slices.jpg/500px-Yogurt-coated_dehydrated_orange_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/0/02/Yogurt-coated_dehydrated_orange_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Yogurt-coated_dehydrated_orange_slices.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
  ],
  [
-  "yogurt_cup_04",
-  "File:RECALLED – Parfait Yogurt Cups (22038332129).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/d/db/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822038332129%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/d/db/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822038332129%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22038332129).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
+  "yogurt_with_fruit_06",
+  "File:Yogurt citrus slices.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Yogurt_citrus_slices.jpg/500px-Yogurt_citrus_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/3/3b/Yogurt_citrus_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Yogurt_citrus_slices.jpg",
+  "CC0",
+  "Fumikas Sagisavas"
  ],
  [
-  "yogurt_cup_05",
-  "File:RECALLED – Parfait Yogurt Cups (22199133366).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/8/8a/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133366%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/8/8a/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133366%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22199133366).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "yogurt_cup_06",
-  "File:RECALLED – Parfait Yogurt Cups (22199133466).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/c/c5/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133466%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/c/c5/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133466%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22199133466).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "yogurt_cup_07",
-  "File:RECALLED – Parfait Yogurt Cups (22199133476).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/a/ac/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133476%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/a/ac/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822199133476%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22199133476).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
- ],
- [
-  "yogurt_cup_08",
-  "File:RECALLED – Parfait Yogurt Cups (22225219185).jpg",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e2/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822225219185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "https://upload.wikimedia.org/wikipedia/commons/e/e2/RECALLED_%E2%80%93_Parfait_Yogurt_Cups_%2822225219185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "https://commons.wikimedia.org/wiki/File:RECALLED_%E2%80%93_Parfait_Yogurt_Cups_(22225219185).jpg",
-  "Public domain",
-  "The U.S. Food and Drug Administration"
+  "yogurt_with_fruit_07",
+  "File:Yogurt with raisins and banana - Massachusetts.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Yogurt_with_raisins_and_banana_-_Massachusetts.jpg/500px-Yogurt_with_raisins_and_banana_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "https://upload.wikimedia.org/wikipedia/commons/0/0b/Yogurt_with_raisins_and_banana_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "https://commons.wikimedia.org/wiki/File:Yogurt_with_raisins_and_banana_-_Massachusetts.jpg",
+  "CC0",
+  "Daderot"
  ]
 ]
