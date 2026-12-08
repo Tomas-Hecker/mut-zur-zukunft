@@ -209,6 +209,6 @@
     "Was CO₂ ohne Preis kostet": e("Eine Abgabe auf CO₂, das heute noch keinen Preis hat, und wie das Geld als Klimageld an alle zurückfließt.", "co2"),
     "Dämmen, Fenster, Wärmepumpe": e("Rechnet für ein Mietshaus, was eine Sanierung Mieter, Vermieter und Staat kostet, heute und mit der Reform.", "wp"),
     "Die Zusammenhänge erklärt": e("Antworten auf die häufigsten Fragen zur Reform."),
-    "Woher die Zahlen kommen": e("Jede Annahme des Rechners mit Wert, Herleitung, Quelle und Stelle im Buch. Die Werte mit Eingabefeld kannst du selbst ändern, dann rechnet der ganze Rechner neu. Neben einem geänderten Wert steht der Wert aus dem Buch.", "c2"),
+    "Woher die Zahlen kommen": e("Jede Annahme des Rechners mit Wert, Herleitung, Quelle und Stelle im Buch. Die Werte mit Eingabefeld kannst du selbst ändern, dann rechnet der ganze Rechner neu. Werte der Art „Recht“ gelten heute per Gesetz und sind darum fest. Neben einem geänderten Wert steht der Wert aus dem Buch.", "c2"),
   });
 })();
