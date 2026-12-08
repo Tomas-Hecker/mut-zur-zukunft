@@ -2804,7 +2804,7 @@ function qEinh(anz, v, u) {
   if (nah(x, v)) return { u: "x", t };
   return null;
 }
-const qAnz = (v, u) => u === "pct" ? +(v * 100).toFixed(4) : +v.toFixed(6);
+const qAnz = (v, u) => (u === "pct" ? +(v * 100).toFixed(4) : +v.toFixed(6)).toLocaleString("de-DE", { maximumFractionDigits: 6 });   // 08.12.2026: mit Tausenderpunkt
     function qNeu(k) {   // nach einer Änderung alles neu rechnen, Fokus auf der Zeile halten
       updateAll();
       const z = document.getElementById("ann-" + k), el = z && z.querySelector(".qin"); if (el) el.focus({ preventScroll: true });
@@ -2829,9 +2829,9 @@ function renderQuellen() {
     if (!rows.length) return "";
     const tr = rows.map(([k, lbl, typ, anz, her, qu, bu, aktiv, nv, u]) => {
       const geaendert = u && k in A && typeof A[k] === "number" && A[k] !== A0[k];
-      const qe = typ !== "Berechnet" && !Q_FEST.has(k) && k in A && typeof A0[k] === "number" ? qEinh(anz, A0[k], u) : null;
+      const qe = typ !== "Berechnet" && typ !== "Recht" && !Q_FEST.has(k) && k in A && typeof A0[k] === "number" ? qEinh(anz, A0[k], u) : null;
       const wert = qe
-        ? `<span class="qe"><input class="qin" type="number" step="any" inputmode="decimal" data-k="${esc(k)}" data-u="${qe.u}" value="${qAnz(A[k], qe.u)}" aria-label="${esc(lbl)}"><span class="qu">${esc(qe.t)}</span></span>`
+        ? `<span class="qe"><input class="qin" type="text" inputmode="decimal" data-k="${esc(k)}" data-u="${qe.u}" value="${qAnz(A[k], qe.u)}" aria-label="${esc(lbl)}"><span class="qu">${esc(qe.t)}</span></span>`
               + (geaendert ? `<small class="qalt">Buch: ${esc(anz)} <button type="button" class="qback" data-k="${esc(k)}">zurück</button></small>` : "")
             : esc(anz);
       const quellen = qu.length ? `<span class="qk">Quelle:</span> ` + qu.map(([t, url]) => url ? `<a class="ql" href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)).join("; ") : "";
@@ -2845,7 +2845,7 @@ function renderQuellen() {
   }).join("");
   box.querySelectorAll("details").forEach(d => d.addEventListener("toggle", postHeight));
       box.querySelectorAll(".qin").forEach(el => el.addEventListener("change", () => {
-        const v = parseFloat(String(el.value).replace(",", ".")); if (!isFinite(v)) return;
+        const v = parseFloat(String(el.value).replace(/\s/g, "").replace(/\./g, "").replace(",", ".")); if (!isFinite(v)) return;
         A[el.dataset.k] = el.dataset.u === "pct" ? v / 100 : v; qNeu(el.dataset.k);
       }));
       box.querySelectorAll(".qback").forEach(b => b.onclick = () => { A[b.dataset.k] = A0[b.dataset.k]; qNeu(b.dataset.k); });
