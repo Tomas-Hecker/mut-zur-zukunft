@@ -27,7 +27,7 @@ RECHNER = [  # Ordner, Name im Menü, Kurzbeschreibung für die Startseite
 ]
 # Seiten, die nur auf der Buch-Homepage existieren
 NUR_BUCH = ("buch/", "steuerrechner/", "vortraege/", "gesundheitsrechner/", "steuerlast/", "ueber-mich.html")
-KOPIEREN = ["cockpit.css", "profil.js", "satz.js", "info.js", "methode.js", "wetter"]  # fehlende werden übersprungen
+KOPIEREN = ["cockpit.css", "profil.js", "satz.js", "info.js", "methode.js", "wirtschaft.js", "teilen.js", "wetter"]  # fehlende werden übersprungen
 ENTFERNEN = ["tools-buchlinks.js", "energie-link.js"]  # Buchlinks und Übergabe an den Steuerrechner
 
 
@@ -73,6 +73,18 @@ def neutral(s: str) -> str:
     return s.replace("</body>", '<script src="../ci/neutral.js"></script>\n</body>', 1)
 
 
+def unterseiten() -> None:
+    """Unterseiten der Rechner (z. B. heizungsrechner/konzept/): Favicon, Schrift und Farben von HeCoAir."""
+    for html in ZIEL.glob("*/*/index.html"):
+        t = html.read_text(encoding="utf-8")
+        t = t.replace('<link rel="icon" href="../../favicon.svg" type="image/svg+xml">', '<link rel="icon" href="../../ci/favicon.png" type="image/png">')
+        t = t.replace('<link rel="stylesheet" href="../../schriften/schriften.css">', "")
+        t = t.replace("</head>", '<link rel="stylesheet" href="../../ci/hecoair.css">\n</head>', 1)
+        t = re.sub(r'(<a[^>]*href="\.\./\.\./"[^>]*>)Mut zur Zukunft(</a>)', r'\1HeCoAir\2', t)
+        t = t.replace("</body>", '<script src="../../ci/neutral.js"></script>\n</body>', 1)
+        html.write_text(buch_links(t.replace("../../buch/", "../buch/")), encoding="utf-8")
+
+
 def rechner_umbauen(ordner: str) -> None:
     s = (WURZEL / ordner / "index.html").read_text(encoding="utf-8")
     n0 = len(s)
@@ -93,6 +105,10 @@ def rechner_umbauen(ordner: str) -> None:
     s = buch_links(s)
     ziel = ZIEL / ordner / "index.html"
     ziel.parent.mkdir(parents=True, exist_ok=True)
+    # weitere Dateien des Rechners (z. B. info-texte.js, Unterseiten) unverändert mitnehmen
+    for q in (WURZEL / ordner).iterdir():
+        if q.name != "index.html":
+            (shutil.copytree if q.is_dir() else shutil.copy2)(q, ziel.parent / q.name, dirs_exist_ok=True) if q.is_dir() else shutil.copy2(q, ziel.parent / q.name)
     ziel.write_text(s, encoding="utf-8")
     print(f"  {ordner}: {n0:,} → {len(s):,} Zeichen")
 
@@ -160,6 +176,7 @@ def main() -> None:
     info.write_text(t, encoding="utf-8")
     for ordner, _, _ in RECHNER:
         rechner_umbauen(ordner)
+    unterseiten()
     seiten()
     # Prüfen: jeder relative Link und jede Datei muss im Zielordner existieren
     tot = []
