@@ -16,6 +16,16 @@ html { scroll-padding-top: 64px; }
 .bhero h1 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); color: var(--brand-fg); margin-bottom: .4em; }
 .blead { color: #d6e3da; font-size: 1.1rem; margin: 0; max-width: 60ch; }
 .bhero .btns { margin-top: 20px; }
+/* Übersicht des Buchs (Wunsch Tomas, 22.11.2026): Kopf so breit wie Suche und Inhalt, die Knöpfe gleich breit und gleich hoch über die ganze Breite,
+   Text einzeilig und mittig; schmaler zwei je Reihe, auf dem Handy untereinander */
+.bhero.big .bwrap { max-width: 1040px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+body.buch main.uebersicht { max-width: 1040px; }
+@media (min-width: 1240px) { .bhero.big .bwrap { padding: 0 max(32px, env(safe-area-inset-left, 0px)); } }
+.bhero.big .bwrap > div { flex: 1; min-width: 0; }
+.bhero.big .btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bhero.big .btns .btn { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; padding: 14px 6px; margin: 0; }
+@media (max-width: 1000px) { .bhero.big .btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bhero.big .btns { grid-template-columns: 1fr; } }
 
 /* Layout */
 .blayout { display: grid; grid-template-columns: 1fr; }
@@ -144,6 +154,9 @@ a.url { hyphens: none; }
 /* Version 23: Die Reform auf einen Blick */
 #auf-einen-blick h2 .sorge, .bmain h2 .sorge{display:block;font-family:var(--font-body, Inter, sans-serif);font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:.25em}
 h2 .sorge .snr{font-weight:800;margin-right:.4em}
+
+/* Hinweis auf Abschnitte, die neu geprüft werden (werkzeug/vorlaeufig.py) */
+.vorlaeufig{margin:.6rem 0 1.2rem;padding:.7rem 1rem;border-left:4px solid #C8532C;background:rgba(200,83,44,.08);font-family:Inter,system-ui,sans-serif;font-size:.95rem;line-height:1.45}
 /* RECHNERLINKS ANFANG */
 /* Online-Buch: Links in den Rechner unter Grafiken (gesetzt von rechnerlinks.py). An buch.css anhängen. */
 .rechnerlink{margin:.4rem 0 1.4rem;font-family:Inter,system-ui,sans-serif;font-size:.92rem;line-height:1.4}
