@@ -28,7 +28,7 @@ for a, b, n in [
 # Zeile ErbRueck wie im Buch-Anhang C10, nach AuswStart
 row = ('["ErbRueck","Rückfluss beim Erbe aus dem Ausweichen an der obersten Stufe: Anteil, der angelegt bleibt","Schätzung","50 %",'
        '"Wer über 5.000 € im Monat weniger ausgibt, lässt das Geld angelegt, bei 75 % rund 178 Mrd. € im ersten Jahr. Gerechnet ist, dass die Hälfte davon bis zum Lebensende angelegt bleibt (Spanne 25 bis 75 %, gerechnet in allen drei Fällen mit 50 %), mit 2 % Rendite über der Inflation und 2,5 % Sterberate im Jahr. Die Erben geben ein Dreißigstel im Jahr aus, darauf fallen im Mittel 60 % Steuer an. So kommen 2035 rund 0,9, 2050 rund 9,4 und 2070 rund 31,6 Mrd. € im Jahr zurück, in der eigenen Mikrosimulation. Nicht gerechnet ist, dass Erben wieder ausweichen und dass Sparer noch zu Lebzeiten ausgeben.",'
-       '[],[["Anhang C14","Was Ausweichen kosten kann","https://tomas-hecker.github.io/mut-zur-zukunft/buch/stelle.html#anh-C14"]],1,"",""],')
+       '[],[["Anhang C14","Was Ausweichen kosten kann","https://zukunft-leisten.de/buch/stelle.html#anh-C14"]],1,"",""],')
 i = s.index('["AuswStart",'); j = s.index('["ErgAn",', i)
 s = s[:j] + row + s[j:]
 open(P, 'w', encoding='utf-8').write(s); print('ok')

@@ -9,7 +9,7 @@ SEITE = 'buch/das-buch-auf-einer-seite.html'
 PDF = 'Wir-koennen-uns-die-Zukunft-leisten-auf-einer-Seite.pdf'
 
 s = open(os.path.join(E, 'internetseite/das-buch-auf-einer-seite.html'), encoding='utf-8').read()
-s = s.replace('https://tomas-hecker.github.io/mut-zur-zukunft/buch/', '')
+s = s.replace('https://zukunft-leisten.de/buch/', '')
 s = re.sub(r'href=""', 'href="./"', s)
 v = open('buch/vorwort.html', encoding='utf-8').read()
 kopf = re.search(r'<header class="top" id="top">.*?</header>', v, re.S).group(0)

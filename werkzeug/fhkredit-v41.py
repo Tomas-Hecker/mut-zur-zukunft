@@ -33,7 +33,7 @@ for a, b, n in [
 ]:
     rep(a, b, n)
 # Zeile im Register der Werte wie im Buch-Anhang (ann-FHKredit)
-B = 'https://tomas-hecker.github.io/mut-zur-zukunft/buch/stelle.html#'
+B = 'https://zukunft-leisten.de/buch/stelle.html#'
 zeile = ["FHKredit", "Förderprogramme für Firmen als Kredit statt Zuschuss", "Schätzung", "1,85 Mrd. €",
  "Wärmenetze (Bau 80 % von 1,9 Mrd. €) 0,8, Effizienz in Betrieben (0,9 Mrd. €) 0,5, Wasserstoff (Anlagen 50 % von 2,9 Mrd. €) 0,3, E-Busse, Nutzfahrzeuge und kommunale Einrichtungen 0,2 und § 35c EStG 0,15 Mrd. €, abzüglich 0,15 Mrd. € erwartetem Ausfall beim Nachrangdarlehen für Stadtwerke; im Buch gerundet rund 1,8 Mrd. €, vorsichtig 1,0, zuversichtlich 2,55. Mit der Regel zur Lücke kostet die Förderung je Programm 30 bis 70 % weniger, bei Wasserstoff 10 bis 35 %. Ab 2029 in den Schritten der übrigen Kürzungen (2029 ein Drittel, 2030 zwei Drittel, ab 2031 ganz), danach real gleich; die Ersparnis geht in die Tilgung. Nicht doppelt gezählt mit der Kürzung bei den Gebäuden. Die neuen Kredite zum Zins des Bundes, rund 9 Mrd. € im Jahr, sind eine Forderung des Staates ohne Zinsverzicht; eigene Schätzung nach den Ansätzen 2027.",
  [["heute im bundestag 646/2026: Klima- und Transformationsfonds, Entwurf 2027", "https://www.bundestag.de/presse/hib/kurzmeldungen-1205230"],

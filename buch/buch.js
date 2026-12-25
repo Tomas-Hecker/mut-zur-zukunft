@@ -97,7 +97,7 @@
 /* Online-Buch: Rechnerlinks im selben Fenster öffnen und die Buchstelle mitgeben, damit der Rechner
    „Zurück zur Buchstelle“ anbieten kann. An buch.js anhängen (läuft nach dem Laden der Seite). */
 (() => {
-  const BASE = "https://tomas-hecker.github.io/mut-zur-zukunft/";
+  const BASE = "https://zukunft-leisten.de/";
   const seite = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll('.rechnerlink a[href^="' + BASE + '"], a.rl-url[href^="' + BASE + '"]').forEach(a => {
     const u = new URL(a.getAttribute("href"));

@@ -2,12 +2,12 @@
 """Baut die Vertiefungsseiten zum Buch (Texte, die im Buch gekürzt sind) unter vertiefung/.
 Aufruf: python3 werkzeug/vertiefung-bauen.py <Ordner mit name.html und vertiefung.json>
 Jede Quelldatei ist ein <section class="chapter"> mit einem h1 (mit id); Kopf, Navigation und Fußzeile kommen von hier.
-Volle Links auf die Seite (https://tomas-hecker.github.io/mut-zur-zukunft/...) werden relativ, damit sie die Linkprüfung erreicht.
+Volle Links auf die Seite (https://zukunft-leisten.de/...) werden relativ, damit sie die Linkprüfung erreicht.
 Ein zweiter Lauf schreibt dieselben Dateien."""
 import html, json, os, re, sys
 SRC = sys.argv[1]
 OUT = 'vertiefung'
-BASIS = 'https://tomas-hecker.github.io/mut-zur-zukunft/'
+BASIS = 'https://zukunft-leisten.de/'
 os.makedirs(OUT, exist_ok=True)
 L = json.load(open(os.path.join(SRC, 'vertiefung.json'), encoding='utf-8'))
 buch = open('buch/vorwort.html', encoding='utf-8').read()
