@@ -2,9 +2,9 @@
 (() => {
   const K10 = ["kapitel-10.html#strom-zu-hause", "Kapitel 10, Strom und Wärme zu Hause"],
     STR = ["kapitel-5.html#strom", "Kapitel 5, Strom aus Sonne und Wind"],
-    SIM = ["anhang-b.html#strom-simulation", "Anhang B5, Strom zur richtigen Stunde"],
+    SIM = ["anhang-b.html#b15", "Anhang B15, Strom Stunde für Stunde"],
     MARKT = ["kapitel-5.html#mehr-wettbewerb-strom-teilen-preise-sehen", "Kapitel 5, Strom teilen, Preise sehen"],
-    AUTO = ["kapitel-5.html#jedes-auto-ein-speicher", "Kapitel 5, Jedes Auto ein Speicher"],
+    AUTO = ["kapitel-5.html#strom", "Kapitel 5, Strom aus Sonne und Wind"],
     WP = ["kapitel-5.html#waermepumpe", "Kapitel 5, Wärmepumpe mit zinslosem Kredit"];
   const e = (t, b) => [t, ...(b || [])];
   Info.felder({
