@@ -7,7 +7,7 @@
   const e = (t, b) => [t, ...(b || [])];
   Info.felder({
     km: e("Wie viele Kilometer du im Jahr fährst. In Deutschland sind es im Schnitt rund 13.000 km. Je mehr du fährst, desto schneller holt das Elektroauto den höheren Kaufpreis herein, weil jeder Kilometer billiger ist.", K10),
-    jahre: e("So lange rechnet der Rechner, vom Kauf bis zum Verschrotten oder Verkauf. Ein Restwert beim Verkauf wird nicht abgezogen, bei beiden Autos nicht. Autos fahren in Deutschland im Schnitt rund 18 Jahre."),
+    jahre: e("So lange rechnet der Rechner, vom Kauf bis zum Verschrotten oder Verkauf. Am Ende zieht er den Restwert ab, also was du beim Verkauf noch bekommst. Autos fahren in Deutschland im Schnitt rund 18 Jahre."),
     kaufjahr: e("Im Kaufjahr beginnt die Rechnung. Davon hängt ab, wie lange das Elektroauto keine Kfz-Steuer zahlt, und beim Dienstwagen, welche Grenze für den Listenpreis gilt."),
     iPreis: e("Was der Verbrenner beim Kauf kostet, nach Rabatt. Vergleiche am besten zwei ähnliche Autos, etwa dasselbe Modell als Benziner und als Elektroauto."),
     iVerb: e("Liter Sprit auf 100 km, wie du wirklich fährst. Die Herstellerangabe ist meist etwas zu niedrig. Steht oft im Bordcomputer."),
@@ -41,7 +41,7 @@
     "Energie je 100 km": e("Was Sprit und Strom für 100 km kosten, heute. Beim Strom ist der Mix aus Laden zu Hause und unterwegs eingerechnet, mit Ladeverlusten.", K10),
     "Kfz-Steuer E-Auto": e("Bis zu diesem Jahr zahlt das Elektroauto keine Kfz-Steuer, danach den Betrag, den du eingetragen hast."),
   });
-  Info.texte("#cumT", { "": e("Die Linien zählen alle Kosten seit dem Kauf zusammen. Am Anfang liegt das Elektroauto höher, weil es teurer ist. Weil jeder Kilometer billiger ist, holt es auf. Wo sich die Linien kreuzen, hat es sich bezahlt gemacht.") });
+  Info.texte("#cumT", { "": e("Die Linien zählen alle Kosten seit dem Kauf zusammen. Am Anfang liegt das Elektroauto höher, weil es teurer ist. Weil jeder Kilometer billiger ist, holt es auf. Wo sich die Linien kreuzen, hat es sich bezahlt gemacht. Im letzten Jahr fallen beide Linien senkrecht: Dann wird das Auto verkauft und der Restwert abgezogen.") });
   Info.texte("#t100", {
     "Anschaffung": e("Der Kaufpreis, verteilt auf alle Kilometer. Beim Elektroauto mit Wallbox."),
     "Sprit oder Strom": e("Was du für Sprit oder Strom bezahlst, zu den Preisen von heute."),

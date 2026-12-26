@@ -277,6 +277,7 @@ tr.pk { cursor: pointer } tr.pk:hover td { background: var(--hl) } tr.pk.sel td 
       <div class="tab" id="t_verlauf">
         <h3 class="cumT" id="cumT"></h3>
         <div class="chart" id="cum"></div>
+        <p class="note" id="cumV"></p>
         <p class="note" id="cumN"></p>
       </div>
       <div class="tab tbl" id="t_100" hidden><table id="t100"></table></div>
@@ -431,12 +432,15 @@ function rechne(v) {
   if (v.reform) teile[v.ohneKma ? "Ende des Dieselprivilegs" : "Kilometerabgabe (Vorschlag)"] = T.k;
   teile["Restwert am Ende"] = T.rest;
   // Break-even: erster Zeitpunkt, an dem die aufsummierten Kosten des E-Autos unter denen des Verbrenners liegen
-  let be = null;
+  // (der Restwert zählt erst beim Verkauf am Ende: holt erst er den Mehrpreis herein, ist beV wahr)
+  let be = null, beV = false;
   if (jahre[0].e <= jahre[0].i) be = 0;
   else for (let n = 1; n < jahre.length; n++) if (jahre[n].e <= jahre[n].i) {
-    const a = jahre[n - 1], b = jahre[n], t = (a.e - a.i) / ((a.e - a.i) - (b.e - b.i)); be = n - 1 + t; break;
+    const a = jahre[n - 1], b = jahre[n], da = a.e - a.i, db = (b.e + b.rE) - (b.i + b.rI);   // Abstand vor dem Verkauf
+    if (db <= 0) be = n - 1 + da / (da - db); else { be = n; beV = true; }
+    break;
   }
-  return { lebKm, iEnergie, eEnergie, ePreisMix, jahre, teile, iTCO: jahre.at(-1).i, eTCO: jahre.at(-1).e, be, befreitBis, rest: [-T.rest[0], -T.rest[1]] };
+  return { lebKm, iEnergie, eEnergie, ePreisMix, jahre, teile, iTCO: jahre.at(-1).i, eTCO: jahre.at(-1).e, be, beV, befreitBis, rest: [-T.rest[0], -T.rest[1]] };
 }
 // Vorschlag aus dem Buch (Entwurf): Auto, Sprit, Wallbox 50 % MwSt, Strom 5 % ohne Stromsteuer und Umlagen, Werkstatt 5 %,
 // MwSt auf die ersten 10.000 € eines neuen E-Autos zurück (bis 5.000 €), CO₂-Preispfad 100 € 2028 bis 300 € 2040, zinsloses Darlehen (hier ohne Zinsen ohnehin)
@@ -490,7 +494,7 @@ function endLabels(items, xEnd, yMin, yMax) {   // items: {t, v, c, y}; gibt SVG
   for (let i = 1; i < pos.length; i++) if (pos[i].y - pos[i - 1].y < 30) pos[i].y = pos[i - 1].y + 30;
   if (pos.length && pos[pos.length - 1].y > yMax) { const d = pos[pos.length - 1].y - yMax; pos.forEach(p => p.y -= d); }
   if (pos.length && pos[0].y < yMin) { const d = yMin - pos[0].y; pos.forEach(p => p.y += d); }
-  return pos.map(p => `<circle cx="${xEnd}" cy="${p.y0}" r="4" fill="var(--${p.c})" stroke="var(--panel)" stroke-width="2"/><text x="${xEnd + 9}" y="${p.y - 2}" style="fill:var(--${p.c});font-weight:700">${p.t}</text><text x="${xEnd + 9}" y="${p.y + 12}" style="fill:var(--fg)">${p.v}</text>`).join("");
+  return pos.map(p => `<circle cx="${p.x0 ?? xEnd}" cy="${p.y0}" r="4" fill="var(--${p.c})" stroke="var(--panel)" stroke-width="2"/><text x="${xEnd + 9}" y="${p.y - 2}" style="fill:var(--${p.c});font-weight:700">${p.t}</text><text x="${xEnd + 9}" y="${p.y + 12}" style="fill:var(--fg)">${p.v}</text>`).join("");
 }
 let cumR = null;
 addEventListener("resize", () => { if (cumR) drawCum(cumR); });
@@ -498,7 +502,8 @@ function drawCum(r) {
   cumR = r;
   const W = Math.max(340, Math.min(640, Math.round($("cum").clientWidth || 560))), H = W < 500 ? 280 : 260, L = 50, R = W < 500 ? 104 : 130, T = 12, B = 28;
   // Achse vom kleinsten bis zum größten Wert, rund 6 Linien, damit die Kurven die ganze Höhe nutzen
-  const all = r.jahre.flatMap(x => [x.i, x.e]), max = Math.max(...all), min = Math.min(...all);
+  const last = r.jahre.at(-1), vor = { i: last.i + last.rI, e: last.e + last.rE };   // vor dem Verkauf, ohne Restwert
+  const all = [...r.jahre.flatMap(x => [x.i, x.e]), vor.i, vor.e], max = Math.max(...all), min = Math.min(...all);
   const roh = Math.max(1, (max - min) / 6), p10 = Math.pow(10, Math.floor(Math.log10(roh))), m = roh / p10;
   const step = p10 * (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10);
   const ymin = Math.max(0, Math.floor(min / step) * step), ymax = Math.ceil(max / step) * step;
@@ -508,26 +513,49 @@ function drawCum(r) {
   for (let v = ymin; v <= ymax + 1e-6; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v / 1000, step < 1000 ? 1 : 0)} T€</text>`;
   const tick = n > 12 ? 3 : n > 6 ? 2 : 1;
   for (let j = 0; j <= n; j += tick) s += `<text x="${x(j)}" y="${H - 8}" text-anchor="middle">${j === 0 ? "Kauf" : W < 500 && j % (tick * 2) ? "" : j + ". J."}</text>`;
-  const p = (k, c) => `<path d="${r.jahre.map((q, j) => (j ? "L" : "M") + x(j).toFixed(1) + " " + y(q[k]).toFixed(1)).join(" ")}" fill="none" stroke="var(--${c})" stroke-width="2.5" stroke-linejoin="round"/>`;
-  s += p("i", "ice") + p("e", "ev").replace('stroke-width="2.5"', 'stroke-width="3.5"');
-  const last = r.jahre[n];
-  s += endLabels([{ t: "Verbrenner", v: eur(last.i), c: "ice", y: y(last.i), y0: y(last.i) }, { t: "Elektroauto", v: eur(last.e), c: "ev", y: y(last.e), y0: y(last.e) }], x(n), T + 10, H - B);
+  // Bis zum letzten Jahr steigen die Kosten, dort fällt die Linie beim Verkauf senkrecht um den Restwert (leicht versetzt, damit man beide sieht)
+  const xV = { i: x(n) - 3, e: x(n) + 3 };
+  const p = (k, c, w) => `<path d="${r.jahre.map((q, j) => (j ? "L" : "M") + (j === n ? xV[k] : x(j)).toFixed(1) + " " + y(j === n ? vor[k] : q[k]).toFixed(1)).join(" ")}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linejoin="round"/>`
+    + `<path class="verkauf" d="M${xV[k].toFixed(1)} ${y(vor[k]).toFixed(1)} V${y(last[k]).toFixed(1)}" fill="none" stroke="var(--${c})" stroke-width="${w - 0.5}" stroke-dasharray="4 3"/>`;
+  s += p("i", "ice", 2.5) + p("e", "ev", 3.5);
+  const enden = [{ t: "Verbrenner", v: eur(last.i), c: "ice", y: y(last.i), y0: y(last.i), x0: xV.i }, { t: "Elektroauto", v: eur(last.e), c: "ev", y: y(last.e), y0: y(last.e), x0: xV.e }];
+  s += endLabels(enden, x(n) + 3, T + 10, H - B);
+  if (last.rI > 0 || last.rE > 0) {   // Beschriftung rechts neben dem Abfall: über, unter oder zwischen den Endwerten, wo Platz ist
+    const [o, u] = enden.map(q => q.y).sort((c, d) => c - d), mitte = (y(Math.max(vor.i, vor.e)) + o) / 2 - 13;
+    const yT = o - 44 >= T + 4 ? Math.max(T + 4, Math.min(o - 44, mitte)) : u + 58 <= H - B ? u + 32 : (o + u) / 2 - 8;
+    s += `<text class="verkauf" id="cvk" y="${yT}" style="fill:var(--fg);cursor:pointer">${["Verkauf:", "Restwert", "abgezogen"].map((t, i) => `<tspan x="${x(n) + 12}" dy="${i ? 13 : 0}">${t}</tspan>`).join("")}</text>`;
+  }
   const sp = last.i - last.e;
   $("cumN").textContent = `In Euro von heute: Sprit und Strom werden jedes Jahr ${fmt(V.steig, 1)} % teurer, Versicherung und Wartung steigen mit ${fmt(V.infl, 1)} % Inflation, alles mit ${fmt(V.zins, 1)} % Zins abgezinst. Am Ende ist der Restwert abgezogen: Verbrenner ${eur(r.rest[0])}, Elektroauto ${eur(r.rest[1])}.`;
-  $("cumT").textContent = sp > 0 ? `Nach ${fmt(n)} Jahren spart das Elektroauto ${eur(sp)}${r.be > 0 ? `, bezahlt nach ${fmt(r.be, 1)} Jahren` : ""}` : `Nach ${fmt(n)} Jahren ist der Verbrenner ${eur(-sp)} günstiger`;
-  if (r.be && r.be > 0) {
-    const j0 = Math.floor(r.be), a = r.jahre[j0], b = r.jahre[Math.min(n, j0 + 1)], t = r.be - j0, v = a.i + (b.i - a.i) * t;
-    s += `<circle cx="${x(r.be)}" cy="${y(v)}" r="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"/><text x="${x(r.be) + 10}" y="${y(v) + 20}" style="fill:var(--fg);font-weight:600">bezahlt nach ${fmt(r.be, 1)} Jahren</text>`;
+  $("cumT").textContent = sp > 0 ? `Nach ${fmt(n)} Jahren spart das Elektroauto ${eur(sp)}${r.be > 0 ? r.beV ? ", bezahlt erst durch den Verkauf am Ende" : `, bezahlt nach ${fmt(r.be, 1)} Jahren` : ""}` : `Nach ${fmt(n)} Jahren ist der Verbrenner ${eur(-sp)} günstiger`;
+  if (r.be && r.be > 0 && !r.beV) {
+    const j0 = Math.min(n - 1, Math.floor(r.be)), a = r.jahre[j0].i, b = j0 + 1 === n ? vor.i : r.jahre[j0 + 1].i, v = a + (b - a) * (r.be - j0);
+    // Text rechts unter dem Punkt; nah am Ende links darüber; ist beides zu schmal (Handy), zweizeilig
+    const X = x(r.be), rechts = X + 145 <= x(n), links = !rechts && X - 145 > L, zwei = !rechts && !links, li = links || (zwei && X + 90 > x(n)), tx = X + (li ? -10 : 10);
+    const zl = zwei ? ["bezahlt nach", `${fmt(r.be, 1)} Jahren`] : [`bezahlt nach ${fmt(r.be, 1)} Jahren`];
+    s += `<circle cx="${X}" cy="${y(v)}" r="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"/><text y="${y(v) + (li ? (zwei ? -23 : -10) : 20)}"${li ? ' text-anchor="end"' : ""} style="fill:var(--fg);font-weight:600">${zl.map((t, i) => `<tspan x="${tx}" dy="${i ? 13 : 0}">${t}</tspan>`).join("")}</text>`;
   }
   s += `<line id="cl" y1="${T}" y2="${H - B}" stroke="var(--muted)" opacity="0"/></svg><div class="tip" id="ctip" hidden></div>`;
   $("cum").innerHTML = s;
+  // Info zum Abfall am Ende, mit den Zahlen der eigenen Rechnung (info.js macht aus data-info den Knopf)
+  const jt = n === 1 ? "einem Jahr" : fmt(n) + " Jahren", weg = (name, kauf, rest, ende) => {
+    const k = Math.round(kauf), w = Math.round(rest), z = Math.round(ende);
+    return `<br><br><b>${name}</b><br>Kauf: ${eur(k)}<br>Betrieb in ${jt}: + ${eur(z + w - k)}<br>Verkauf am Ende: − ${eur(w)}<br><b>Kosten unterm Strich: ${eur(z)}</b>`; };
+  const ql = (pfad, t) => `<a href="https://ecomento.de/${pfad}/" target="_blank" rel="noopener">${t}</a>`;
+  const erkl = `Die laufenden Kosten sinken nie. Der Rechner nimmt an, dass das Auto nach ${jt} verkauft wird. Das Geld vom Käufer, der Restwert, wird dann abgezogen. Deshalb fallen beide Linien.`
+    + weg("Verbrenner", r.jahre[0].i, last.rI, last.i) + weg("Elektroauto", r.jahre[0].e, last.rE, last.e)
+    + `<br><br>Alle Beträge in Euro von heute. Wertverlust im Jahr: Verbrenner ${fmt(V.iWv, 1)} %, Elektroauto ${fmt(V.eWv, 1)} %, änderbar unter „Genauer einstellen“.<br><br>Ohne Verkauf fließt kein Geld, der Restwert ist dann nur das, was das Auto noch wert ist.`;
+  const markt = `<b>Der Restwert ist eine Schätzung.</b> Er ändert sich ständig, unter anderem mit Angebot und Nachfrage.<br><br><b>Zurzeit steigen die Restwerte von Elektroautos</b> (Stand Herbst 2026): Drei Jahre alte waren im September 2026 noch 52 % des Listenpreises wert, ein Jahr davor 49 %. Benziner fielen in dieser Zeit von 63 auf 59 %. Elektroautos verlieren damit im Schnitt noch etwas mehr an Wert, holen aber auf.<br><br>Quellen (Zahlen der DAT):${ql("2026/11/09/gebrauchtwagen-restwerte-von-elektroautos-steigen-diesel-verlieren", "ecomento, 9. November 2026")}${ql("2026/10/14/verbrenner-verlieren-auf-dem-gebrauchtwagenmarkt-an-wert-elektroautos-legen-zu", "ecomento, 14. Oktober 2026")}`, info = (t, h) => `<b data-info="${h.replace(/"/g, "&quot;")}">${t}</b>`;
+  $("cumV").innerHTML = last.rI > 0 || last.rE > 0 ? info("Warum fallen die Linien am Ende?", erkl) + "<br>" + info("Wie sicher ist der Restwert?", markt) : "";
+  $("cvk")?.addEventListener("click", ev => { ev.stopPropagation(); $("cumV").querySelector(".ib")?.click(); });
   const svg = $("cum").querySelector("svg"), tip = $("ctip"), cl = $("cl");
   const mv = ev => {
     const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width;
     const j = Math.max(0, Math.min(n, Math.round((px - L) / (W - L - R) * n))), q = r.jahre[j];
     cl.setAttribute("x1", x(j)); cl.setAttribute("x2", x(j)); cl.setAttribute("opacity", 1);
     tip.hidden = false;
-    tip.innerHTML = `<b>${j === 0 ? "Beim Kauf" : "Nach " + j + " Jahren"}</b><div class="r"><span style="color:var(--ice)">Verbrenner</span><span>${eur(q.i)}</span></div><div class="r"><span style="color:var(--ev)">Elektroauto</span><span>${eur(q.e)}</span></div><div class="r"><span>Unterschied</span><span>${eur(q.i - q.e)}</span></div>`;
+    tip.innerHTML = `<b>${j === 0 ? "Beim Kauf" : "Nach " + j + " Jahren"}</b><div class="r"><span style="color:var(--ice)">Verbrenner</span><span>${eur(q.i)}</span></div><div class="r"><span style="color:var(--ev)">Elektroauto</span><span>${eur(q.e)}</span></div><div class="r"><span>Unterschied</span><span>${eur(q.i - q.e)}</span></div>`
+      + (j === n ? `<div class="r"><span>Restwert schon abgezogen</span></div>` : "");
     tip.style.left = Math.min(b.width - tip.offsetWidth, Math.max(0, x(j) * b.width / W + 12)) + "px"; tip.style.top = "6px";
   };
   svg.addEventListener("pointermove", mv); svg.addEventListener("pointerdown", mv);
@@ -633,6 +661,7 @@ function run() {
   const wer = dienst ? "die Firma" : "du";
   if (r.be === null) txt = `Über ${fmt(V.jahre)} Jahre ist das <b>Elektroauto ${eur(-diff)} teurer</b>. Es holt den höheren Kaufpreis in dieser Zeit nicht herein.`;
   else if (r.be === 0) txt = `Das <b>Elektroauto ist von Anfang an günstiger</b>. Über ${fmt(V.jahre)} Jahre spart ${wer} <b>${eur(diff)}</b>.`;
+  else if (r.beV) txt = `Das Elektroauto macht sich <b>erst durch den Verkauf am Ende</b> bezahlt. Über ${fmt(V.jahre)} Jahre spart ${wer} <b>${eur(diff)}</b>.`;
   else txt = `Das Elektroauto hat sich nach <b>${fmt(r.be, 1)} Jahren</b> bezahlt gemacht. Über ${fmt(V.jahre)} Jahre spart ${wer} <b>${eur(diff)}</b>.`;
   if (dienst) { const g = gv(V), m = V.dJahre * 12, sp = (g.stI - g.stE - g.stromE) * m;
     txt = `<span class="vk">Für dich als Fahrer:</span> Mit dem E-Auto hast du <b>${eur(Math.abs(sp / m))} im Monat ${sp >= 0 ? "mehr" : "weniger"} netto</b>, über ${fmt(V.dJahre)} Jahre ${eur(Math.abs(sp))}.<br><span class="vk">Für die Firma:</span> ` + txt; }
