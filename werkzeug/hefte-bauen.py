@@ -177,7 +177,7 @@ def main():
             k = p.select_one('.kicker'); kt = k.get_text(' ', strip=True) if k else ''
             if kt in ('Zum Start', 'So funktioniert der Ratgeber'): toc.append((i, kt, ''))
         # Wegweiser im Heft: statt aufs PDF auf die Online-Fassung der Broschüre und den Rechner zeigen
-        basis = 'https://tomas-hecker.github.io/mut-zur-zukunft/gesundheitsrechner/'
+        basis = 'https://zukunft-leisten.de/gesundheitsrechner/'
         for a in soup.find_all('a', href=True):
             m = re.match(re.escape(basis) + r'broschuere-kleine-schritte-grosse-wirkung\.pdf#page=(\d+)$', a['href'])
             if m: a['href'] = f'../broschuere/#p{m.group(1)}'
