@@ -1,9 +1,9 @@
 /* Erklärungen zu den Info-Knöpfen im E-Auto-Rechner (siehe ../info.js) */
 (() => {
   const K10 = ["kapitel-10.html#strom-zu-hause", "Kapitel 10, Strom und Wärme zu Hause"],
-    EA = ["kapitel-5.html#elektroauto-mit-zinslosem-darlehen", "Kapitel 5, Elektroauto mit zinslosem Darlehen"],
-    SP = ["kapitel-5.html#jedes-auto-ein-speicher", "Kapitel 5, Jedes Auto ein Speicher"],
-    CO2 = ["anhang-b.html#heizen-und-verkehr-aufschlag-bis-zum-preispfad", "Anhang B7, Heizen und Verkehr"];
+    EA = ["anhang-b.html#die-rate-steigt-jedes-jahr-um-2", "Anhang B19, Zinslose Kredite und ihre Raten"],
+    SP = ["kapitel-5.html#strom", "Kapitel 5, Strom aus Sonne und Wind"],
+    CO2 = ["kapitel-5.html#klimaschutz-der-sich-fuer-alle-rechnet", "Kapitel 5, Klimaschutz, der sich für alle rechnet"];
   const e = (t, b) => [t, ...(b || [])];
   Info.felder({
     km: e("Wie viele Kilometer du im Jahr fährst. In Deutschland sind es im Schnitt rund 13.000 km. Je mehr du fährst, desto schneller holt das Elektroauto den höheren Kaufpreis herein, weil jeder Kilometer billiger ist.", K10),

@@ -1,9 +1,9 @@
 /* Erklärungen zu den Info-Knöpfen im Rechner „Heizung und Dämmung“ (siehe ../info.js) */
 (() => {
   const WP = ["kapitel-5.html#waermepumpe", "Kapitel 5, Wärmepumpe mit zinslosem Kredit"],
-    WPB = ["anhang-b.html#waermepumpe-kredit", "Anhang B5, Wärmepumpe mit zinslosem Kredit"],
+    WPB = ["anhang-b.html#wer-was-bekommt", "Anhang B19, Wer was bekommt"],
     K10 = ["kapitel-10.html#strom-zu-hause", "Kapitel 10, Strom und Wärme zu Hause"],
-    CO2 = ["anhang-b.html#heizen-und-verkehr-aufschlag-bis-zum-preispfad", "Anhang B7, Heizen und Verkehr"],
+    CO2 = ["kapitel-5.html#klimaschutz-der-sich-fuer-alle-rechnet", "Kapitel 5, Klimaschutz, der sich für alle rechnet"],
     KLIMA = ["kapitel-5.html#klimaschutz-der-sich-fuer-alle-rechnet", "Kapitel 5, Klimaschutz, der sich für alle rechnet"];
   const e = (t, b) => [t, ...(b || [])];
   Info.felder({
@@ -16,7 +16,7 @@
     gasNeu: e("Neue Gas- und Ölheizungen müssen ab 2029 einen Teil Biogas, Bioöl oder Wasserstoff nutzen: 10 %, ab 2030 15 %, ab 2035 30 %, ab 2040 60 %. Das ist teurer als fossiler Brennstoff."),
     wpPreis: e("Was die Wärmepumpe mit Einbau kostet, vor der Förderung. Für ein Einfamilienhaus sind 25.000 bis 35.000 € üblich, mit größeren Heizkörpern mehr.", WP),
     wpJaz: e("Wie viel Wärme die Wärmepumpe aus einer Kilowattstunde Strom macht, im Schnitt übers Jahr. 3,2 heißt: aus 1 kWh Strom werden 3,2 kWh Wärme. Je wärmer der Ort und je niedriger die Vorlauftemperatur, desto höher. Mit Postleitzahl schätzt der Rechner sie für deinen Ort.", K10),
-    wpTarif: e("Fester Preis: jede Kilowattstunde kostet gleich viel. Dynamisch: der Preis folgt jede Stunde der Strombörse, die Wärmepumpe heizt vor allem in billigen Stunden. Das rechnet der Energie-Rechner Stunde für Stunde.", ["anhang-b.html#strom-simulation", "Anhang B5, Strom zur richtigen Stunde"]),
+    wpTarif: e("Fester Preis: jede Kilowattstunde kostet gleich viel. Dynamisch: der Preis folgt jede Stunde der Strombörse, die Wärmepumpe heizt vor allem in billigen Stunden. Das rechnet der Energie-Rechner Stunde für Stunde.", ["anhang-b.html#b15", "Anhang B15, Strom Stunde für Stunde"]),
     wpLang: e("Im Vorschlag aus dem Buch gibt es für die Wärmepumpe einen zinslosen Kredit. Normal läuft er 20 Jahre. Wer nachweist, dass die Anlage länger hält, bekommt 30 oder 40 Jahre, dann sind die Raten kleiner.", WPB),
     wpStrom: e("Was eine Kilowattstunde Strom für die Wärmepumpe kostet. Viele Versorger haben günstigere Wärmepumpentarife mit eigenem Zähler.", K10),
     wpGrund: e("Die feste Gebühr im Jahr für den Zähler der Wärmepumpe, unabhängig vom Verbrauch."),
