@@ -106,7 +106,7 @@
       if (/^H[234]$/.test(el.tagName) && el.id) id = el.id;
     }
     if (u.pathname.includes("/steuerrechner/")) u.searchParams.set("buch", seite + (id ? "#" + id : ""));
-    a.href = "../" + u.pathname.split("/mut-zur-zukunft/")[1] + u.search + u.hash;
+    a.href = "../" + u.pathname.slice(1) + u.search + u.hash;
     a.removeAttribute("target"); a.classList.remove("ext");
   });
 })();
