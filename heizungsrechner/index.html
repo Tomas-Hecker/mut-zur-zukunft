@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../schriften/schriften.css">
 <title>Wärmepumpe, Gas oder Öl</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="../schriften/schriften.css">
 <style>
 /* Layout: Eingaben links (Haus, drei Heizungen, Förderung), Ergebnis rechts; darunter Kostenaufstellung und Regeln */
 :root {
@@ -93,6 +93,16 @@ table.jem td small { display: block; color: var(--muted); font-size: 12px; font-
 .dv i.gut { background: var(--good) } .dv i.schlecht { background: var(--bad) }
 .dv b { font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums } .dv b.gut { color: var(--good) } .dv b.schlecht { color: var(--bad) }
 .dv .ax { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; color: var(--muted) } .dv .ax span:first-child { text-align: right; padding-right: 8px } .dv .ax span:last-child { padding-left: 8px }
+.haeuser { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 12px 0 }
+.haus { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; break-inside: avoid }
+.haus .hk { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center } .haus .hk > div { flex: 1 1 140px; min-width: 0 } .haus svg { width: 74px; flex: none } .haus .hk b { font: 800 17px/1.2 var(--display); display: block } .haus small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block }
+.haus .hu, .haus .hg { font-size: 13.5px; margin: 0 } .haus .hu { color: var(--muted) } .haus .chip { margin-top: auto; align-self: start }
+.hz span { display: block; font-size: 13.5px } .hz b { font: 800 20px/1.25 var(--display); font-variant-numeric: tabular-nums } .hz i { display: block; position: relative; height: 8px; margin-top: 4px; background: linear-gradient(var(--fg), var(--fg)) center / 2px 100% no-repeat, var(--grid); border-radius: 4px } .hz em { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--muted) } .hz em.gut { background: var(--good) } .hz em.schlecht { background: var(--bad) }
+#d_haus h3 { display: block; font-size: 18px } .htab th, .htab td { padding-left: 4px; padding-right: 4px } .htab th { letter-spacing: 0; text-transform: none; white-space: normal }
+#d_haus .gut { color: var(--good) } #d_haus .schlecht { color: var(--bad) } #d_haus { --mittel: #c98a12 } #d_haus .haz { margin-top: 8px; max-width: none }
+.hst { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 12px } #d_haus summary { cursor: pointer; font-weight: 700; padding: 6px 0 } #d_haus .note { margin-top: 8px }
+.htab td small { display: block; color: var(--muted); font-size: 11.5px } .htab td span { display: block; font-variant-numeric: tabular-nums; font-weight: 700 }
+@media print { #d_haus button { display: none } .haeuser { grid-template-columns: repeat(3, 1fr) } }
 .dbar .t { font-size: 14px; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 10px }
 .dbar .t b { font-variant-numeric: tabular-nums; white-space: nowrap }
 .dbar .trk { background: var(--bg); border-radius: 4px; height: 22px; overflow: hidden }
@@ -114,6 +124,9 @@ a { color: var(--wp) }
 .note { font-size: 13.5px; color: var(--muted) }
 [hidden] { display: none !important }
 </style>
+<link rel="stylesheet" href="../cockpit.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<style>#r_txt { display: none } #c_recht .grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap } #c_recht h3 { margin: 0; font-size: 13px; color: var(--muted) } #c_recht .seg button { font-size: 13px; padding: 5px 10px } .massn { display: grid; gap: 4px } #c_massn label.check { font-size: 13.5px } #c_dk .row2, #c_co2 { display: grid; gap: 8px }</style>
 <style id="sitenav-css">
 .sitenav{background:#12372a;color:#fbf8f1;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sitenav{background:#0a1913}}
@@ -183,12 +196,10 @@ h1,h2,h3{break-after:avoid}
 }
 @media (max-width:640px){.sitenav .sn-links{gap:2px 14px;font-size:14px}.sitenav .sn-logo span{display:none}}
 </style>
-<link rel="stylesheet" href="../cockpit.css">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
-<style>#r_txt { display: none } #c_recht .grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap } #c_recht h3 { margin: 0; font-size: 13px; color: var(--muted) } #c_recht .seg button { font-size: 13px; padding: 5px 10px } .massn { display: grid; gap: 4px } #c_massn label.check { font-size: 13.5px } #c_dk .row2, #c_co2 { display: grid; gap: 8px }</style>
+<link rel="stylesheet" href="../rechner-zusatz.css">
 </head>
 <body>
-<nav class="sitenav flush" aria-label="Hauptmenü"><div class="sn-in"><a class="sn-logo" href="../" aria-label="Mut zur Zukunft, zur Startseite"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="3"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="4" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mut zur <b>Zukunft</b></span></a><div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a><a href="../">Start</a><a href="../steuerrechner/">Steuerrechner</a><a href="../eauto-rechner/">E-Auto-Rechner</a><a href="../heizungsrechner/" aria-current="page">Heizung und Dämmung</a><a href="../energie-rechner/">Energie-Rechner</a><a href="../balkon-rechner/">Balkon-Rechner</a><a href="../gesundheitsrechner/">Gesundheitsrechner</a><a href="../ueber-mich.html">Über mich</a><button type="button" class="sn-druck" onclick="print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>
+<nav class="sitenav flush" aria-label="Hauptmenü"><div class="sn-in"><a class="sn-logo" href="../" aria-label="Mut zur Zukunft, zur Startseite"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="3"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="4" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mut zur <b>Zukunft</b></span></a><div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a><a href="../">Start</a><a href="../steuerrechner/">Steuerrechner</a><a href="../haus/">Mein Haus</a><a href="../eauto-rechner/">E-Auto-Rechner</a><a href="../heizungsrechner/" aria-current="page">Heizung und Dämmung</a><a href="../energie-rechner/">Energie-Rechner</a><a href="../balkon-rechner/">Balkon-Rechner</a><a href="../gesundheitsrechner/">Gesundheitsrechner</a><a href="../ueber-mich.html">Über mich</a><button type="button" class="sn-druck" onclick="window.Bericht ? Bericht.auf() : print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>
 
 
 <div class="wrap">
@@ -197,11 +208,20 @@ h1,h2,h3{break-after:avoid}
     <p class="lead">Haus angeben, Schnellstart wählen: Der Rechner vergleicht Wärmepumpe, Gas und Öl über die ganze Laufzeit, mit Förderung, CO₂-Preis und Dämmung. <a href="./konzept/">Raum für Raum planen: Heizlast, Heizkörper, Kosten</a></p>
   </header>
 
+  <details class="anleitung" id="anleitung"><summary>Kurzanleitung: So nutzt du diesen Rechner</summary><div class="al-in">
+    <div><h2>Wofür ist er da?</h2><p>Er vergleicht, was Wärmepumpe, Gasheizung und Ölheizung über viele Jahre kosten: Kauf, Förderung, Energie, CO₂-Preis und Wartung zusammen. Außerdem zeigt er, ob sich Dämmung und neue Fenster lohnen.</p></div>
+    <div><h2>Das brauchst du</h2><ul><li>deinen Ort oder deine Postleitzahl</li><li>deinen Verbrauch: Gas in kWh mal 0,9 oder Heizöl in Litern mal 9 ergibt „Wärme im Jahr“</li><li>Baujahr und Wohnfläche</li><li>für die Förderung: ob du selbst im Haus wohnst und das ungefähre zu versteuernde Einkommen</li></ul></div>
+    <div><h2>So gehst du vor</h2><ol><li>Unter „Schnellstart“ das Haus wählen, das deinem ähnelt.</li><li>Ort und Angaben zum Haus anpassen.</li><li>Bei Bedarf Fassade, Dach, Fenster oder Kellerdecke ankreuzen und sehen, was sich ändert.</li><li>Hast du ein Angebot? Trag den Preis unter „Genauer einstellen“ ein.</li></ol></div>
+    <div><h2>So liest du das Ergebnis</h2><ul><li>Der Satz oben nennt die günstigste Heizung über die ganze Laufzeit.</li><li>Die Kacheln zeigen die Gesamtkosten jeder Heizung. Die Zeile darunter sagt, was sie im ersten Jahr im Betrieb kostet.</li><li>Im Kostenverlauf zählt jede Linie alle Kosten seit dem Einbau zusammen. Die niedrigste Linie am Ende ist die günstigste Heizung.</li><li>Kreuzen sich zwei Linien, ist ab diesem Jahr die andere Heizung insgesamt günstiger.</li></ul></div>
+    <div><h2>Das zeigen die Reiter</h2><ul><li><b>Kostenverlauf:</b> die Kosten Jahr für Jahr</li><li><b>Kosten im Einzelnen:</b> woraus sich die Summe zusammensetzt</li><li><b>Dämmen und Fenster:</b> was jede Maßnahme spart oder kostet</li></ul></div>
+    <div><h2>Mit der Reform</h2><p>Der Reiter „Heute oder Reform“ zeigt dasselbe mit den Regeln aus dem Buch „Wir können uns die Zukunft leisten“. Das ist ein Vorschlag, kein geltendes Recht.</p></div><div><h2>Das solltest du wissen</h2><p>Wie sich Energie- und CO₂-Preise entwickeln, weiß niemand genau. Ändere die Annahmen unter „Laufzeit, Preise, Zins“ und prüfe, ob das Ergebnis dabei gleich bleibt.</p><p>Ob deine Heizkörper für eine Wärmepumpe reichen, prüft das <a href="./konzept/">Wärmepumpen-Konzept</a> Raum für Raum.</p></div>
+  </div></details>
+
 <div class="cockpit" id="cockpit">
     <section class="panel col-in" aria-label="Deine Angaben">
-      <div class="blk" style="border-top:0;padding-top:0"><div class="blkT">Schnellstart</div><div class="chips" id="presets"></div></div>
+      <div class="blk" style="border-top:0;padding-top:0"><div class="blkT" data-info="Fertige Beispiele. Ein Klick füllt die Felder mit typischen Werten für so ein Haus, danach kannst du alles ändern.">Schnellstart</div><div class="chips" id="presets"></div></div>
       <div class="blk"><div class="row2 tight" id="c_ort"></div></div>
-      <div class="blk"><div class="blkT">Dein Haus</div><div class="row2 tight" id="c_haus"></div></div>
+      <div class="blk"><div class="blkT" data-info="Diese Angaben gelten für alle drei Heizungen. Am wichtigsten ist die Wärme im Jahr: Sie bestimmt, wie viel Strom, Gas oder Öl du brauchst.">Dein Haus</div><div class="row2 tight" id="c_haus"></div></div>
       <div class="blk"><div class="blkT" data-info="Förderung der Wärmepumpe (KfW 458): 30 % Grundförderung, 16 % Bonus beim Tausch einer funktionierenden Öl- oder Gasheizung im selbst bewohnten Haus, Einkommensbonus 10 bis 40 %. Genauer: rechts unter „Förderung“.">Förderung</div><div class="row2 tight" id="c_foe"></div></div>
       <div class="blk"><div class="blkT" data-info="Welche Dämmung du dazu rechnen willst. Der Rechner schätzt Kosten und U-Werte aus Baujahr und Wohnfläche; ändern kannst du sie rechts unter „Dämmung: Kosten und U-Werte“.">Dämmen und Fenster</div><div id="c_massn"></div></div>
       <button type="button" class="reset" id="reset">Zurück auf Startwerte</button>
@@ -209,6 +229,7 @@ h1,h2,h3{break-after:avoid}
     </section>
     <section class="panel col-out" aria-label="Ergebnis">
       <div id="c_verdict"></div>
+      <div id="tarifbox"></div>
       <div id="c_recht"></div>
       <div class="seg tabs" role="tablist" aria-label="Ansicht">
         <button type="button" data-tab="t_verl" aria-pressed="true">Kostenverlauf</button>
@@ -287,15 +308,25 @@ h1,h2,h3{break-after:avoid}
             <div class="f"><label for="d_kFen">Fenster</label><div class="in"><input id="d_kFen" type="number" step="500" min="0"><span class="u">€</span></div></div>
             <div class="f"><label for="d_kKel">Kellerdecke</label><div class="in"><input id="d_kKel" type="number" step="500" min="0"><span class="u">€</span></div></div>
             <div class="f"><label for="d_kHk">Größere Heizkörper, falls nötig</label><div class="in"><input id="d_kHk" type="number" step="500" min="0"><span class="u">€</span></div><small>senken den Vorlauf auf 55 °C; heute mit der Wärmepumpe gefördert</small></div>
-            <div class="f"><label for="d_foe">Förderung</label><div class="in"><select id="d_foe"><option value="15">15 % (BEG Einzelmaßnahme)</option><option value="20">20 % mit Sanierungsfahrplan (iSFP)</option><option value="0">keine</option></select></div><small>förderfähig bis 30.000 €, mit iSFP 60.000 € je Wohnung und Jahr</small></div>
+            <div class="f"><label for="d_foe">Förderung</label><div class="in"><select id="d_foe"><option value="15">15 % (BEG Einzelmaßnahme)</option><option value="20">15 bis 17,5 % mit Sanierungsfahrplan (iSFP)</option><option value="0">keine</option></select></div><small>gefördert werden im Jahr bis 30.000 € für die erste, je 15.000 € für die 2. bis 6. und je 8.000 € für jede weitere Wohnung. Mit Sanierungsfahrplan doppelt so viel, 5 % mehr gibt es nur für den Teil über der einfachen Grenze</small></div>
             <div class="f"><label for="d_wst">Wertsteigerung des Hauses im Jahr</label><div class="in"><input id="d_wst" type="number" step="0.5" min="-3"><span class="u">%</span></div><small>Reform: der Anteil des Staates am Hauswert wächst mit</small></div>
-            <div class="f"><label for="d_leb">Lebensdauer der Dämmung</label><div class="in"><select id="d_leb"><option value="40">40 Jahre (bisher)</option><option value="50">50 Jahre</option><option value="60">60 Jahre</option><option value="70">70 Jahre</option><option value="80">80 Jahre, so lange wie das Haus</option></select></div><small>Fenster 40 Jahre. Restwert und, mit der Reform, Ablösung des Anteils über diese Zeit. Fraunhofer IBP fand Fassadendämmungen nach 36 bis 53 Jahren schadensfrei.</small></div>
             <div class="f"><label class="check" style="font-size:13.5px"><input type="checkbox" id="d_wertM"> Wertsteigerung nach Energieklasse statt Restwert</label><div class="in"><input id="d_hw" type="number" step="10000" min="0" aria-label="Hauswert heute"><span class="u">€ Hauswert</span></div><div class="in"><input id="d_anr" type="number" step="5" min="0" max="100" aria-label="Anteil des Preisunterschieds"><span class="u">% vom Preisunterschied</span></div><small id="d_wertTxt">Häuser der besseren Klasse werden teurer angeboten (ImmoScout24, 4. Quartal 2025). Die Preise spiegeln auch Lage und Alter, deshalb zählt nur ein Teil.</small></div>
             <div class="f"><label for="d_uw">U-Wert Wand heute</label><div class="in"><input id="d_uw" type="number" step="0.05" min="0.1"><span class="u">W/(m²K)</span></div></div>
             <div class="f"><label for="d_ud">U-Wert Dach oder oberste Decke</label><div class="in"><input id="d_ud" type="number" step="0.05" min="0.1"><span class="u">W/(m²K)</span></div></div>
             <div class="f"><label for="d_uf">U-Wert Fenster</label><div class="in"><input id="d_uf" type="number" step="0.1" min="0.5"><span class="u">W/(m²K)</span></div></div>
             <div class="f"><label for="d_uk">U-Wert Kellerdecke</label><div class="in"><input id="d_uk" type="number" step="0.05" min="0.1"><span class="u">W/(m²K)</span></div></div>
           </div>
+          <p class="note" id="rb_leb"><b>Randbedingungen: Wie lange Dämmung und Fenster halten.</b> Das sind Praxiserfahrungen, du kannst sie ändern. Normwerte sehen es teilweise anders, sie stehen daneben. Trägst du für Dämmung oder Fenster eigene Jahre ein, wird danach der volle Preis ohne Förderung neu fällig, mit der Inflation gestiegen.</p>
+          <div class="row2">
+            <div class="f"><label for="d_geb">Das sanierte Haus steht noch</label><div class="in"><input id="d_geb" type="number" step="1" min="10" max="150"><span class="u">Jahre</span></div><small>So lange zählen neue Dämmung und neue Fenster, danach ist ihr Restwert null. Angesetzt sind 60 Jahre: So lange halten gedämmte Fassaden mit Wartung mindestens, erwarten Forscher des <a href="https://www.haustec.de/gebaeudehuelle/langzeitverhalten-von-wdvs-waermeschutz-haelt-laenger-als-gedacht" target="_blank" rel="noopener">Fraunhofer IBP</a>; für Fenster und das Haus selbst ist das eine Annahme. Für die Wertermittlung gilt weniger oder mehr (<a href="https://www.gesetze-im-internet.de/immowertv_2022/anlage_2.html" target="_blank" rel="noopener">ImmoWertV, Anlage 2</a>): modernisiert höchstens 56, kernsaniert bis 72 Jahre, ein Haus von 1968 mit neuer Dämmung und neuen Fenstern nach Punkten rund 41. Das ist ein wirtschaftlicher Wert, kein technischer. 2021 wurden nur 5.249 Wohngebäude abgerissen (<a href="https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00078630/32_BBB_2023_Dorn_Potenziale_Verlaengerung.pdf" target="_blank" rel="noopener">Dorn, TU Dresden 2023</a>); wie lange sanierte Häuser stehen, sagt das nicht. Für 80 Jahre nach einer Sanierung gibt es keinen Beleg.</small></div>
+            <div class="f"><label for="d_lebD">Neue Dämmung hält</label><div class="in"><input id="d_lebD" type="number" step="5" min="10" max="150" placeholder="wie das Haus"><span class="u">Jahre</span></div><small>Leer heißt: so lange wie das Haus. Das ist Praxiserfahrung. Fassaden waren nach 36 bis 53 Jahren meist schadensfrei (<a href="https://www.haustec.de/gebaeudehuelle/langzeitverhalten-von-wdvs-waermeschutz-haelt-laenger-als-gedacht" target="_blank" rel="noopener">Fraunhofer IBP</a>). Normwerte sehen es teilweise anders: Die Tabelle des Bundes nennt mindestens 50 Jahre, bis 2025 waren es 40 (<a href="https://www.vdpm.info/presse-vdpm/bbsr-erhoeht-nutzungsdauer-von-wdvs-auf-mindestens-50-jahre" target="_blank" rel="noopener">BBSR, September 2025</a>).</small></div>
+            <div class="f"><label for="d_lebF">Neue Fenster halten</label><div class="in"><input id="d_lebF" type="number" step="5" min="10" max="150" placeholder="wie das Haus"><span class="u">Jahre</span></div><small>Leer heißt: so lange wie das Haus. Das ist Praxiserfahrung. Ersetzt werden Fenster üblicherweise nach 30 Jahren, aber wegen U-Wert, Komfort, Dichtheit und Schallschutz (<a href="https://www.fhnw.ch/de/die-fhnw/hochschulen/architektur-bau-geomatik/institute/ineb/ineb-forschung/ressourceneffizientes-und-zirkulaeres-bauen/sanierungsverfahren-und-re-use-von-fenstern-fensanreuse" target="_blank" rel="noopener">Fachhochschule Nordwestschweiz, 2025</a>). Normwerte sehen es anders: Kunststofffenster 40, Holz-Aluminium 50, Isolierglas 30, Dichtungen 20 Jahre (<a href="https://www.nachhaltigesbauen.de/fileadmin/pdf/Nutzungsdauer_Bauteile/BNB_Nutzungsdauern_von_Bauteilen_2017-02-24.pdf" target="_blank" rel="noopener">BNB 2017</a>).</small></div>
+            <div class="f"><label for="d_glN">Neue Scheiben, die in 25 Jahren blind werden</label><div class="in"><input id="d_glN" type="number" step="1" min="0" max="100"><span class="u">%</span></div><small>3,6 % in der besten Güteklasse (<a href="https://web.ornl.gov/sci/buildings/conf-archive/2007%20B10%20papers/066_Lingnell.pdf" target="_blank" rel="noopener">Feldstudie in den USA über 25 Jahre, 1.714 Scheiben</a>). Für Dreifachglas und für die Zeit nach 25 Jahren gibt es keine Messung: gleichmäßig weitergerechnet, Schätzung.</small></div>
+            <div class="f"><label for="d_glA">Alte Isolierscheiben, die in 25 Jahren blind werden</label><div class="in"><input id="d_glA" type="number" step="1" min="0" max="100"><span class="u">%</span></div><small>9,2 % über alle Güteklassen (<a href="https://web.ornl.gov/sci/buildings/conf-archive/2007%20B10%20papers/066_Lingnell.pdf" target="_blank" rel="noopener">Feldstudie in den USA über 25 Jahre, 1.714 Scheiben</a>). Einfachglas wird nicht blind und zählt mit 0 %.</small></div>
+            <div class="f"><label for="d_glP">Eine Scheibe tauschen, mit Einbau</label><div class="in"><input id="d_glP" type="number" step="10" min="0" max="2000"><span class="u">€/m²</span></div><small>150 bis 400 € je Scheibe mit Arbeit, die Mitte bei 1,56 m² sind rund 180 € je m² (<a href="https://ratgeber.blauarbeit.de/kosten-preise/fensterscheibe-austauschen-kosten" target="_blank" rel="noopener">blauarbeit.de, September 2026</a>).</small></div>
+          </div>
+          <p class="note">Das sanierte Haus steht noch: <button type="button" class="btnk" style="white-space:normal" data-geb="60">60 Jahre</button> <button type="button" class="btnk" style="white-space:normal" data-geb="56">56, modernisiert nach ImmoWertV</button> <button type="button" class="btnk" style="white-space:normal" data-geb="72">72, kernsaniert nach ImmoWertV</button></p>
+          <p class="note">Lebensdauer der Heizungen: <button type="button" class="btnk" style="white-space:normal" data-leb="18">Heizungen nach VDI 2067 rechnen: 18 Jahre</button> <button type="button" class="btnk" style="white-space:normal" data-leb="20">Praxis: 20 Jahre</button></p>
           <small class="note" id="d_flaechen"></small>
           <button type="button" class="btnk" id="d_auto">Alle Schätzwerte neu berechnen</button>
         </details>
@@ -310,7 +341,7 @@ h1,h2,h3{break-after:avoid}
       <div id="zumSteuer"></div>
       <h3 class="cumT" id="cumT"></h3>
       <div class="chart" id="cum"></div>
-      <p class="note">Aufsummierte Kosten ab Einbau in Euro, mit Preisen des jeweiligen Jahres.</p>
+      <p class="note">Aufsummierte Kosten ab Einbau in Euro, mit Preisen des jeweiligen Jahres. Ist die Lebensdauer einer Heizung um (voreingestellt 20 Jahre), kommt eine neue, deshalb steigen die Linien dort in einer Stufe.</p>
     </div>
   </div>
 
@@ -336,8 +367,8 @@ h1,h2,h3{break-after:avoid}
         <li><b>Gebäudemodernisierungsgesetz:</b> Die 65-%-Pflicht ist seit 29.7.2026 gestrichen. Neue Gas- und Ölheizungen sind wieder erlaubt, müssen aber steigende Anteile Biogas, Bioöl oder Wasserstoff nutzen: 10 % ab 2029, 15 % ab 2030, 30 % ab 2035, 60 % ab 2040 (§ 43 GModG). <a href="https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html" target="_blank" rel="noopener">Bundesregierung</a>, <a href="https://reduco.ai/blog/heizungsgesetz-2026-aenderungen" target="_blank" rel="noopener">Überblick</a></li>
         <li><b>CO₂ je kWh:</b> Erdgas 0,181 kg je kWh Brennwert (so wird Gas abgerechnet; 0,201 kg je kWh Heizwert), Heizöl 0,266 kg je kWh (Umweltbundesamt).</li>
         <li><b>CO₂-Preis:</b> 2026 und 2027 zwischen 55 und 65 € je Tonne, ab 2028 frühestens der EU-Emissionshandel für Gebäude und Verkehr (ETS2). <a href="https://www.zfk.de/politik/deutschland/co2-preis-2027-einigung-union-spd-behg-ets2" target="_blank" rel="noopener">ZfK</a></li>
+        <li><b>Mehrere Wohnungen:</b> Gefördert werden Kosten bis 28.000 € für die erste, je 15.000 € für die 2. bis 6. und je 8.000 € für jede weitere Wohnung. Der Bonus für den Tausch und der Einkommensbonus gelten nur für den Anteil der selbst bewohnten Wohnung. Die 28.000 € sinken ab Februar 2027 alle sechs Monate um 750 €. <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/index.html" target="_blank" rel="noopener">KfW</a>, Stand 1.1.2027</li>
         <li><b>Förderung (KfW 458, Richtlinie vom 21.7.2026):</b> 30 % Grundförderung, 16 % Klimageschwindigkeitsbonus beim Tausch einer funktionierenden fossilen Heizung im selbst bewohnten Haus, Einkommensbonus 10 bis 40 % im selbst bewohnten Haus, auch ohne Klimabonus. Höchstens 70 % (80 % bei kleinem Einkommen) von höchstens 28.000 € Kosten. <b>Geplant ab Februar 2027:</b> 15 % Grundförderung und 15 % mehr für Wärmepumpen aus der EU; der Klimabonus sinkt alle sechs Monate um 4 Punkte, von 12 % im Februar 2027 bis 0 im August 2028; förderfähig sind dann höchstens 27.250 €, ab August 2028 25.000 €. Die Deckel von 70 und 80 % bleiben. Quellen: <a href="https://mtf-online.net/wp-content/uploads/2026/07/2026-07-21_Uebersicht_Aenderungen_BEG-EM_Waermepumpe_v2.pdf" target="_blank" rel="noopener">Übersicht der Änderungen BEG EM Wärmepumpe, 21.7.2026</a>, <a href="https://reduco.ai/blog/foerderung/heizungsfoerderung-21-juli-2026-aenderungen" target="_blank" rel="noopener">Überblick</a>; vor dem Antrag bei der KfW prüfen.</li>
-        <li>Vorschlag aus dem Buch „Wir können uns die Zukunft leisten“: CO₂-Preis 100 € ab 2028 bis 300 € ab 2040, das Geld fließt als Klimageld an alle zurück (rund 240 € je Person 2030, hier nicht eingerechnet). Dazu ein zinsloses Darlehen für die Wärmepumpe und Strom ohne Netzentgelt in 8 Stunden am Tag.</li>
         <li>Keine Energieberatung. Für die richtige Größe der Wärmepumpe und die Förderung braucht es einen Energieberater oder Fachbetrieb.</li>
       </ul>
     </div>
@@ -347,33 +378,42 @@ h1,h2,h3{break-after:avoid}
 
 
 <div class="sitehinweis" role="note"><p><b>Prototyp, noch nicht unabhängig geprüft.</b> Dieser Rechner ist ein vereinfachtes Modell zum Buch „Wir können uns die Zukunft leisten“. Die Ergebnisse sind Größenordnungen, können Fehler enthalten und ersetzen keine ärztliche, Steuer-, Rechts-, Finanz- oder Energieberatung. Alle Angaben ohne Gewähr. <a href="../impressum.html#haftung">Haftungsausschluss</a></p></div>
-<footer style="max-width:1180px;margin:24px auto 0;font-size:14px;color:var(--muted)"><p>Der Rechner läuft im Browser. Deine Angaben bleiben auf deinem Gerät und werden nur gemerkt, wenn du das links einschaltest. <a href="../">Startseite</a> · <a href="../steuerrechner/">Steuerrechner</a> · <a href="../eauto-rechner/">E-Auto-Rechner</a> · <a href="../heizungsrechner/">Heizungsrechner</a> · <a href="../energie-rechner/">Energie-Rechner</a> · <a href="../buch/">Buch online lesen</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
-<script src="../wetter/ort.js"></script>
+<footer style="max-width:1180px;margin:24px auto 0;font-size:14px;color:var(--muted)"><p>Der Rechner läuft im Browser. Deine Angaben bleiben auf deinem Gerät und werden nur gemerkt, wenn du das einschaltest. <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../wetter/ort.js?v=4"></script>
 <script src="../profil.js"></script>
+<script src="../haus-daten.js?v=3"></script>
 <script src="../methode.js"></script>
-<script src="../wirtschaft.js"></script>
+<script src="../standardwerte.js?v=6"></script>
+<script src="../wirtschaft.js?v=4"></script>
+<script src="../energie-link.js"></script>
+<script src="../wirtschaft-tafel.js?v=5"></script>
+<script src="../heizkosten.js?v=1"></script>
+<script src="../tarife.js?v=3"></script>
+<script src="../bericht.js?v=7" defer></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = (v, d = 0) => (+v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 const eur = v => fmt(Math.round(v / 10) * 10) + " €";
 const PFAD = {
-  ets: { txt: "65 € je Tonne bis 2027, dann EU-Emissionshandel: Erwartung rund 60 € 2028, 70 € 2030, 100 € 2035, 150 € 2040 (eigene Annahme, Bandbreite groß).", p: [[2026, 60], [2027, 65], [2028, 60], [2030, 70], [2035, 100], [2040, 150]] },
+  ets: { get txt() { const c = j => Math.round(Wirtschaft.co2(j)); return `65 € je Tonne bis 2027, dann EU-Emissionshandel: Erwartung rund ${c(2028)} € 2028, ${c(2030)} € 2030, ${c(2035)} € 2035, ${c(2040)} € 2040 (eigene Annahme, Bandbreite groß, mit dem Regler änderbar).`; }, p: [[2026, 60], [2027, 65], [2028, 60], [2030, 70], [2035, 100], [2040, 150]] },
   mzz: { txt: "Vorschlag aus dem Buch: 100 € ab 2028, 150 € ab 2030, 200 € ab 2035, 300 € ab 2040. Das Geld fließt als Klimageld zurück.", p: [[2026, 60], [2027, 65], [2028, 100], [2030, 150], [2035, 200], [2040, 300]] },
 };
 const V = {
-  waerme: 18000, jahr: 2026, wpTarif: "fest", wpLang: "20", pfadWahl: "auto", zinsK: 3.5, wst: 2, reform: false, dauer: 20, steig: 2, pfad: "ets",
-  wpPreis: 30000, wpJaz: 3.2, wpStrom: 0.27, wpGrund: 120, wpWart: 200,
-  gasPreis: 12000, gasNutz: 92, gasKwh: 0.115, gasGrund: 180, gasWart: 300, gasBio: 0.06, gasNeu: "ja",
-  oelPreis: 15000, oelNutz: 90, oelLiter: 1.00, oelWart: 370, oelBio: 0.06,
-  foeAntrag: "jetzt", foeSelbst: "ja", foeBonus: "ja", foeEU: "ja", foeEink: "0",
+  lebWp: 20, lebK: 20, waerme: 18000, jahr: Math.max(2026, new Date().getFullYear()), wpTarif: "fest", wpLang: "20", pfadWahl: "auto", zinsK: 3.5, wst: 2, reform: false, dauer: 20, steig: 2, infl: 2, pfad: "ets",
+  wpPreis: 36000, wpJaz: 3.2, wpStrom: 0.27, hStrom: 0.324, wpGrund: 120, wpWart: 200, haKw: "35", haRest: 14.5,
+  gasPreis: 16000, gasNutz: 92, gasKwh: 0.115, gasGrund: 180, gasWart: 300, gasBio: 0.06, gasNeu: "ja",
+  oelPreis: 17500, oelNutz: 90, oelLiter: 1.57, oelWart: 370, oelBio: 0.06,
+  we: 1, foeAntrag: Heizkosten.antrag(), foeSelbst: "ja", foeBonus: "ja", foeEU: "ja", foeEink: "0",
+  wEigen: false, wpEigen: false, gasEigen: false, oelEigen: false,   // true: selbst eingetragen, sonst nach Haus und Heizlast geschätzt
 };
+const EIGEN = { waerme: "wEigen", wpPreis: "wpEigen", gasPreis: "gasEigen", oelPreis: "oelEigen" };
 const F = (k, lbl, u, step, sub, sel) => ({ k, lbl, u, step, sub, sel });
 const FELDER = {
-  haus: [F("waerme", "Wärme im Jahr", "kWh", 500, "Für Heizung und Warmwasser, ungefähr Gasverbrauch × 0,9; Einfamilienhaus meist 12.000 bis 25.000"), F("jahr", "Einbau im Jahr", "", 1), F("dauer", "Laufzeit", "Jahre", 1), F("gasNeu", "Gas oder Öl: Pflicht zur Bio-Beimischung", "", 0, "gilt für Heizungen, die nach dem 29.7.2026 eingebaut werden", [["ja", "Ja, neue Heizung"], ["nein", "Nein, alte Heizung weiter nutzen"]])],
-  g_wp: [F("wpPreis", "Kosten mit Einbau", "€", 500), F("wpJaz", "Jahresarbeitszahl", "", 0.1, "kWh Wärme je kWh Strom; Altbau 2,8 bis 3,5"), F("wpTarif", "Stromtarif", "", 0, "dynamisch: Börsenpreise 2024 und Netzentgelt nach § 14a Modul 3, die Wärmepumpe läuft gesteuert in billigen Stunden; stundengenau aus dem Energie-Rechner", [["fest", "Wärmepumpentarif, fester Preis"], ["dyn", "dynamisch, mit Steuerung"]]), F("wpLang", "Reform: Kredit für die Wärmepumpe", "", 0, "länger nur mit Nachweis: Hersteller belegt die Lebensdauer für Verdichter und Lager, ein unabhängiges Institut bestätigt das; der Anlagenbauer stellt die Regelung auf lange Laufzeiten ein und überwacht sie", [["20", "20 Jahre"], ["30", "30 Jahre: Nachweis, 1 Jahr überwacht"], ["40", "40 Jahre: Nachweis, 2 Jahre überwacht"]]), F("wpStrom", "Strompreis (Wärmepumpentarif)", "€/kWh", 0.01, "mit dem Vorschlag aus dem Buch, 8 Stunden ohne Netzentgelt, eher 0,20 €"), F("wpGrund", "Grundpreis Zähler", "€/Jahr", 10), F("wpWart", "Wartung", "€/Jahr", 10)],
-  g_gas: [F("gasPreis", "Kosten mit Einbau", "€", 500), F("gasNutz", "Nutzungsgrad", "%", 1), F("gasKwh", "Gaspreis heute (mit CO₂-Preis)", "€/kWh", 0.005), F("gasGrund", "Grundpreis", "€/Jahr", 10), F("gasWart", "Wartung und Schornsteinfeger", "€/Jahr", 10), F("gasBio", "Mehrpreis Biogas", "€/kWh", 0.01, "Biomethan kostet heute rund 5 bis 8 Cent mehr")],
-  g_oel: [F("oelPreis", "Kosten mit Einbau", "€", 500), F("oelNutz", "Nutzungsgrad", "%", 1), F("oelLiter", "Heizölpreis heute (mit CO₂-Preis)", "€/Liter", 0.01, "1 Liter ≈ 10 kWh"), F("oelWart", "Wartung, Schornsteinfeger, Tank", "€/Jahr", 10), F("oelBio", "Mehrpreis Bioöl", "€/kWh", 0.01)],
-  foe: [F("foeAntrag", "Antrag gestellt", "", 0, "ab Februar 2027 nach den geplanten neuen Regeln", [["jetzt", "bis 31.1.2027 (heutige Richtlinie)"], ["f27", "Februar bis Juli 2027 (geplant)"], ["a27", "August 2027 bis Januar 2028 (geplant)"], ["f28", "Februar bis Juli 2028 (geplant)"], ["a28", "ab August 2028 (geplant)"]]),
+  haus: [F("waerme", "Wärme im Jahr", "kWh", 500, "Für Heizung und Warmwasser, ungefähr Gasverbrauch × 0,9; Einfamilienhaus meist 12.000 bis 25.000. Solange du nichts einträgst, schätzt der Rechner nach Baujahr, Fläche und Geschossen"), F("jahr", "Einbau im Jahr", "", 1), F("dauer", "Laufzeit", "Jahre", 1), F("gasNeu", "Gas oder Öl: Pflicht zur Bio-Beimischung", "", 0, "gilt für Heizungen, die nach dem 29.7.2026 eingebaut werden", [["ja", "Ja, neue Heizung"], ["nein", "Nein, alte Heizung weiter nutzen"]])],
+  g_wp: [F("wpPreis", "Kosten mit Einbau", "€", 500, "nach der Heizlast deines Hauses geschätzt, aus 160 Angeboten (Verbraucherzentrale Rheinland-Pfalz, Juli 2026) und der Kostenkurve im KWW-Technikkatalog (August 2026). Die Posten stehen unter Kostenaufstellung. Feld leeren: wieder schätzen"), F("lebWp", "Wärmepumpe hält", "Jahre", 1, 'Auswertung aus der Schweiz: Luft-Wärmepumpen rund 20 Jahre, Erdwärmepumpen 27 (<a href="https://www.heizungsmacher.ch/wissen/lebensdauer-einer-waermepumpe" target="_blank" rel="noopener">ZHAW, 53 Anlagen, nach heizungsmacher.ch</a>). In Kalifornien waren es 23 Jahre (<a href="https://www.calmac.org/publications/CPUC_Group_A_2023_Res_HVAC_and_DHW_EUL_Study_Final_Report.pdf" target="_blank" rel="noopener">Kalifornien 2023, 167 Geräte</a>). Nach VDI 2067 rechnet man mit weniger, 18 Jahren, bei Erdwärme 20. Gerechnet wird hier eine Luft-Wärmepumpe; für Erdwärme 27 eintragen'), F("wpJaz", "Jahresarbeitszahl", "", 0.1, "kWh Wärme je kWh Strom; Altbau 2,8 bis 3,5"), F("wpTarif", "Stromtarif", "", 0, "dynamisch: Börsenpreise 2024 und Netzentgelt nach § 14a Modul 3, die Wärmepumpe läuft gesteuert in billigen Stunden; stundengenau aus dem Energie-Rechner", [["fest", "Festpreis, günstigerer Zähler"], ["wp", "Festpreis, eigener Zähler"], ["gem", "Festpreis, Zähler des Haushalts"], ["dyn", "dynamisch, mit Steuerung"]]), F("wpLang", "Reform: Kredit für die Wärmepumpe", "", 0, "länger nur mit Nachweis: Hersteller belegt die Lebensdauer für Verdichter und Lager, ein unabhängiges Institut bestätigt das; der Anlagenbauer stellt die Regelung auf lange Laufzeiten ein und überwacht sie", [["20", "20 Jahre"], ["30", "30 Jahre: Nachweis, 1 Jahr überwacht"], ["40", "40 Jahre: Nachweis, 2 Jahre überwacht"]]), F("hStrom", "Strompreis, Zähler des Haushalts", "€/kWh", 0.01, "ohne Grundpreis, BDEW Oktober 2026. Läuft die Wärmepumpe über diesen Zähler, entfällt der zweite Grundpreis, und der Netzbetreiber schreibt 160 € im Jahr gut (§ 14a, Modul 1, Syna 2027). Das lohnt sich bei wenig Stromverbrauch"), F("wpStrom", "Strompreis, eigener Zähler (Wärmepumpentarif)", "€/kWh", 0.01, "mit dem Vorschlag aus dem Buch, 8 Stunden ohne Netzentgelt, eher 0,20 €"), F("wpGrund", "Grundpreis Zähler", "€/Jahr", 10), F("wpWart", "Wartung", "€/Jahr", 10), F("haKw", "Hausanschluss Strom", "", 0, "steht auf den Sicherungen im Hausanschlusskasten. Ältere Häuser haben oft nur 3 × 25 oder 3 × 35 Ampere", [["35", "3 × 50 A oder mehr, üblich (ab 35 kW)"], ["24", "3 × 35 A (24 kW)"], ["17", "3 × 25 A (17 kW)"]]), F("haRest", "Strom für alles andere, gleichzeitig", "kW", 0.5, "üblich sind 14,5 kW je Wohnung (DIN 18015-1), mit Wallbox rund 11 kW mehr, mit Heizstab 6 bis 9 kW mehr")],
+  g_gas: [F("gasPreis", "Kosten mit Einbau", "€", 500, "im Einfamilienhaus im Schnitt rund 16.000 € (Energieberatung der Verbraucherzentrale, Juni 2026), ab 12 kW Heizlast 300 € je kW mehr (nach BKI und Prognos). Feld leeren: wieder schätzen"), F("lebK", "Gas- oder Ölheizung hält", "Jahre", 1, 'Praxiserfahrung: Nach rund 20 Jahren liefern viele Hersteller keine Ersatzteile mehr, und die hohen Temperaturen verschleißen das Gerät. Nach VDI 2067 rechnet man mit weniger, 18 Jahren'), F("gasNutz", "Nutzungsgrad", "%", 1), F("gasKwh", "Gaspreis heute (mit CO₂-Preis)", "€/kWh", 0.005), F("gasGrund", "Grundpreis", "€/Jahr", 10), F("gasWart", "Wartung und Schornsteinfeger", "€/Jahr", 10), F("gasBio", "Mehrpreis Biogas", "€/kWh", 0.01, "Biomethan kostet heute rund 5 bis 8 Cent mehr")],
+  g_oel: [F("oelPreis", "Kosten mit Einbau", "€", 500, "11.000 bis 24.000 € beim Austausch (Aroundhome, Oktober 2026), ab 12 kW Heizlast 350 € je kW mehr (nach BKI). Feld leeren: wieder schätzen"), F("oelNutz", "Nutzungsgrad", "%", 1), F("oelLiter", "Heizölpreis heute (mit CO₂-Preis)", "€/Liter", 0.01, "1 Liter ≈ 10 kWh. Vorgabe: Tagespreis vom 24.12.2026 bei Tecson für 3.000 Liter; der Preis schwankt 2026 stark, im ersten Quartal waren es 1,12 €"), F("oelWart", "Wartung, Schornsteinfeger, Tank", "€/Jahr", 10), F("oelBio", "Mehrpreis Bioöl", "€/kWh", 0.01)],
+  foe: [F("we", "Wohnungen im Haus", "", 1, "für die Förderung: Mit jeder Wohnung steigen die geförderten Höchstkosten, um 15.000 € für die 2. bis 6. und 8.000 € ab der 7. Wohnung. Der Bonus für den Tausch und der Einkommensbonus gelten nur für deine eigene Wohnung"), F("foeAntrag", "Antrag gestellt", "", 0, "ab Februar 2027 nach den geplanten neuen Regeln", [["jetzt", "bis 31.1.2027 (heutige Richtlinie)"], ["f27", "Februar bis Juli 2027 (geplant)"], ["a27", "August 2027 bis Januar 2028 (geplant)"], ["f28", "Februar bis Juli 2028 (geplant)"], ["a28", "August 2028 bis Januar 2029 (geplant)"], ["f29", "Februar bis Juli 2029 (geplant)"], ["a29", "August 2029 bis Januar 2030 (geplant)"], ["f30", "Februar bis Juli 2030 (geplant)"], ["a30", "ab August 2030 (geplant)"]]),
     F("foeSelbst", "Haus selbst bewohnt", "", 0, "Voraussetzung für Klima- und Einkommensbonus", [["ja", "Ja"], ["nein", "Nein"]]),
     F("foeBonus", "Funktionierende Öl- oder Gasheizung wird ersetzt", "", 0, "Klimageschwindigkeitsbonus: 16 %, geplant ab Februar 2027 alle sechs Monate 4 Punkte weniger", [["ja", "Ja"], ["nein", "Nein"]]),
     F("foeEU", "Wärmepumpe aus der EU", "", 0, "geplant ab Februar 2027: 15 % zusätzlich", [["ja", "Ja"], ["nein", "Nein"]]), F("foeEink", "Zu versteuerndes Haushaltseinkommen", "", 0, "je Kind 10.000 € weniger anrechnen", [["0", "über 50.000 €"], ["10", "bis 50.000 € (+10 %)"], ["30", "bis 40.000 € (+30 %)"], ["40", "bis 30.000 € (+40 %)"]])],
@@ -384,22 +424,19 @@ function feld(f) {
                     : `<input id="i_${f.k}" type="number" inputmode="decimal" step="${f.step}" min="0">`;
   d.innerHTML = `<label for="i_${f.k}"${f.sub ? ` data-info="${f.sub.replace(/"/g, "&quot;")}"` : ""}>${f.lbl}</label><div class="in">${ctl}${f.u ? `<span class="u">${f.u}</span>` : ""}</div>`;
   const el = d.querySelector("input,select"); el.value = V[f.k];
-  el.addEventListener("input", () => { V[f.k] = f.sel ? el.value : (+el.value || 0); run(); });
+  el.addEventListener("input", () => { V[f.k] = f.sel ? el.value : (+el.value || 0); if (EIGEN[f.k]) V[EIGEN[f.k]] = V[f.k] > 0 && !(HP && f.k !== "waerme" && Math.abs(V[f.k] - HP[f.k]) < .5); run(); });
   return d;
 }
 // Werte aus dem Link übernehmen (z. B. vom Energie-Rechner)
-try { new URLSearchParams(location.search).forEach((w, k) => { if (k in V) V[k] = typeof V[k] === "number" ? (+w || V[k]) : w; }); } catch (e) {}
+try { new URLSearchParams(location.search).forEach((w, k) => { if (k in V) { V[k] = typeof V[k] === "number" ? (+w || V[k]) : w; if (EIGEN[k] && +w > 0) V[EIGEN[k]] = true; } }); } catch (e) {}
 Object.entries(FELDER).forEach(([box, fs]) => fs.forEach(f => $(box).append(feld(f))));
 
 const EF = { gas: 0.181, oel: 0.266 };           // kg CO₂ je kWh; Gas je kWh Brennwert (0,201 je kWh Heizwert ÷ 1,11), wie abgerechnet
-const co2 = (pfad, j) => { const p = PFAD[pfad].p; if (j <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (j <= p[i][0]) { const [a, pa] = p[i - 1], [b, pb] = p[i]; return pa + (pb - pa) * (j - a) / (b - a); } return p.at(-1)[1]; };
+const co2 = (pfad, j) => { if (pfad === "ets") return Wirtschaft.co2(j); const p = PFAD[pfad].p; if (j <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (j <= p[i][0]) { const [a, pa] = p[i - 1], [b, pb] = p[i]; return pa + (pb - pa) * (j - a) / (b - a); } return p.at(-1)[1]; };
 const bio = j => j >= 2040 ? 0.6 : j >= 2035 ? 0.3 : j >= 2030 ? 0.15 : j >= 2029 ? 0.1 : 0;
 function foerderung(v) {
   // heute: Richtlinie vom 21.7.2026; ab Februar 2027 geplant (Übersicht BEG EM Wärmepumpe vom 21.7.2026)
-  const R = { jetzt: [0.30, 0, 0.16, 28000], f27: [0.15, 0.15, 0.12, 27250], a27: [0.15, 0.15, 0.08, 27250], f28: [0.15, 0.15, 0.04, 27250], a28: [0.15, 0.15, 0, 25000] }[v.foeAntrag] || [0.30, 0, 0.16, 28000];
-  const selbst = v.foeSelbst === "ja";
-  const satz = Math.min(R[0] + (v.foeEU === "ja" ? R[1] : 0) + (selbst && v.foeBonus === "ja" ? R[2] : 0) + (selbst ? +v.foeEink / 100 : 0), v.foeEink === "40" ? 0.8 : 0.7);
-  return { satz, betrag: satz * Math.min(v.wpPreis, R[3]), max: R[3] };
+  return Heizkosten.foerderung({ preis: v.wpPreis, we: v.we, antrag: v.foeAntrag, selbst: v.foeSelbst === "ja", bonus: v.foeBonus === "ja", eu: v.foeEU === "ja", eink: +v.foeEink });
 }
 // Vorschlag aus dem Buch: Strom 5 %, ohne Stromsteuer und Umlagen, Gas und Öl 50 % Mehrwertsteuer, Dienstleistungen 5 %, Sanierung ohne Mehrwertsteuer.
 // Wärmepumpe: zinsloser Kredit über 20 Jahre, die ersten 3 ohne Tilgung; der Einbau (40 %) zählt zu den Bauteilen.
@@ -409,13 +446,25 @@ function reformPreise(v) {
   return { ...v, mwstF: 1.5, gasKwh: v.gasKwh * RF.fossil, gasBio: v.gasBio * RF.fossil, gasGrund: v.gasGrund * RF.fossil, oelLiter: v.oelLiter * RF.fossil, oelBio: v.oelBio * RF.fossil,
     wpStrom: Math.max(0, (v.wpStrom / 1.19 - RF.stromSt - RF.umlagen) * 1.05), wpGrund: v.wpGrund * RF.strom, wpWart: v.wpWart * RF.dienst, gasWart: v.gasWart * RF.dienst, oelWart: v.oelWart * RF.dienst };
 }
-function bank(P, v) {   // Bankkredit über die Laufzeit, gleiche Raten; ohne Zins: bar beim Kauf
-  const N = Math.max(1, Math.round(v.dauer)), z = v.zinsK / 100, a = new Array(N + 1).fill(0);
-  if (P <= 0) return a; if (z <= 0) { a[0] = P; return a; }
-  const r = P * z / (1 - Math.pow(1 + z, -N)); for (let n = 1; n <= N; n++) a[n] = r; return a;
+// Alle Zahlungen werden mit dem gemeinsamen Zins auf heute umgerechnet (Kapitalwert, VDI 2067 und VDI 4703)
+const heute = (a, v) => a.map((x, n) => x / Math.pow(1 + v.zinsK / 100, n));
+function bank(P, v) {   // Der Kauf zählt heute. Ein Bankkredit zum selben Zins hat denselben heutigen Wert.
+  const a = new Array(Math.max(1, Math.round(v.dauer)) + 1).fill(0); a[0] = Math.max(0, P); return a;
 }
+const lebJ = x => Math.max(5, Math.min(60, Math.round(+x || 20)));   // Lebensdauer der Heizungen in Jahren: v.lebWp Wärmepumpe, v.lebK Gas- und Ölheizung
+// Diese Teile werden beim nächsten Gerät nicht neu gekauft und halten rund 50 Jahre. Wärmepumpe: Elektroinstallation 2.767 € und Fundament 1.607 € (Mittel aus 160 Angeboten, Verbraucherzentrale Rheinland-Pfalz 07/2026), über 15 kW mehr, siehe heizkosten.js.
+// Gas und Öl: Abgasleitung 600 bis 1.500 € (co2online 21.05.2026). Alles im Kaufpreis enthalten
+const LANG = { gas: 1050, oel: 1050 }, LEB_LANG = 50, langTeil = (k, P) => Math.min(k === "wp" ? Heizkosten.lang(P) : LANG[k], P / 2), plus = (a, b) => a.map((x, i) => x + (b[i] || 0));
+// Hält die Heizung kürzer als der Betrachtungszeitraum: neu kaufen (Preis P, steigt mit der Inflation, ohne Förderung), am Ende Restwert.
+// Hält sie länger: Restwert des ersten Kaufs (P1, bezahlter Preis nach Förderung).
+function ersatz(P, P1, v, L = lebJ(v.lebK)) {
+  const N = Math.max(1, Math.round(v.dauer)), a = new Array(N + 1).fill(0); let k = 0, letzter = P1;
+  for (let n = L; n < N; n += L) { k = n; letzter = P * Math.pow(1 + v.infl / 100, n); a[n] += letzter; }
+  a[N] -= letzter * (k + L - N) / L; return a;
+}
+const kreditJ = v => { const l = lebJ(v.lebWp); return +v.wpLang > RF.lauf ? +v.wpLang : l >= 40 ? 40 : l >= 30 ? 30 : RF.lauf; };   // Buchseite: Kreditlaufzeit nach der Lebensdauer
 function kredit0(T, v) {   // zinslos, 20 Jahre (30 oder 40 mit nachgewiesener Auslegung), 3 Jahre ohne Tilgung
-  const N = Math.max(1, Math.round(v.dauer)), L = +v.wpLang || RF.lauf, a = new Array(N + 1).fill(0), t = L - RF.tilgFrei;
+  const N = Math.max(1, Math.round(v.dauer)), L = kreditJ(v), a = new Array(N + 1).fill(0), t = L - RF.tilgFrei;
   for (let n = RF.tilgFrei + 1; n <= Math.min(N, L); n++) a[n] = T / t;
   // Ist der Kredit am Ende der Rechnung noch offen, zählt der Rest abzüglich des Restwerts der Anlage (sie läuft so lange wie der Kredit)
   if (N < L) a[N] += Math.max(0, T * (1 - Math.max(0, N - RF.tilgFrei) / t) - T * (1 - N / L)); return a;
@@ -434,24 +483,30 @@ function rechne(v) {
   const foe = foerderung(v);
   const zW = v.reform ? kredit0(v.wpPreis * (1 - RF.einb) / 1.19, v).map((x, i) => x + anteil(v.wpPreis * RF.einb / 1.19, v)[i]) : bank(v.wpPreis - foe.betrag, v);
   const zG = bank(v.gasPreis, v), zO = bank(v.oelPreis, v);
+  // Größere Heizkörper (hkTeil) halten länger als die Heizung und haben ihren eigenen Restwert
+  const hkT = v.hkTeil || 0, L = v.reform ? kreditJ(v) : lebJ(v.lebWp), wpT = v.reform ? v.wpPreis * (1 - RF.einb) / 1.19 : v.wpPreis - hkT;
+  const lW = langTeil("wp", wpT), lG = langTeil("gas", v.gasPreis), lO = langTeil("oel", v.oelPreis);
+  const eW = v.reform ? (v.dauer > L ? ersatz(wpT, wpT, v, L) : new Array(v.dauer + 1).fill(0)) : plus(ersatz(wpT - lW, Math.max(0, wpT - lW - foe.betrag), v, L), ersatz(lW, lW, v, LEB_LANG));
+  const eG = plus(ersatz(v.gasPreis - lG, v.gasPreis - lG, v), ersatz(lG, lG, v, LEB_LANG)), eO = plus(ersatz(v.oelPreis - lO, v.oelPreis - lO, v), ersatz(lO, lO, v, LEB_LANG));
   const c0 = co2(v.pfad, v.jahr);
   // Grundpreise ohne CO₂-Anteil (brutto, je kWh Brennstoff)
   const mF = v.mwstF || 1.19, gasBasis = v.gasKwh - EF.gas * c0 / 1000 * mF, oelBasis = v.oelLiter / 10 - EF.oel * c0 / 1000 * mF;
   const kGas = v.waerme / (v.gasNutz / 100), kOel = v.waerme / (v.oelNutz / 100), kWp = v.waerme / v.wpJaz;
-  const S = { wp: { kauf: zW[0], preis: v.reform ? v.wpPreis / 1.19 : v.wpPreis - foe.betrag, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 }, gas: { kauf: zG[0], preis: v.gasPreis, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 }, oel: { kauf: zO[0], preis: v.oelPreis, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 } };
+  const S = { wp: { kauf: zW[0], ers: 0, preis: v.reform ? v.wpPreis / 1.19 : v.wpPreis - foe.betrag, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 }, gas: { kauf: zG[0], ers: 0, preis: v.gasPreis, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 }, oel: { kauf: zO[0], ers: 0, preis: v.oelPreis, energie: 0, co2: 0, bio: 0, fix: 0, t: 0 } };
   const jahre = [{ n: 0, wp: S.wp.kauf, gas: S.gas.kauf, oel: S.oel.kauf }];
   let erst = null;
   for (let n = 1; n <= v.dauer; n++) {
-    const j = v.jahr + n - 1, f = Math.pow(1 + v.steig / 100, n - 1), c = co2(v.pfad, j);
+    const j = v.jahr + n - 1, f = Math.pow(1 + v.steig / 100, n - 1), fG = Math.pow(1 + (v.steigG ?? v.steig) / 100, n - 1), fO = Math.pow(1 + (v.steigO ?? v.steig) / 100, n - 1), fi = Math.pow(1 + v.infl / 100, n - 1), d = Math.pow(1 + v.zinsK / 100, -n), c = co2(v.pfad, j);
     const b = bio(j), bg = v.gasNeu === "ja" ? b : 0;
     const wpE = kWp * v.wpStrom * f;
-    const gE = kGas * (1 - bg) * gasBasis * f, gC = kGas * (1 - bg) * EF.gas * c / 1000 * mF, gB = kGas * bg * (gasBasis * f + v.gasBio);
-    const oE = kOel * (1 - bg) * oelBasis * f, oC = kOel * (1 - bg) * EF.oel * c / 1000 * mF, oB = kOel * bg * (oelBasis * f + v.oelBio);
-    S.wp.kauf += zW[n] || 0; S.gas.kauf += zG[n] || 0; S.oel.kauf += zO[n] || 0;
-    S.wp.energie += wpE; S.wp.fix += v.wpGrund + v.wpWart;
-    S.gas.energie += gE; S.gas.co2 += gC; S.gas.bio += gB; S.gas.fix += v.gasGrund + v.gasWart; S.gas.t += kGas * (1 - bg) * EF.gas / 1000;
-    S.oel.energie += oE; S.oel.co2 += oC; S.oel.bio += oB; S.oel.fix += v.oelWart; S.oel.t += kOel * (1 - bg) * EF.oel / 1000;
-    const sum = k => S[k].kauf + S[k].energie + S[k].co2 + S[k].bio + S[k].fix;
+    const gE = kGas * (1 - bg) * gasBasis * fG, gC = kGas * (1 - bg) * EF.gas * c / 1000 * mF, gB = kGas * bg * (gasBasis + v.gasBio) * fG;
+    const oE = kOel * (1 - bg) * oelBasis * fO, oC = kOel * (1 - bg) * EF.oel * c / 1000 * mF, oB = kOel * bg * (oelBasis + v.oelBio) * fO;
+    S.wp.kauf += (zW[n] || 0) * d; S.gas.kauf += (zG[n] || 0) * d; S.oel.kauf += (zO[n] || 0) * d;
+    S.wp.ers += eW[n] * d; S.gas.ers += eG[n] * d; S.oel.ers += eO[n] * d;
+    S.wp.energie += wpE * d; S.wp.fix += (v.wpGrund + v.wpWart) * fi * d;
+    S.gas.energie += gE * d; S.gas.co2 += gC * d; S.gas.bio += gB * d; S.gas.fix += (v.gasGrund + v.gasWart) * fi * d; S.gas.t += kGas * (1 - bg) * EF.gas / 1000;
+    S.oel.energie += oE * d; S.oel.co2 += oC * d; S.oel.bio += oB * d; S.oel.fix += v.oelWart * fi * d; S.oel.t += kOel * (1 - bg) * EF.oel / 1000;
+    const sum = k => S[k].kauf + S[k].ers + S[k].energie + S[k].co2 + S[k].bio + S[k].fix;
     jahre.push({ n, wp: sum("wp"), gas: sum("gas"), oel: sum("oel") });
     if (n === 1) erst = { wp: wpE + v.wpGrund + v.wpWart, gas: gE + gC + gB + v.gasGrund + v.gasWart, oel: oE + oC + oB + v.oelWart };
   }
@@ -468,24 +523,36 @@ function kf(tab, w, vl) {
   const [i, fi] = ix(KF.W, w), [j, fj] = ix(KF.VL, vl), t = KF[tab];
   return (t[i][j] * (1 - fj) + t[i][j + 1] * fj) * (1 - fi) + (t[i + 1][j] * (1 - fj) + t[i + 1][j + 1] * fj) * fi;
 }
-const D_U = { 1918: [1.7, 1.4, 2.8, 1.2], 1948: [1.7, 1.4, 2.8, 1.2], 1957: [1.4, 1.4, 2.8, 1.5], 1968: [1.2, 0.9, 2.8, 1.0], 1978: [1.0, 0.6, 2.8, 1.0],
-  1983: [0.8, 0.5, 2.8, 0.8], 1994: [0.6, 0.4, 2.7, 0.6], 2001: [0.5, 0.3, 1.6, 0.5], 2009: [0.35, 0.25, 1.4, 0.4], 2024: [0.25, 0.18, 1.1, 0.3] };
+// U-Werte je Baujahr: Außenwand, oberste Geschossdecke, Fenster, Kellerdecke (Regeln zur Datenaufnahme im Wohngebäudebestand, Bundesanzeiger 4.12.2020, Tabelle 2), ab 2010 Schätzung
+const D_U = { 1918: [1.5, 1.0, 2.7, 1.2], 1948: [1.7, 1.0, 2.7, 1.2], 1957: [1.4, 0.8, 2.7, 1.5], 1968: [1.4, 0.7, 2.7, 1.0], 1978: [1.0, 0.6, 2.7, 1.0],
+  1983: [0.8, 0.4, 2.7, 0.8], 1994: [0.6, 0.3, 2.7, 0.6], 2001: [0.5, 0.3, 1.6, 0.6], 2009: [0.4, 0.2, 1.5, 0.5], 2024: [0.25, 0.18, 1.1, 0.3] };
 const D_VL = bj => bj <= 1978 ? 65 : bj <= 1994 ? 55 : bj <= 2009 ? 50 : 35;
 const D = { Ziel: { uw: 0.20, ud: 0.14, uf: 0.95, uk: 0.25 }, Preis: { wand: 220, fen: 900, dach: 60, kel: 50 }, HGT: 52, Gewinne: 20, WW: 15, Luft: 0.7, Hoehe: 2.5, WBalt: 0.10, WBneu: 0.05,
-  WpKw: 1500, StromCO2: 0.363, Lebensdauer: 40 };
+  StromCO2: 0.363 };
 // CO₂ je kWh Strom: 2024 laut Umweltbundesamt, danach sinkend mit dem Ausbau von Wind und Sonne (eigene Annahme nach den Ausbauzielen)
 const StromCO2P = [[2024, 0.363], [2030, 0.25], [2040, 0.10], [2045, 0.05]];
 const stromCO2 = j => { const p = StromCO2P; if (j <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (j <= p[i][0]) { const [a, pa] = p[i - 1], [b, pb] = p[i]; return pa + (pb - pa) * (j - a) / (b - a); } return p.at(-1)[1]; };
 const stromCO2Mittel = v => { let s = 0; for (let n = 0; n < v.dauer; n++) s += stromCO2(v.jahr + n); return s / Math.max(1, v.dauer); };
-const DV = { bj: 1968, fl: 140, g: 2, mWand: true, mDach: true, mFen: true, mKel: true, foe: 15, hk: true, leb: 50, wertM: false, hw: 400000, anr: 50 };
-// Lebensdauer: Fenster 40 Jahre; Dämmung wählbar. Fraunhofer IBP (Mitteilung 581, 2024): WDVS nach 36 bis 53 Jahren schadensfrei; Wohngebäude 80 Jahre Gesamtnutzungsdauer (ImmoWertV, Anlage 1)
-const LEB_FEN = 40, LEB_HK = 50;   // Heizkörper und Rohre halten rund 50 Jahre (Regel 28.11.2026)
+const DV = { bj: 1968, fl: 140, g: 2, mWand: true, mDach: true, mFen: true, mKel: true, foe: 15, hk: true, geb: 60, lebD: 0, lebF: 0, glN: 4, glA: 9, glP: 180, wertM: false, hw: 400000, anr: 50 };
+// Praxiserfahrung: Dämmung und neue Fenster halten so lange wie das sanierte Haus (geb Jahre) und werden nicht ersetzt, danach ist ihr Restwert null. Eine eigene Lebensdauer (lebD, lebF; 0 = wie das Haus) bringt Ersatz
+// glN, glA: Anteil neuer und alter Isolierscheiben in %, der in 25 Jahren blind wird; glP: Preis je m² getauschter Scheibe
+// hLeb: eigene Lebensdauer oder 0. Je € Kaufpreis: nach n Jahren bezahlter Ersatz (Preis steigt mit der Inflation) und Restwert am Ende (wie das Haus im Wert gestiegen), in Euro von heute
+const hLeb = k => DV[k] > 0 && DV[k] < DV.geb ? DV[k] : 0;
+const ersatzBis = (v, L, n) => { let s = 0; if (L) for (let t = L; t <= n && t < v.dauer - 1e-9; t += L) s += Math.pow((1 + v.infl / 100) / (1 + v.zinsK / 100), t); return s; };
+const restTeil = (v, L) => { const k = L ? Math.max(0, Math.ceil(v.dauer / L - 1e-9) - 1) : 0; const a = k * (L || 0), e = Math.min(a + (L || DV.geb), DV.geb); return Math.max(0, e > a ? (e - v.dauer) / (L || DV.geb) : 0) * Math.pow((1 + v.wst / 100) / (1 + v.zinsK / 100), v.dauer); };
+const LEB_HK = 50;   // Heizkörper und Rohre halten rund 50 Jahre (Regel 28.11.2026)
 // Angebotspreise Einfamilienhäuser je m² nach Energieklasse, 4. Quartal 2025 (ImmoScout24, Medieninformation 3.2.2026); Grenzen nach GEG in kWh je m² und Jahr
 const EKL = [["A+", 30, 4836], ["A", 50, 4836], ["B", 75, 3927], ["C", 100, 3549], ["D", 130, 3227], ["E", 160, 3073], ["F", 200, 2927], ["G", 250, 2768], ["H", Infinity, 2600]];
 const eKlasse = kwhm2 => EKL.find(k => kwhm2 < k[1]);
 const DAUTO = ["vl0", "uw", "ud", "uf", "uk", "kWand", "kDach", "kFen", "kKel", "kHk"], dHand = new Set();
-function dGeo(fl, g) { g = Math.max(1, Math.round(g)); const G = Math.max(30, fl) / (g * 0.8), umf = 4 * Math.sqrt(G) * 1.1, fass = umf * g * 2.9, af = 0.2 * fl; return { G, af, aw: Math.max(0, fass - af), ad: G, ak: G, ah: fass + 2 * G }; }
+const HAUSPLAN = () => { const p = window.HausDaten && HausDaten.hol("plan"); return p && p.aw > 0 && p.fl > 0 ? p : null; };   // Flächen aus dem hochgeladenen Grundriss
+function dGeo(fl, g) { const p = HAUSPLAN(); if (p && Math.abs(p.fl - fl) < .05 && p.g === g) return { G: Math.max(p.ad, p.ak, fl / g), af: p.af, aw: p.aw, ad: p.ad, ak: p.ak, ah: p.af + p.aw + p.ad + p.ak }; return dGeoS(fl, g); }
+function dGeoS(fl, g) { g = Math.max(1, Math.round(g)); const G = Math.max(30, fl) / (g * 0.8), umf = 4 * Math.sqrt(G) * 1.1, fass = umf * g * 2.9, af = 0.2 * fl; return { G, af, aw: Math.max(0, fass - af), ad: G, ak: G, ah: fass + 2 * G }; }
 const dH = (u, geo, wb, fl) => u.uw * geo.aw + u.uf * geo.af + u.ud * geo.ad * 0.8 + u.uk * geo.ak * 0.6 + wb * geo.ah + 0.34 * D.Luft * fl * D.Hoehe;
+// Wärme im Jahr, solange nichts eingetragen ist: aus den U-Werten nach Baujahr, der Fläche und den Geschossen, im Verhältnis zum Ausgangshaus WA (Baujahr 1958 bis 1968, 140 m², 18.000 kWh)
+const WA = { w: 18000, bj: 1968, fl: 140, g: 2 };
+const wBedarf = (bj, fl, g) => { const u = D_U[bj] || D_U[1968]; return (Math.max(5, dH({ uw: u[0], ud: u[1], uf: u[2], uk: u[3] }, dGeoS(fl, g), D.WBalt, fl) * 52 / fl - D.Gewinne) * 0.8 + D.WW) * fl; };
+const wSchaetz = (bj, fl, g) => bj === WA.bj && fl === WA.fl && g === WA.g ? WA.w : Math.round(WA.w * wBedarf(bj, fl, g) / wBedarf(WA.bj, WA.fl, WA.g) / 100) * 100;
 // Behaglichkeit: kalte Außenflächen senken die Strahlungstemperatur; für dieselbe empfundene (operative) Temperatur muss die Luft wärmer sein.
 // Oberfläche innen: θsi = θi − Rsi·U·(θi − θe); Strahlung ≈ θi − f·Rsi·Ū·(θi − θe) mit f = Anteil der Außenflächen am Raum; operativ = (Luft + Strahlung)/2.
 const BH = { Rsi: 0.13, f: 0.4, op: 20, teMittel: 3, teKalt: -10, proK: 0.06 };
@@ -495,52 +562,170 @@ const dOberfl = (U, te) => BH.op - BH.Rsi * U * (BH.op - te);
 const dQ = (H, fl) => Math.max(5, H * D.HGT / fl - D.Gewinne);
 function dSchaetze() {
   const geo = dGeo(DV.fl, DV.g), u = D_U[DV.bj] || D_U[1968];
-  const est = { vl0: D_VL(DV.bj), uw: u[0], ud: u[1], uf: u[2], uk: u[3], kWand: D.Preis.wand * geo.aw, kDach: D.Preis.dach * geo.ad, kFen: D.Preis.fen * geo.af, kKel: D.Preis.kel * geo.ak, kHk: DV.fl * (D_VL(DV.bj) > 60 ? 60 : 30) };
+  const est = { vl0: D_VL(DV.bj), uw: u[0], ud: u[1], uf: u[2], uk: u[3], kWand: D.Preis.wand * geo.aw, kDach: D.Preis.dach * geo.ad, kFen: D.Preis.fen * geo.af, kKel: D.Preis.kel * geo.ak, get kHk() { return hkKosten(dRechne(V).kw0, 55, DV.vl0).k; } };
   for (const k of DAUTO) if (!dHand.has(k)) { const x = k.startsWith("k") ? Math.round(est[k] / 100) * 100 : est[k]; DV[k] = x; $("d_" + k).value = x; $("d_" + k).classList.add("auto"); }
-  $("d_flaechen").textContent = `Geschätzte Flächen: Wand ${fmt(geo.aw)} m², Fenster ${fmt(geo.af)} m², Dach oder oberste Decke ${fmt(geo.ad)} m², Kellerdecke ${fmt(geo.ak)} m². Nach der Dämmung: Wand ${fmt(D.Ziel.uw, 2)}, Dach ${fmt(D.Ziel.ud, 2)}, Fenster ${fmt(D.Ziel.uf, 2)}, Kellerdecke ${fmt(D.Ziel.uk, 2)} W/(m²K), wie in der Förderung verlangt. Preise mit Mehrwertsteuer: Fassade ${fmt(D.Preis.wand)} €, Fenster ${fmt(D.Preis.fen)} €, oberste Decke ${fmt(D.Preis.dach)} €, Kellerdecke ${fmt(D.Preis.kel)} € je m².`;
+  $("d_flaechen").textContent = `Geschätzte Flächen: Wand ${fmt(geo.aw)} m², Fenster ${fmt(geo.af)} m², Dach oder oberste Decke ${fmt(geo.ad)} m², Kellerdecke ${fmt(geo.ak)} m². Nach der Dämmung: Wand ${fmt(D.Ziel.uw, 2)}, Dach ${fmt(D.Ziel.ud, 2)}, Fenster ${fmt(D.Ziel.uf, 2)}, Kellerdecke ${fmt(D.Ziel.uk, 2)} W/(m²K), wie in der Förderung verlangt${Object.keys(DV.cm || {}).length ? ", bei eigener Dämmstärke entsprechend: " + Object.entries(DV.cm).map(([k, c]) => `${DICK[k][5]} ${fmt(c)} cm`).join(", ") : ""}. Preise mit Mehrwertsteuer: Fassade ${fmt(D.Preis.wand)} €, Fenster ${fmt(D.Preis.fen)} €, oberste Decke ${fmt(D.Preis.dach)} €, Kellerdecke ${fmt(D.Preis.kel)} € je m².`;
 }
-function dRechne(v, m = DV) {
+// Dämmstärke in cm (DV.cm): U-Wert aus Bestand und Dicke, Preis nach den Kostenfunktionen des IWU (Werkstattbericht 2021: fester Teil und Teil je cm), auf den eingetragenen Preis bezogen
+const DICK = { uw: ["mWand", "kWand", 112.18, 3.25, .24, "Fassade"], ud: ["mDach", "kDach", 32.66, 2.07, .24, "Dach oder oberste Decke"], uk: ["mKel", "kKel", 35.73, 1.45, .30, "Kellerdecke"] }, LAMBDA = 0.035;
+const dickU = (u0, cm) => 1 / (1 / u0 + cm / 100 / LAMBDA), dickCm = (u0, u) => Math.max(1, (1 / u - 1 / u0) * LAMBDA * 100), dickPreis = (k, cm) => { const [, p, a, b] = DICK[k]; return DV[p] * (a + b * cm) / (a + b * dickCm(DV[k], D.Ziel[k])); };
+// Was es kostet, mit niedrigerem Vorlauf zu heizen. Heizkörper geben nach EN 442 Wärme mit (Übertemperatur/50)^1,3 ab, Übertemperatur = Vorlauf − 3,5 − 20 °C.
+// Nicht alle sind gleich knapp: OPTIMUS (2005) fand im Mittel das 1,7-fache der nötigen Leistung, die knappsten ohne Reserve. Hier: gleichmäßig verteilt vom 1- bis zum 2,4-fachen dessen, was beim heutigen Vorlauf nötig ist (Annahme).
+// Getauscht wird nur, was zu klein ist. Je Heizkörper im Mittel 679 € (Verbraucherzentrale Rheinland-Pfalz), größere mehr, siehe heizkosten.js; reicht der Platz nicht (rund 1,8-mal so viel wie vorher), kommt ein zweiter dazu.
+// Fußbodenheizung: 75 € je m² eingefräst, ohne neuen Bodenbelag (co2online 08.05.2026: 30 bis 100 €)
+var HP = null;
+const HKP = { stueck: 14, bis: 2.4, fest: Heizkosten.HK.fest, kw: Heizkosten.HK.kw, mal: 1.8, neu: Heizkosten.HK.fest + Heizkosten.HK.neu, fbh: 75, fbhMax: 45 };
+function hkKosten(kw0, vl, vl0) {
+  if (vl >= vl0) return { k: 0, z: 0 };
+  const ue = t => Math.max(4, t - 23.5), n = Math.max(3, Math.round(DV.fl / HKP.stueck)), N = 400, F = Math.pow(ue(vl0) / ue(vl), 1.3); let k = 0, z = 0;
+  for (let i = 0; i < N; i++) { const r = 1 + (HKP.bis - 1) * (i + .5) / N; if (r >= F) continue; const q = kw0 / n * Math.pow(50 / ue(vl), 1.3), alt = kw0 / n * Math.pow(50 / ue(vl0), 1.3) * r;
+    z++; k += HKP.fest + HKP.kw * q + Math.max(0, Math.min(1, (q / alt - HKP.mal + .2) / .4)) * HKP.neu; }
+  return { k: k * n / N, z: z * n / N, n };
+}
+// Heizleistung bei −7 °C gegenüber 35 °C Vorlauf (Datenblatt Stiebel Eltron WPL-A Plus, Mittel aus vier Größen); was fehlt, braucht eine größere Wärmepumpe
+const WP_LEI = [[35, 1], [55, .99], [65, .957], [75, .855]];
+const wpMehr = (kw0, vl) => Heizkosten.wpGenau(kw0 + wpMehrKw(kw0, vl)) - Heizkosten.wpGenau(kw0);
+const wpMehrKw = (kw0, vl) => { let i = 0; while (i < 2 && vl > WP_LEI[i + 1][0]) i++; const [a, x] = WP_LEI[i], [b, y] = WP_LEI[i + 1]; return kw0 * (1 / (x + (y - x) * (vl - a) / (b - a)) - 1); };
+// Hausanschluss: Strom der Wärmepumpe am kältesten Tag (Leistungszahl bei −7 °C aus demselben Datenblatt) und was sonst gleichzeitig läuft. Reicht der Anschluss nicht: Verstärkung 2.000 € (ADAC 14.07.2026: 1.000 bis 3.000 €),
+// dazu über 30 kW ein Baukostenzuschuss (§ 11 NAV) von 255 € je kW (ZfK 17.08.2026: bis 5.100 € für 20 kW)
+const WP_COP = [[35, 3.25], [55, 2.55], [65, 2.01], [75, 1.59]], ANSCHL = { mehr: 2000, frei: 30, kw: 255 };
+const wpEl = (kw0, vl) => { let i = 0; while (i < 2 && vl > WP_COP[i + 1][0]) i++; const [a, x] = WP_COP[i], [b, y] = WP_COP[i + 1]; return kw0 / (x + (y - x) * (vl - a) / (b - a)); };
+const anschluss = (kw0, vl) => { const hat = +V.haKw || 35, p = wpEl(kw0, vl) + V.haRest; return p <= hat ? 0 : ANSCHL.mehr + Math.max(0, p - Math.max(hat, ANSCHL.frei)) * ANSCHL.kw; };
+function dRechne(v, m = DV, cm = DV.cm || {}) {
   const geo = dGeo(DV.fl, DV.g), u0 = { uw: DV.uw, ud: DV.ud, uf: DV.uf, uk: DV.uk };
   const u1 = { uw: m.mWand ? Math.min(u0.uw, D.Ziel.uw) : u0.uw, ud: m.mDach ? Math.min(u0.ud, D.Ziel.ud) : u0.ud, uf: m.mFen ? Math.min(u0.uf, D.Ziel.uf) : u0.uf, uk: m.mKel ? Math.min(u0.uk, D.Ziel.uk) : u0.uk };
-  const irgend = m.mWand || m.mDach || m.mFen || m.mKel;
-  const H0 = dH(u0, geo, D.WBalt, DV.fl), H1 = dH(u1, geo, irgend ? D.WBneu : D.WBalt, DV.fl);
+  const irgend = m.mWand || m.mDach || m.mFen || m.mKel; let mehr = 0, ohneFoe = 0;
+  for (const k in DICK) if (cm[k] > 0 && m[DICK[k][0]] && DV[k] > D.Ziel[k]) { u1[k] = dickU(u0[k], cm[k]); const p = dickPreis(k, cm[k]); mehr += p - DV[DICK[k][1]]; if (Math.round(u1[k] * 100) / 100 > D.Ziel[k]) ohneFoe += p; }
+  const H0 = dH(u0, geo, D.WBalt, DV.fl), wbT = [["uw", "aw"], ["uf", "af"], ["ud", "ad"], ["uk", "ak"]].reduce((s, [u, a]) => s + (u1[u] < u0[u] ? geo[a] : 0), 0) / geo.ah,   // Wärmebrücken werden nur dort kleiner, wo das Bauteil besser wird
+    H1 = dH(u1, geo, D.WBalt - (D.WBalt - D.WBneu) * Math.min(1, wbT), DV.fl);
   const tL0 = dLuft(u0, geo, BH.teMittel), tL1 = dLuft(u1, geo, BH.teMittel);   // nötige Lufttemperatur im Mittel der Heizzeit
   const ww = Math.min(D.WW * DV.fl, 0.4 * v.waerme), heiz0 = v.waerme - ww, heiz1 = heiz0 * dQ(H1, DV.fl) / dQ(H0, DV.fl) * (1 - BH.proK * (tL0 - tL1)), w1 = ww + heiz1;
   const beh = { tL0, tL1, tK0: dLuft(u0, geo, BH.teKalt), tK1: dLuft(u1, geo, BH.teKalt), wand0: dOberfl(u0.uw, BH.teKalt), wand1: dOberfl(u1.uw, BH.teKalt), fen0: dOberfl(u0.uf, BH.teKalt), fen1: dOberfl(u1.uf, BH.teKalt) };
   const vl1 = Math.max(35, 20 + (DV.vl0 - 20) * Math.pow(H1 / H0, 1 / 1.3));
-  const k = heiz0 / (dQ(H0, DV.fl) * DV.fl), kw0 = H0 * 0.032 * 1.1 * k, kw1 = H1 * 0.032 * 1.1 * k;
-  const kosten = (m.mWand ? DV.kWand : 0) + (m.mDach ? DV.kDach : 0) + (m.mFen ? DV.kFen : 0) + (m.mKel ? DV.kKel : 0);
+  // Heizlast aus dem Verbrauch, gleiche Regel wie im Konzept: Gradtagzahl 3.400 (nach Ort), 24 Stunden, 0,9 für Nachtabsenkung, 20 °C innen, -12 °C außen; Warmwasser 0,2 kW je Person (875 kWh im Jahr). Gedämmt: im Verhältnis der Wärmeverluste
+  const kwH = heiz0 * 32 / (3400 * D.HGT / 52 * 24 * 0.9), kwW = ww / 875 * 0.2, kw0 = kwH + kwW, kw1 = kwH * H1 / H0 + kwW;
+  const kosten = (m.mWand ? DV.kWand : 0) + (m.mDach ? DV.kDach : 0) + (m.mFen ? DV.kFen : 0) + (m.mKel ? DV.kKel : 0) + mehr;
   // Heizkörper: braucht die Wärmepumpe mehr als 55 °C, werden sie vergrößert; der Vorlauf sinkt dann auf 55 °C
-  const hk0 = DV.hk && DV.vl0 > 55 ? DV.kHk : 0, hk1 = DV.hk && vl1 > 55 ? DV.kHk : 0, vlE0 = hk0 ? 55 : DV.vl0, vlE1 = hk1 ? 55 : vl1;
-  const wf = Math.pow(1 + v.wst / 100, v.dauer), rfL = L => Math.max(0, 1 - v.dauer / L) * wf, rf = rfL(LEB_HK);
-  const foe = DV.foe / 100 * Math.min(kosten, DV.foe >= 20 ? 60000 : 30000);
+  const hkE = dHand.has("kHk") && !DV.muster, hkP = (kw, vl) => hkE ? DV.kHk : hkKosten(kw, 55, vl).k;
+  const hk0 = DV.hk && DV.vl0 > 55 ? hkP(kw0, DV.vl0) : 0, hk1 = DV.hk && vl1 > 55 ? hkP(kw1, vl1) : 0, vlE0 = hk0 ? 55 : DV.vl0, vlE1 = hk1 ? 55 : vl1;
+  const wf = Math.pow((1 + v.wst / 100) / (1 + v.zinsK / 100), v.dauer), hkF = Wirtschaft.ffInvest(v.zinsK, v.infl, v.dauer, LEB_HK), rf = hkF.rf;
+  const foe = Heizkosten.daemmFoe(kosten - ohneFoe, DV.foe, v.we);
   const kFen = m.mFen ? DV.kFen : 0, kDae = kosten - kFen;
-  const restAb = kDae * rfL(DV.leb) + kFen * rfL(LEB_FEN);   // Restwert der Bauteile: abgeschrieben über ihre Lebensdauer, mit Wertsteigerung
+  const restAb = kDae * restTeil(v, hLeb("lebD")) + kFen * restTeil(v, hLeb("lebF"));   // Restwert der Bauteile: abgeschrieben über ihre Lebensdauer, mit Wertsteigerung
+  // Ersatz, wenn ein Bauteil kürzer hält als der Zeitraum, und Scheiben, die blind werden: im Haus ohne und mit neuen Fenstern. Einfachglas hat keinen Randverbund, es wird nicht blind
+  const glas = uf => uf >= 4 ? 0 : (uf <= 1.3 ? DV.glN : DV.glA) / 100 / 25 * geo.af * DV.glP, gl0 = glas(u0.uf), gl1 = m.mFen ? glas(Math.min(1.3, u1.uf)) : gl0;
+  const ersBis = n => kDae * ersatzBis(v, hLeb("lebD"), n) + kFen * ersatzBis(v, hLeb("lebF"), n), glBis = (g, n) => n > 0 ? g * Wirtschaft.ffBetrieb(v.zinsK, v.infl, n) : 0;
+  const ers = ersBis(v.dauer), glas0 = glBis(gl0, v.dauer), glas1 = glBis(gl1, v.dauer);
   // Marktwert: Aufschlag nach Energieklasse (wie mit Gasheizung gerechnet), davon nur der gewählte Teil, weil die Preise auch Lage und Alter spiegeln
   const k0 = eKlasse(v.waerme / 0.9 / DV.fl), k1 = eKlasse(w1 / 0.9 / DV.fl), aufschlag = Math.max(0, k1[2] / k0[2] - 1) * DV.anr / 100;
   const restM = DV.hw * aufschlag * wf;
   const rest = DV.wertM ? restM : restAb;
-  const wpKleiner = Math.min(0.4 * v.wpPreis, Math.max(0, kw0 - kw1) * D.WpKw);
-  return { beh, w0: v.waerme, w1, vl0: DV.vl0, vl1, vlE0, vlE1, hk0, hk1, rf, kw0, kw1, kosten, kFen, kDae, foe, rest, restAb, restM, k0, k1, aufschlag, wpKleiner, irgend };
+  // Nach der Dämmung reicht eine kleinere Heizung; ein eigener Preis wird im selben Verhältnis kleiner
+  const kl = k => v[k + "Preis"] * Math.max(0, 1 - Heizkosten[k](kw1) / Heizkosten[k](kw0)), wpKleiner = kl("wp"), gasKleiner = kl("gas"), oelKleiner = kl("oel");
+  return { beh, w0: v.waerme, w1, vl0: DV.vl0, vl1, vlE0, vlE1, hk0, hk1, rf, hkErs: hkF.ff - 1 + hkF.rf, kw0, kw1, kosten, kFen, kDae, foe, rest, ers, ersBis, glas0, glas1, glBis0: n => glBis(gl0, n), glBis1: n => glBis(gl1, n), restAb, restM, k0, k1, aufschlag, wpKleiner, gasKleiner, oelKleiner, irgend };
 }
+// Preise der Heizungen nach der Heizlast, solange keine eigenen eingetragen sind. HP: geschätzte Werte und Heizlast
+function preise() {
+  const kw = dRechne(V).kw0; HP = { kw, wpPreis: Heizkosten.wp(kw), gasPreis: Heizkosten.gas(kw), oelPreis: Heizkosten.oel(kw) };
+  if (!V.wpEigen) V.wpPreis = HP.wpPreis; if (!V.gasEigen) V.gasPreis = HP.gasPreis; if (!V.oelEigen) V.oelPreis = HP.oelPreis; return HP;
+}
+// Korrektur zum Kennfeld, damit der Mehrverbrauch bei hohem Vorlauf stimmt: von 35 auf 55 °C 26 % mehr Strom (SCOP 35/55 aus Datenblättern, mit Warmwasser), von 55 auf 70 °C 30 % (Umweltbundesamt 2023). Bei 55 °C bleibt das Kennfeld
+const kfK = vl => vl <= 55 ? Math.pow(1.26 / 1.162, (55 - vl) / 20) : Math.pow(1.3 / 1.099, (55 - vl) / 15);
+// Jahresarbeitszahl aus den Stundenwerten des Orts (WT, °C), gleiche Formeln wie lasten() im Energie-Rechner, damit „Mein Haus“ dasselbe rechnet. Ohne Stundenwerte: Kennfeld mal Faktor für den Ort
+let WT = null; const JAZ_MERK = new Map(), WW_TAG = [0, 0, 0, 0, 0, .5, 1.5, 1.5, 1, .6, .4, .4, .6, .4, .3, .3, .4, .7, 1.2, 1.4, 1.2, .8, .4, .1];
+function jazOrt(w, vl, orts) {
+  if (!WT) return kf("jF", w, vl) * kfK(vl) * (orts || 1);
+  const ww = Math.min(D.WW * DV.fl, .4 * V.waerme), key = [Math.round(w), Math.round(vl * 10), Math.round(ww)].join(); let r = JAZ_MERK.get(key); if (r) return r;
+  // Wie plane() bei Festpreis ohne Solarstrom: Warmwasser und bis zu 5 kWh Heizwärme am Tag (Puffer 10 kWh, zur Hälfte nutzbar) laufen in den Stunden mit der besten Arbeitszahl
+  const n = Math.floor(WT.length / 24), q = new Float64Array(n * 24), cH = new Float64Array(n * 24), cW = new Float64Array(n * 24); let tm = WT[0], sg = 0, mx = 0, el = 0; const kv = kfK(vl);   // Korrektur für hohen Vorlauf nur bei der Heizung, nicht beim Warmwasser
+ 
+  for (let i = 0; i < q.length; i++) { const ta = WT[i], ab = ta > -3 && ta < 5 ? .92 : 1, c = T => Math.min(7, Math.max(1.4, .45 * (T + 278.15) / (T + 11 - ta) * ab)); tm += (ta - tm) / 18; q[i] = Math.max(0, 15 - .7 * tm - .3 * ta); sg += q[i]; cH[i] = kv * c(ta >= 15 ? 28 : Math.min(vl, 28 + (vl - 28) * (15 - ta) / 27)); cW[i] = c(52); }
+  const k = sg > 0 ? Math.max(0, w - ww) / sg : 0; for (let i = 0; i < q.length; i++) { q[i] *= k; mx = Math.max(mx, q[i]); }
+  const pTh = mx * 1.25 + 1.5, std = [], frei = new Float64Array(24);
+  for (let d = 0; d < n; d++) { let tag = 0; for (let h = 0; h < 24; h++) tag += q[d * 24 + h]; const fx = tag > 0 ? Math.min(1, 10 / tag) * .5 : 0;
+    for (let h = 0; h < 24; h++) { const i = d * 24 + h, x = q[i] * (1 - fx); el += x / cH[i]; frei[h] = Math.max(0, pTh - x); std[h] = h; }
+    for (const [C, E] of [[cW, ww / 365], [cH, tag * fx]]) { let rest = E; if (rest <= 1e-9) continue; std.sort((a, b) => C[d * 24 + b] - C[d * 24 + a] || a - b); for (const h of std) { if (rest <= 1e-9) break; const x = Math.min(rest, frei[h]); el += x / C[d * 24 + h]; frei[h] -= x; rest -= x; } } }
+  r = el > 0 ? w / el : 3; if (JAZ_MERK.size > 800) JAZ_MERK.clear(); JAZ_MERK.set(key, r); return r;
+}
+// Jahresarbeitszahl für das Haus, wie es ist: gleiches Kennfeld wie im Energie-Rechner und im Konzept, mal Faktor für den Ort. Eine eigene Angabe bleibt
+function jazSchaetzen() { if (!jazEigen) { V.wpJaz = Math.round(jazOrt(V.waerme, DV.vl0, JAZ_ORT) * 100) / 100; const el = $("i_wpJaz"); if (el && document.activeElement !== el) el.value = V.wpJaz; } }
 // Jahresarbeitszahl und Preis für einen Fall: eigene Angabe als Grundlage, Kennfeld für die Änderung
 function wpFall(v, w, vl) {
-  const dyn = v.wpTarif === "dyn", bj = kf("jF", v.waerme, DV.vl0);
-  const jaz = v.wpJaz * kf(dyn ? "jD" : "jF", w, vl) / bj;
-  return { jaz, preis: dyn ? kf("pD", w, vl) : v.wpStrom };
+  const dyn = v.wpTarif === "dyn", bj = jazOrt(v.waerme, DV.vl0);
+  const jaz = v.wpJaz * jazOrt(w, vl) * (dyn ? kf("jD", w, vl) / kf("jF", w, vl) : 1) / bj;
+  if (dyn) return { jaz, preis: kf("pD", w, vl), grund: v.wpGrund, art: "dyn" };
+  // Günstigerer Zähler über den Zeitraum, gleiche Regel wie in „Mein Haus“ und im Konzept (heizkosten.js)
+  return { jaz, ...Heizkosten.zaehler(w / jaz, { ap: v.wpStrom, grund: v.wpGrund, haus: v.hStrom, art: v.wpTarif, fE: Wirtschaft.ffBetrieb(v.zinsK, v.steig, v.dauer), fG: Wirtschaft.ffBetrieb(v.zinsK, v.infl, v.dauer) }) };
 }
 const f100 = x => fmt(Math.round(x / 100) * 100);
 function dFall(d, ref) {
   const a = wpFall(V, d.w0, d.vlE0), b = wpFall(V, d.w1, d.vlE1);
   // Heizkörper: heute Teil der geförderten Wärmepumpe. Mit der Reform: selbst genutzt Anteil am Hauswert, vermietet zinsloser Kredit; beides über 50 Jahre, Restwert nach 50 Jahren Lebensdauer
-  const r0 = rechne({ ...V, reform: ref, wpJaz: a.jaz, wpStrom: a.preis, wpPreis: V.wpPreis + (ref ? 0 : d.hk0) }), r1 = rechne({ ...V, reform: ref, waerme: d.w1, wpJaz: b.jaz, wpStrom: b.preis, wpPreis: V.wpPreis - d.wpKleiner + (ref ? 0 : d.hk1) });
-  const hkZ = h => (ref ? summe(V.foeSelbst === "nein" ? anteil(h / 1.19, { ...V, wst: 0 }, LEB_HK) : anteil(h / 1.19, V, LEB_HK)) : 0) - h * d.rf;
+  const r0 = rechne({ ...V, reform: ref, wpJaz: a.jaz, wpStrom: a.preis, wpGrund: a.grund, wpPreis: V.wpPreis + (ref ? 0 : d.hk0), hkTeil: ref ? 0 : d.hk0 }), r1 = rechne({ ...V, reform: ref, waerme: d.w1, wpJaz: b.jaz, wpStrom: b.preis, wpGrund: b.grund, wpPreis: V.wpPreis - d.wpKleiner + (ref ? 0 : d.hk1), hkTeil: ref ? 0 : d.hk1, gasPreis: V.gasPreis - d.gasKleiner, oelPreis: V.oelPreis - d.oelKleiner });
+  const hkZ = h => (ref ? summe(heute(V.foeSelbst === "nein" ? anteil(h / 1.19, { ...V, wst: 0 }, LEB_HK) : anteil(h / 1.19, V, LEB_HK), V)) : 0) - h * d.rf + (ref ? 0 : h * d.hkErs);
   const nf = (RF.mat + (1 - RF.mat) * 1.05) / 1.19, Bn = d.kosten * nf;
-  const zahl = ref ? summe(anteil(d.kDae * nf, V, DV.leb)) + summe(anteil(d.kFen * nf, V, LEB_FEN)) : summe(bank(d.kosten - d.foe, V));
-  const dN = zahl - d.rest;
-  return { a, b, r0, r1, Bn, zahl, dN, hkZ0: hkZ(d.hk0), hkZ1: hkZ(d.hk1), tot: { wp0: r0.tot.wp + hkZ(d.hk0), wp1: r1.tot.wp + hkZ(d.hk1) + dN, gas0: r0.tot.gas, gas1: r1.tot.gas + dN } };
+  const zahl = ref ? summe(heute(anteil(d.kDae * nf, V, hLeb("lebD") || DV.geb), V)) + summe(heute(anteil(d.kFen * nf, V, hLeb("lebF") || DV.geb), V)) : summe(bank(d.kosten - d.foe, V));
+  const dN = zahl + d.ers - d.rest;
+  return { a, b, r0, r1, Bn, zahl, dN, hkZ0: hkZ(d.hk0), hkZ1: hkZ(d.hk1), tot: { wp0: r0.tot.wp + hkZ(d.hk0) + d.glas0, wp1: r1.tot.wp + hkZ(d.hk1) + dN + d.glas1, gas0: r0.tot.gas + d.glas0, gas1: r1.tot.gas + dN + d.glas1 } };
+}
+// ---------- Drei Beispielhäuser: gleich groß, nur Alter und Dämmstandard verschieden ----------
+const HV = { fl: 140, g: 2, anteil: 0.8, fassade: false }, HAEUSER = [
+  { n: "Sehr altes Haus", k: "sehr alt", bj: 1918, sub: "Baujahr bis 1918, nie gedämmt, noch Einfachglas", uf: 5.0, farbe: "var(--bad)" },
+  { n: "Mittelaltes Haus", k: "mittel", bj: 1978, sub: "Baujahr 1969 bis 1978, nicht gedämmt, altes Isolierglas", farbe: "var(--mittel)" },
+  { n: "Neues Haus", k: "neu", bj: 2024, sub: "Baujahr ab 2010, schon gut gedämmt", farbe: "var(--good)" }];
+const HTEILE = [["Dach oder oberste Decke", "mDach"], ["Kellerdecke", "mKel"], ["Fassade", "mWand"], ["Fenster", "mFen"]];
+function hausWerte(h) {   // Wärmebedarf aus den U-Werten, davon 80 %, weil alte Häuser weniger verbrauchen als berechnet (Annahme)
+  const u = D_U[h.bj], U = { uw: u[0], ud: u[1], uf: h.uf || u[2], uk: u[3] }, q = dQ(dH(U, dGeo(HV.fl, HV.g), D.WBalt, HV.fl), HV.fl);
+  return { ...U, vl0: D_VL(h.bj), waerme: Math.round((q * HV.anteil + D.WW) * HV.fl / 500) * 500 };
+}
+function hausRechne() {
+  const alt = { ...DV }, altV = { ...V }, altHP = HP, geo = dGeo(HV.fl, HV.g), P = D.Preis, jazAlt = jazOrt(V.waerme, DV.vl0);
+  try { return HAEUSER.map(h => { const w = hausWerte(h), { waerme, ...U } = w;
+    Object.assign(DV, { bj: h.bj, fl: HV.fl, g: HV.g, hk: true, wertM: false, cm: undefined, ...U, kWand: P.wand * geo.aw, kDach: P.dach * geo.ad, kFen: P.fen * geo.af, kKel: P.kel * geo.ak, muster: true });
+    // Jahresarbeitszahl: deine Angabe, umgerechnet auf Vorlauf und Wärme dieses Hauses
+    Object.assign(V, altV, { waerme, we: 1, reform: false, wpJaz: altV.wpJaz * jazOrt(waerme, U.vl0) / jazAlt }); preise();
+    // Muss die Fassade ohnehin neu verputzt werden, zählt nur der Teil, der mit der Dämmdicke wächst (Kostenfunktion des IWU)
+    const [, , a, b] = DICK.uw, fest = a / (a + b * dickCm(U.uw, D.Ziel.uw)), ohnehin = DV.kWand * fest * (1 + ersatzBis(V, hLeb("lebD"), V.dauer) - restTeil(V, hLeb("lebD")));
+    const fall = m => { const d = dRechne(V, m), f = dFall(d, false), o = HV.fassade && m.mWand && h.bj <= 2001 ? ohnehin : 0; return { kosten: d.kosten, wp: f.tot.wp0 - f.tot.wp1 + o, gas: f.tot.gas0 - f.tot.gas1 + o }; };
+    const r = { h, w, teile: HTEILE.map(([n, k]) => ({ n, ...fall({ [k]: true }) })), alles: fall({ mWand: true, mDach: true, mFen: true, mKel: true }), fest };
+    return r; }); }
+  finally { HP = altHP; Object.keys(DV).forEach(k => { if (!(k in alt)) delete DV[k]; }); Object.assign(DV, alt); Object.assign(V, altV); }
+}
+const hausBild = h => `<svg viewBox="0 0 120 84" aria-hidden="true"><path d="M10 40 60 8l50 32" fill="none" stroke="${h.farbe}" stroke-width="${h.bj > 2000 ? 9 : h.bj > 1950 ? 5 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 38v40h76V38" fill="none" stroke="${h.farbe}" stroke-width="${h.bj > 2000 ? 9 : h.bj > 1950 ? 5 : 2.5}"/><path d="M52 78V58h16v20" fill="none" stroke="var(--muted)" stroke-width="2"/>${[33, 74].map(x => `<rect x="${x}" y="46" width="13" height="13" rx="1" fill="none" stroke="var(--muted)" stroke-width="${h.bj > 2000 ? 3 : 1.5}"/>`).join("")}</svg>`;
+function zeigeHaeuser() {
+  let box = $("d_haus"); if (!box) { box = document.createElement("div"); box.id = "d_haus"; $("d_aus").before(box);
+    box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.t) { Wirtschaft.setze({ T: +b.dataset.t }); return; }
+      if (b.dataset.h) hausNehmen(HAEUSER[+b.dataset.h]); });
+    box.addEventListener("change", e => { if (e.target.id === "d_ohnehin") { HV.fassade = e.target.checked; zeigeHaeuser(); } }); }
+  const offen = box.querySelector("details")?.open, R = hausRechne(), T = V.dauer, rd = x => Math.round(x / 100) * 100, mx = Math.max(1, ...R.flatMap(r => [r.alles.wp, r.alles.gas].map(Math.abs)));
+  const art = x => Math.abs(x) < 500 ? "" : x > 0 ? "gut" : "schlecht", wort = x => Math.abs(x) < 500 ? "etwa gleich" : `${x > 0 ? "spart" : "kostet"} ${eur(Math.abs(rd(x)))}`;
+  const zeile = (n, x) => `<div class="hz"><span>${n}</span><b class="${art(x)}">${wort(x)}</b><i><em class="${art(x)}" style="width:${(Math.abs(x) / mx * 50).toFixed(1)}%;${x < 0 ? "right" : "left"}:50%"></em></i></div>`;
+  const gut = r => { const a = r.teile.filter(q => q.wp >= 500).map(q => q.n.replace("Dach oder oberste Decke", "Dach")), l = a.length; return l === 4 ? "Mit Wärmepumpe lohnt sich jede Maßnahme auch einzeln." : l ? `Mit Wärmepumpe lohnt sich einzeln: <b>${a.join(", ")}</b>.` : "Mit Wärmepumpe lohnt sich auch einzeln nichts."; };
+  const klein = x => `<span class="${art(x)}">${Math.abs(x) < 500 ? "±0 €" : (x > 0 ? "+" : "−") + eur(Math.abs(rd(x)))}</span>`;
+  const reihe = (n, L, c = "") => `<tr${c}><td>${n.replace("Dach oder oberste Decke", "Dach")}</td>${L.map(q => `<td><small>Wärmepumpe</small>${klein(q.wp)}<small>Gas</small>${klein(q.gas)}</td>`).join("")}</tr>`;
+  const [A, M, N] = R.map(r => r.alles), fa = A.wp >= 500 ? "Beim sehr alten Haus lohnt sich die Dämmung des ganzen Hauses mit Wärmepumpe und mit Gas." : A.gas >= 500 ? "Beim sehr alten Haus lohnt sich die Dämmung des ganzen Hauses mit Gas" + (A.wp > -500 ? ", mit Wärmepumpe geht es etwa auf." : ", mit Wärmepumpe nicht.") : "Das ganze Haus auf einmal zu dämmen, rechnet sich in dieser Zeit bei keinem der drei Häuser. Einzelne Teile lohnen sich trotzdem.";
+  box.innerHTML = `<h3>Lohnt sich Dämmen? Es kommt auf das Alter und den Dämmstandard an</h3>
+<p class="haz"><b>${fa}</b> Gleich große Häuser mit ${fmt(HV.fl)} m², Gewinn oder Mehrkosten über ${fmt(T)} ${T === 1 ? "Jahr" : "Jahre"}, wenn Dach, Kellerdecke, Fassade und Fenster erneuert werden.</p>
+<div class="hst"><div class="seg" role="group" aria-label="Zeitraum">${[20, 40, 80].map(t => `<button type="button" data-t="${t}" aria-pressed="${t === T}">${t} Jahre</button>`).join("")}</div>
+<label class="check"><input type="checkbox" id="d_ohnehin"${HV.fassade ? " checked" : ""}> Die Fassade der beiden alten Häuser muss ohnehin neu verputzt werden</label></div>
+<div class="haeuser">${R.map((r, i) => `<div class="haus"><div class="hk">${hausBild(r.h)}<div><b>${r.h.n}</b><small>${r.h.sub}</small></div></div>
+<p class="hu">U-Wert Wand ${fmt(r.w.uw, r.w.uw * 10 % 1 ? 2 : 1)}, Fenster ${fmt(r.w.uf, 1)}<br>Wärme ${fmt(r.w.waerme)} kWh im Jahr</p>
+${zeile("Dämmen mit Wärmepumpe", r.alles.wp)}${zeile("Dämmen mit Gasheizung", r.alles.gas)}<p class="hg">${gut(r)}</p>
+<button type="button" class="chip" data-h="${i}">Mit diesem Haus rechnen</button></div>`).join("")}</div>
+<details${offen ? " open" : ""}><summary>Jedes Bauteil einzeln und woher die Zahlen kommen</summary><div class="tbl"><table class="htab"><thead><tr><th>Über ${fmt(T)} ${T === 1 ? "Jahr" : "Jahre"}</th>${R.map(r => `<th>${r.h.k}</th>`).join("")}</tr></thead><tbody>${HTEILE.map(([n], k) => reihe(n, R.map(r => r.teile[k]))).join("")}${reihe("Alles zusammen", R.map(r => r.alles), ' class="sum"')}</tbody></table></div>
+<p class="note">Plus heißt gespart, minus heißt Mehrkosten, in Euro von heute, mit Förderung und Restwert. Alles zusammen ist weniger als die Summe der Zeilen, weil kleinere Heizkörper und Wärmepumpe nur einmal zählen und die Förderung eine Obergrenze hat.</p>
+<p class="note">U-Werte in W/(m²K) nach Baujahr: <a href="https://www.bundesanzeiger.de" target="_blank" rel="noopener">Bundesanzeiger vom 4.12.2020</a>, Regeln zur Datenaufnahme im Wohngebäudebestand, Tabelle 2; Einfachglas 5,0; ab 2010 eigene Schätzung. Der Verbrauch ist daraus berechnet und auf ${fmt(HV.anteil * 100)} % gesetzt, weil alte Häuser meist weniger verbrauchen als berechnet (Annahme). Kosten: Fassade ${fmt(D.Preis.wand)} €, Fenster ${fmt(D.Preis.fen)} €, oberste Decke ${fmt(D.Preis.dach)} €, Kellerdecke ${fmt(D.Preis.kel)} € je m². Energiepreise und Förderung sind deine Angaben aus dem Rechner. Mit günstigerem Strom, zum Beispiel aus einer Solaranlage, spart Dämmen mit Wärmepumpe weniger.</p>
+<p class="note">Fassade ohnehin fällig: Gerüst, Putz und Anstrich fallen dann auch ohne Dämmung an. Es zählt nur der Teil, der mit der Dämmdicke wächst, beim sehr alten Haus rund ${fmt((1 - R[0].fest) * 100)} % der Kosten (Kostenfunktion des Instituts Wohnen und Umwelt, Werkstattbericht 2021). Putz und Anstrich fallen mit und ohne Dämmung an und sind auf beiden Seiten weggelassen. Alte Fenster werden im ungedämmten Haus nicht wegen ihres Alters ersetzt; blinde Scheiben werden in beiden Häusern getauscht.</p></details>`;
+}
+function hausNehmen(h) {
+  const w = hausWerte(h); V.wpJaz = Math.round(V.wpJaz * jazOrt(w.waerme, w.vl0) / jazOrt(V.waerme, DV.vl0) * 100) / 100; V.waerme = w.waerme; V.we = 1; V.wEigen = false; Object.assign(WA, { w: w.waerme, bj: h.bj, fl: HV.fl, g: HV.g }); dHand.clear(); delete DV.cm; DV.fl = HV.fl; DV.g = HV.g; DV.bj = h.bj; $("d_bj").value = h.bj; $("d_fl").value = HV.fl; $("d_g").value = HV.g;
+  ["mWand", "mDach", "mFen", "mKel"].forEach(k => { DV[k] = true; $("d_" + k).checked = true; });
+  if (h.uf) { dHand.add("uf"); DV.uf = h.uf; $("d_uf").value = h.uf; $("d_uf").classList.remove("auto"); }
+  dSchaetze(); syncF(); run(); $("d_aus").scrollIntoView({ block: "center", behavior: "smooth" });
 }
 function zeigeDaemmung() {
+  zeigeHaeuser();
   const d = dRechne(V);
   const fall = ref => dFall(d, ref);
   const FH = fall(false), FR = fall(true), F0 = V.reform ? FR : FH, { r0, r1, tot, a, b } = F0;
@@ -554,9 +739,10 @@ function zeigeDaemmung() {
   }
   const sH = FH.tot.wp0 - FH.tot.wp1, sR = FR.tot.wp0 - FR.tot.wp1, gH = FH.tot.gas0 - FH.tot.gas1, gR = FR.tot.gas0 - FR.tot.gas1;
   const hT = x => x >= 0 ? `spart die Dämmung heute ${eur(x)}` : `kostet die Dämmung heute ${eur(-x)} mehr, als sie spart`, rT = x => x >= 0 ? `spart sie ${eur(x)}` : `kostet sie ${eur(-x)} mehr`;
-  $("d_aus").textContent = (sH < 0 && sR >= 0 ? `Heute rechnet sich die Dämmung nicht, mit der Reform schon. ` : "") + `Mit Wärmepumpe ${hT(sH)}, mit der Reform ${rT(sR)}. Mit Gasheizung ${hT(gH).replace("die Dämmung ", "sie ")}, mit der Reform ${rT(gR)}. `;
+  const neutral = /(^|\.)hecoair\.org$/.test(location.hostname), nr = x => neutral ? "" : `, mit der Reform ${rT(x)}`;   // HeCoAir-Seite zeigt keine Reform
+  $("d_aus").textContent = (!neutral && sH < 0 && sR >= 0 ? `Heute rechnet sich die Dämmung nicht, mit der Reform schon. ` : "") + `Mit Wärmepumpe ${hT(sH)}${nr(sR)}. Mit Gasheizung ${hT(gH).replace("die Dämmung ", "sie ")}${nr(gR)}. `;
   const behSatz = `<p class="note"><b>Behaglicher:</b> Bei −10 °C draußen ist die Wand innen ${fmt(d.beh.wand1, 1)} statt ${fmt(d.beh.wand0, 1)} °C warm, das Fenster ${fmt(d.beh.fen1, 1)} statt ${fmt(d.beh.fen0, 1)} °C. Kalte Flächen strahlen Kälte ab und erzeugen Zug. Für dasselbe Wohlgefühl muss die Luft im ungedämmten Haus an kalten Tagen ${fmt(d.beh.tK0 - d.beh.tK1, 1)} Grad wärmer sein, im Mittel der Heizzeit ${fmt(d.beh.tL0 - d.beh.tL1, 1)} Grad. Je Grad braucht es rund 6 % mehr Heizwärme; das ist in der Rechnung enthalten. Weniger Zug und gleichmäßig warme Räume zählen dazu, haben aber keinen Preis.</p>`;
-  const vlSatz = `<p class="note">Die Vorlauftemperatur sinkt von ${fmt(d.vl0)} auf ${fmt(d.vlE1)} °C${d.hk0 && !d.hk1 ? ` (ohne Dämmung bräuchte es größere Heizkörper für ${eur(d.hk0)}, um auf 55 °C zu kommen)` : ""}, der Strom der Wärmepumpe von ${f100(s0)} auf ${f100(s1)} kWh im Jahr. Gerechnet über ${fmt(V.dauer)} Jahre, mit Zinsen und Restwert.</p>`;
+  const vlSatz = `<p class="note">Die Vorlauftemperatur sinkt von ${fmt(d.vl0)} auf ${fmt(d.vlE1)} °C${d.hk0 && !d.hk1 ? ` (ohne Dämmung bräuchte es größere Heizkörper für ${eur(d.hk0)}, um auf 55 °C zu kommen)` : ""}, der Strom der Wärmepumpe von ${f100(s0)} auf ${f100(s1)} kWh im Jahr. Gerechnet über ${fmt(V.dauer)} Jahre, in Euro von heute und mit Restwert.</p>`;
   const mxD = Math.max(1, ...[sH, sR, gH, gR].map(Math.abs));
   const dvRow = (t, x, h) => { const w = (Math.abs(x) / mxD * 100).toFixed(1), c = x >= 0 ? "gut" : "schlecht", lab = `<b class="${c}">${x >= 0 ? "spart " : "kostet "}${eur(Math.abs(x))}</b>`;
     return `<div><div class="t${h ? " h" : ""}">${t}</div><div class="trk"><div class="neg">${x < 0 ? lab + `<i class="${c}" style="width:${w}%"></i>` : ""}</div><div class="pos">${x >= 0 ? `<i class="${c}" style="width:${w}%"></i>` + lab : ""}</div></div></div>`; };
@@ -569,7 +755,7 @@ function zeigeDaemmung() {
     return `<tr${m === DV ? ' class="sum"' : ""}><td>${n}<small>${eur(dd.kosten)}, Vorlauf ${fmt(dd.vlE1)} °C</small></td>${zelle(h.tot.wp0 - h.tot.wp1)}${zelle(r.tot.wp0 - r.tot.wp1)}${zelle(h.tot.gas0 - h.tot.gas1)}${zelle(r.tot.gas0 - r.tot.gas1)}</tr>`; }).join("");
   const jeHtml = `<h3>Jede Maßnahme für sich: was sie über ${fmt(V.dauer)} Jahre spart (+) oder kostet (−)</h3><div class="tbl"><table class="jem"><thead><tr><th></th><th>Wärme&shy;pumpe heute</th><th>Wärme&shy;pumpe Reform</th><th>Gas heute</th><th>Gas Reform</th></tr></thead><tbody>${jeM}</tbody></table></div><p class="note">Jede Zeile rechnet die Maßnahme allein. Schon eine Maßnahme kann den Vorlauf unter 55 °C bringen; dann zählen die gesparten Heizkörper und die kleinere Wärmepumpe bei ihr voll. Zusammen zählen sie nur einmal, deshalb ist die Summe der Zeilen größer als die Auswahl zusammen.</p>`;
   $("d_bars").innerHTML = `<h3>Was Dämmen und Fenster über ${fmt(V.dauer)} Jahre unterm Strich bringen</h3>` + dvHtml + vlSatz + behSatz + jeHtml + `<h3>Alle Kosten, ${V.reform ? "mit der Reform" : "Recht heute"}</h3>` + keys.map(k => `<div class="dbar${k === best ? " best" : ""}"><div class="t"><span>${nm[k]}${k === best ? " · am günstigsten" : ""}</span><b>${eur(tot[k])}</b></div><div class="trk"><i style="width:${(tot[k] / mx * 100).toFixed(1)}%;background:${col[k]};opacity:${k.endsWith("1") ? 1 : .45}"></i></div></div>`).join("")
-    + `<p class="note">Alle Kosten über ${fmt(V.dauer)} Jahre: Heizung, Energie, CO₂-Preis, Wartung und die Dämmung, ${V.reform ? "als Anteil am Hauswert abgelöst" : `nach Förderung${V.zinsK > 0 ? ", mit Zinsen" : ""}`}, abzüglich ihres Restwerts. Oben links lässt sich der Rechtsstand umschalten.</p>`;
+    + `<p class="note">Alle Kosten über ${fmt(V.dauer)} Jahre: Heizung, Energie, CO₂-Preis, Wartung und die Dämmung, ${V.reform ? "als Anteil am Hauswert abgelöst" : "nach Förderung"}, abzüglich ihres Restwerts, in Euro von heute. Oben links lässt sich der Rechtsstand umschalten.</p>`;
   const row = (n, x, cls = "") => `<tr class="${cls}"><td>${n}</td>${x.map(c => `<td>${c}</td>`).join("")}</tr>`;
   $("d_tab").innerHTML = `<thead><tr><th></th><th>Wärme&shy;pumpe ohne</th><th>Wärme&shy;pumpe mit</th><th>Gas ohne</th><th>Gas mit</th></tr></thead><tbody>`
     + row("Wärme im Jahr, kWh", [f100(d.w0), f100(d.w1), f100(d.w0), f100(d.w1)])
@@ -585,13 +771,16 @@ function zeigeDaemmung() {
     + row("CO₂ im Jahr (Strom im Mittel der Laufzeit)", ["wp0", "wp1", "gas0", "gas1"].map(k => fmt(co2[k], 1) + " t"))
     + row(`Heizung über ${fmt(V.dauer)} Jahre`, [eur(r0.tot.wp), eur(r1.tot.wp), eur(r0.tot.gas), eur(r1.tot.gas)])
     + row("Dämmung und Fenster", ["", eur(d.kosten), "", eur(d.kosten)])
-    + (V.reform ? row("ohne Mehrwertsteuer, Arbeit 5 %", ["", "−" + eur(d.kosten - F0.Bn), "", "−" + eur(d.kosten - F0.Bn)]) + row("Ablösung des Anteils mit Wertsteigerung", ["", "+" + eur(F0.zahl - F0.Bn), "", "+" + eur(F0.zahl - F0.Bn)])
-      : row("Förderung", ["", "−" + eur(d.foe), "", "−" + eur(d.foe)]) + (V.zinsK > 0 ? row("Zinsen", ["", "+" + eur(F0.zahl - d.kosten + d.foe), "", "+" + eur(F0.zahl - d.kosten + d.foe)]) : ""))
-    + row(DV.wertM ? `Mehrwert des Hauses nach ${fmt(V.dauer)} Jahren (Klasse ${d.k0[0]} → ${d.k1[0]})` : `Restwert nach ${fmt(V.dauer)} Jahren, mit Wertsteigerung`, ["", "−" + eur(d.rest), "", "−" + eur(d.rest)])
+    + (V.reform ? row("ohne Mehrwertsteuer, Arbeit 5 %", ["", "−" + eur(d.kosten - F0.Bn), "", "−" + eur(d.kosten - F0.Bn)]) + row("Ablösung des Anteils mit Wertsteigerung, in Euro von heute", ["", (F0.zahl < F0.Bn ? "−" : "+") + eur(Math.abs(F0.zahl - F0.Bn)), "", (F0.zahl < F0.Bn ? "−" : "+") + eur(Math.abs(F0.zahl - F0.Bn))])
+      : row("Förderung", ["", "−" + eur(d.foe), "", "−" + eur(d.foe)]))
+    + row(DV.wertM ? `Mehrwert des Hauses nach ${fmt(V.dauer)} Jahren (Klasse ${d.k0[0]} → ${d.k1[0]})` : `Restwert nach ${fmt(V.dauer)} Jahren, mit Wertsteigerung, in Euro von heute`, ["", "−" + eur(d.rest), "", "−" + eur(d.rest)])
+    + (d.ers > 0 ? row(`Ersatz in ${fmt(V.dauer)} Jahren (${[["Dämmung", "lebD"], ["Fenster", "lebF"]].filter(x => hLeb(x[1])).map(x => `${x[0]} alle ${fmt(hLeb(x[1]))} Jahre`).join(", ")})`, ["", eur(d.ers), "", eur(d.ers)]) : "")
+    + row("Blinde Scheiben tauschen", [eur(d.glas0), eur(d.glas1), eur(d.glas0), eur(d.glas1)])
     + row("Zusammen", ["wp0", "wp1", "gas0", "gas1"].map(k => eur(tot[k])), "sum") + "</tbody>";
   $("d_note").innerHTML = `Die Dämmung senkt den Wärmebedarf; die alten Heizkörper reichen dann mit niedrigerer Vorlauftemperatur. Das hebt die Jahresarbeitszahl. ${V.wpTarif === "dyn" ? `Im dynamischen Tarif kann ein gedämmtes Haus mehr Wärme in billige Stunden verschieben, der Strom kostet dann im Schnitt ${fmt(b.preis * 100, 1)} statt ${fmt(a.preis * 100, 1)} ct.` : "Mit dem dynamischen Tarif (oben bei der Wärmepumpe einstellbar) verschiebt ein gedämmtes Haus mehr Wärme in billige Stunden."} `
-    + `Die kleinere Wärmepumpe kostet geschätzt ${eur(d.wpKleiner)} weniger.${d.hk0 && !d.hk1 ? ` Ohne Dämmung braucht die Wärmepumpe größere Heizkörper für ${eur(d.hk0)}, mit Dämmung nicht; auch das zählt für die Dämmung.` : ""} ${DV.wertM ? `Statt des Restwerts zählt der Mehrwert des Hauses: Energieklasse ${d.k0[0]} → ${d.k1[0]} (wie mit Gasheizung gerechnet), Angebotspreise je m² ${fmt(d.k0[2])} → ${fmt(d.k1[2])} € (ImmoScout24, Einfamilienhäuser, 4. Quartal 2025), davon ${fmt(DV.anr)} % angerechnet: ${fmt(d.aufschlag * 100, 1)} % von ${eur(DV.hw)}. Abgeschrieben wären es ${eur(d.restAb)}.` : `Dämmung hält hier ${fmt(DV.leb)} Jahre, Fenster ${LEB_FEN}; der Rest zählt als Restwert${d.restM > 0 ? ` (nach Energieklasse ${d.k0[0]} → ${d.k1[0]} wäre das Haus rund ${eur(d.restM)} mehr wert; unten bei den Kosten umschaltbar)` : ""}.`}${V.reform ? ` Mit der Reform wird der Anteil für die Dämmung über ${fmt(DV.leb)} Jahre abgelöst, für Fenster über ${LEB_FEN}. Größere Heizkörper laufen über ${LEB_HK} Jahre: im selbst genutzten Haus als Anteil am Hauswert, im vermieteten als zinsloser Kredit, dessen Tilgung der Vermieter auf die Miete umlegt, ohne dass die Warmmiete steigt.` : ""} CO₂ des Stroms: Strommix 2024 mit 363 g je kWh (Umweltbundesamt, Schätzung vom 9.4.2025), danach sinkend auf 250 g 2030 und 100 g 2040 (eigene Annahme nach den Ausbauzielen für Wind und Sonne); gerechnet ist das Mittel über ${fmt(V.dauer)} Jahre, ${fmt(sc * 1000)} g je kWh. Die Jahresarbeitszahl stammt aus deiner Angabe oben, geändert nach dem Stundenmodell des Energie-Rechners (Luft-Wasser-Wärmepumpe, Wetterjahr Idstein). Grobe Schätzung; ein Energieberater rechnet genauer. Wie Mieter und Vermieter mit der Reform aus dem Buch dabei stehen, zeigt der <a href="../steuerrechner/#sanierung">Steuerrechner</a>.`;
-  const q = new URLSearchParams({ waerme: Math.round(d.w1), vl: Math.round(d.vl1) }); if (PLZ) q.set("plz", PLZ);
+    + (V.wpTarif === "fest" ? a.art === b.art ? `Mit und ohne Dämmung ist der ${a.art === "haus" ? "Zähler des Haushalts" : "eigene Zähler für die Wärmepumpe"} günstiger, damit ist gerechnet. ` : `Ohne Dämmung ist der ${a.art === "haus" ? "Zähler des Haushalts" : "eigene Zähler für die Wärmepumpe"} günstiger (${fmt(a.preis * 100, 1)} ct je kWh), mit Dämmung der ${b.art === "haus" ? "Zähler des Haushalts" : "eigene Zähler"} (${fmt(b.preis * 100, 1)} ct je kWh${b.art === "haus" ? ", kein zweiter Grundpreis, 160 € Gutschrift im Jahr" : ""}). Gerechnet ist jeweils der günstigere. ` : "")
+    + `Die kleinere Wärmepumpe (${fmt(d.kw1, 1)} statt ${fmt(d.kw0, 1)} kW) kostet geschätzt ${eur(d.wpKleiner)} weniger${d.gasKleiner > 50 ? `, die kleinere Gasheizung ${eur(d.gasKleiner)}` : ""}.${d.hk0 && !d.hk1 ? ` Ohne Dämmung braucht die Wärmepumpe größere Heizkörper für ${eur(d.hk0)}, mit Dämmung nicht; auch das zählt für die Dämmung.` : ""} ${DV.wertM ? `Statt des Restwerts zählt der Mehrwert des Hauses: Energieklasse ${d.k0[0]} → ${d.k1[0]} (wie mit Gasheizung gerechnet), Angebotspreise je m² ${fmt(d.k0[2])} → ${fmt(d.k1[2])} € (ImmoScout24, Einfamilienhäuser, 4. Quartal 2025), davon ${fmt(DV.anr)} % angerechnet: ${fmt(d.aufschlag * 100, 1)} % von ${eur(DV.hw)}. Abgeschrieben wären es ${eur(d.restAb)}.` : `${hLeb("lebD") || hLeb("lebF") ? `Dämmung hält hier ${hLeb("lebD") ? fmt(DV.lebD) + " Jahre" : "so lange wie das Haus"}, neue Fenster ${hLeb("lebF") ? fmt(DV.lebF) + " Jahre" : "so lange wie das Haus"}` : "Dämmung und neue Fenster halten hier so lange wie das Haus"}, angesetzt sind noch ${fmt(DV.geb)} Jahre (Praxiserfahrung, unter den Randbedingungen änderbar; Normwerte sind teilweise kürzer).${V.dauer > DV.geb ? ` <b>Hinweis:</b> Du rechnest über ${fmt(V.dauer)} Jahre, länger, als das Haus angesetzt ist. Dann bleibt kein Restwert, ein Ersatz ist trotzdem nicht eingerechnet.` : ""} Was nach dem Zeitraum übrig ist, zählt als Restwert${d.restM > 0 ? ` (nach Energieklasse ${d.k0[0]} → ${d.k1[0]} wäre das Haus rund ${eur(d.restM)} mehr wert; unten bei den Kosten umschaltbar)` : ""}.`}${V.reform ? ` Mit der Reform wird der Anteil für die Dämmung über ${fmt(hLeb("lebD") || DV.geb)} Jahre abgelöst, für Fenster über ${fmt(hLeb("lebF") || DV.geb)}. Größere Heizkörper laufen über ${LEB_HK} Jahre: im selbst genutzten Haus als Anteil am Hauswert, im vermieteten als zinsloser Kredit, dessen Tilgung der Vermieter auf die Miete umlegt, ohne dass die Warmmiete steigt.` : ""} CO₂ des Stroms: Strommix 2024 mit 363 g je kWh (Umweltbundesamt, Schätzung vom 9.4.2025), danach sinkend auf 250 g 2030 und 100 g 2040 (eigene Annahme nach den Ausbauzielen für Wind und Sonne); gerechnet ist das Mittel über ${fmt(V.dauer)} Jahre, ${fmt(sc * 1000)} g je kWh. Die Jahresarbeitszahl stammt aus deiner Angabe oben, geändert nach dem Stundenmodell des Energie-Rechners (Luft-Wasser-Wärmepumpe, mit dem Wetter deines Orts). Grobe Schätzung; ein Energieberater rechnet genauer. Wie Mieter und Vermieter mit der Reform aus dem Buch dabei stehen, zeigt der <a href="../steuerrechner/#sanierung">Steuerrechner</a>.`;
+  const q = new URLSearchParams({ waerme: Math.round(d.w1), vl: Math.round(d.vl1) }); if (PLZ) Ort.anLink(q, PLZ);
   $("d_link").innerHTML = `Stundengenau mit Solarstrom, Speicher und E-Auto: <a href="../energie-rechner/?${q}">im Energie-Rechner mit dem gedämmten Haus weiterrechnen</a>.`;
 }
 (() => {
@@ -602,9 +791,10 @@ function zeigeDaemmung() {
   ["bj", "fl", "g"].forEach(k => $("d_" + k).addEventListener(k === "bj" ? "change" : "input", e => { DV[k] = +e.target.value || DV[k]; dSchaetze(); run(); }));
   $("d_foe").onchange = e => { DV.foe = +e.target.value; run(); };
   $("d_hk").checked = DV.hk; $("d_hk").onchange = e => { DV.hk = e.target.checked; run(); };
-  const dSync = () => { $("d_leb").value = DV.leb; $("d_wertM").checked = DV.wertM; $("d_hw").value = DV.hw; $("d_anr").value = DV.anr; };
+  const LEBF = ["geb", "lebD", "lebF", "glN", "glA", "glP"], dSync = () => { LEBF.forEach(k => { const e = $("d_" + k); if (document.activeElement !== e) e.value = DV[k] || (k.startsWith("leb") ? "" : 0); }); $("d_wertM").checked = DV.wertM; $("d_hw").value = DV.hw; $("d_anr").value = DV.anr; };
   dSync(); window.dSync = dSync;
-  $("d_leb").onchange = e => { DV.leb = +e.target.value; run(); };
+  LEBF.forEach(k => $("d_" + k).addEventListener("input", e => { const x = e.target; if (x.value === "" && k.startsWith("leb")) { DV[k] = 0; run(); } else if (x.value !== "" && +x.value >= +x.min && +x.value <= +x.max) { DV[k] = +x.value; run(); } }));
+  document.querySelectorAll("[data-geb]").forEach(b => b.onclick = () => { DV.geb = +b.dataset.geb; dSync(); run(); });
   $("d_wertM").onchange = e => { DV.wertM = e.target.checked; run(); };
   $("d_hw").addEventListener("input", e => { DV.hw = +e.target.value || 0; run(); });
   $("d_anr").addEventListener("input", e => { DV.anr = Math.min(100, Math.max(0, +e.target.value || 0)); run(); });
@@ -614,9 +804,17 @@ function zeigeDaemmung() {
   dSchaetze();
 })();
 
+function schaetzen() {
+  const zeig = k => { const e = $("i_" + k); if (e && document.activeElement !== e) e.value = V[k]; };
+  if (!V.wEigen) { V.waerme = wSchaetz(DV.bj, DV.fl, DV.g); zeig("waerme"); }
+  jazSchaetzen(); preise(); ["wpPreis", "gasPreis", "oelPreis"].forEach(zeig);
+  if (!dHand.has("kHk")) { DV.kHk = Math.round(hkKosten(HP.kw, 55, DV.vl0).k / 100) * 100; if (document.activeElement !== $("d_kHk")) $("d_kHk").value = DV.kHk; }
+}
 function run() {
-  const a0 = wpFall(V, V.waerme, DV.vl0), rH = rechne({ ...V, reform: false, wpJaz: a0.jaz, wpStrom: a0.preis }), rR = rechne({ ...V, reform: true, wpJaz: a0.jaz, wpStrom: a0.preis }), r = V.reform ? rR : rH;
-  $("r_txt").textContent = V.reform ? "Vorschlag aus dem Buch, kein geltendes Recht: CO₂-Preis 100 € ab 2028 bis 300 € ab 2040 (das Geld fließt als Klimageld zurück, hier nicht eingerechnet). Strom 5 % Mehrwertsteuer, Gas und Öl 50 %, Wartung 5 %. Wärmepumpe ohne Mehrwertsteuer, zinsloser Kredit über 20 Jahre (30 oder 40, wenn die längere Lebensdauer nachgewiesen ist), die ersten 3 ohne Tilgung. Einbau, Dämmung und Fenster bezahlt der Staat gegen einen Anteil am Hauswert, den du über 40 Jahre ablöst, bei Dämmung so lange, wie sie hält (einstellbar unter „Dämmung: Kosten und U-Werte“). Dafür entfällt die heutige Förderung." : "Heutige Förderung, Mehrwertsteuer 19 % auf alles, CO₂-Preis wie nach heutigem Recht erwartet, Kauf über einen Bankkredit.";
+  V.we = Math.max(1, Math.min(100, Math.round(V.we) || 1));
+  schaetzen();
+  const a0 = wpFall(V, V.waerme, DV.vl0), rH = rechne({ ...V, reform: false, wpJaz: a0.jaz, wpStrom: a0.preis, wpGrund: a0.grund }), rR = rechne({ ...V, reform: true, wpJaz: a0.jaz, wpStrom: a0.preis, wpGrund: a0.grund }), r = V.reform ? rR : rH;
+  $("r_txt").textContent = V.reform ? `Vorschlag aus dem Buch, kein geltendes Recht: CO₂-Preis 100 € ab 2028 bis 300 € ab 2040 (das Geld fließt als Klimageld zurück, hier nicht eingerechnet). Strom 5 % Mehrwertsteuer, Gas und Öl 50 %, Wartung 5 %. Wärmepumpe ohne Mehrwertsteuer, zinsloser Kredit über 20 Jahre (30 oder 40, wenn die längere Lebensdauer nachgewiesen ist; hier nach deiner Angabe „Wärmepumpe hält“: ${kreditJ(V)} Jahre), die ersten 3 ohne Tilgung. Einbau, Dämmung und Fenster bezahlt der Staat gegen einen Anteil am Hauswert, den du über 40 Jahre ablöst, bei Dämmung so lange, wie sie hält (einstellbar unter „Dämmung: Kosten und U-Werte“). Dafür entfällt die heutige Förderung.` : "Heutige Förderung, Mehrwertsteuer 19 % auf alles, CO₂-Preis wie nach heutigem Recht erwartet, Kauf zum Zeitpunkt des Einbaus.";
   const hrRow = (n, k) => { const d = rR.tot[k] - rH.tot[k]; return `<tr><td>${n}</td><td>${eur(rH.tot[k])}</td><td>${eur(rR.tot[k])}</td><td class="${d <= 0 ? "gut" : "schlecht"}">${d <= 0 ? "−" : "+"}${eur(Math.abs(d))}</td></tr>`; };
   $("hr").innerHTML = `<h3>Recht heute gegen die Reform, über ${fmt(V.dauer)} Jahre</h3><div class="tbl"><table><thead><tr><th></th><th>heute</th><th>Reform</th><th>±</th></tr></thead><tbody>${hrRow("Wärmepumpe", "wp")}${hrRow("Gasheizung", "gas")}${hrRow("Ölheizung", "oel")}</tbody></table></div>`;
   $("co2txt").textContent = "CO₂-Preis: " + PFAD[pfadVon(V)].txt;
@@ -627,22 +825,25 @@ function run() {
   const [best, zweit] = rang;
   // Ab wann ist die Wärmepumpe günstiger als Gas?
   let ab = null; for (const q of r.jahre) if (!(q.n === 0 && q.wp === q.gas) && q.wp <= q.gas) { ab = q.n; break; }
-  $("verdict").innerHTML = `Über ${fmt(V.dauer)} Jahre ist die <b>${nm[best[0]]}</b> am günstigsten: ${eur(best[1])}, das sind ${eur(zweit[1] - best[1])} weniger als die ${nm[zweit[0]]}.` +
-    (ab === 0 ? " Die Wärmepumpe ist schon beim Kauf günstiger als die Gasheizung." : ab ? (ab === 1 ? " Mit Kredit zahlt die Wärmepumpe <b>vom ersten Jahr an</b> weniger als die Gasheizung." : ` Die Wärmepumpe liegt gegenüber Gas nach <b>${ab} Jahren</b> vorn.`) : " Gegenüber Gas holt die Wärmepumpe den höheren Kaufpreis in dieser Zeit nicht herein.");
+  $("verdict").innerHTML = `Über ${fmt(V.dauer)} Jahre ist die <b>${nm[best[0]]}</b> am günstigsten: ${eur(best[1])} in Euro von heute, das sind ${eur(zweit[1] - best[1])} weniger als die ${nm[zweit[0]]}.` +
+    (ab === 0 ? " Die Wärmepumpe ist schon beim Kauf günstiger als die Gasheizung." : ab ? ` Die Wärmepumpe liegt gegenüber Gas nach <b>${ab} ${ab === 1 ? "Jahr" : "Jahren"}</b> vorn.` : " Gegenüber Gas holt die Wärmepumpe den höheren Kaufpreis in dieser Zeit nicht herein.");
   const tile = (k, c) => `<div class="tile"><span class="k"><i style="background:var(--${c})"></i>${nm[c]}</span><span class="v">${eur(r.tot[c])}</span><span class="s">${eur(r.erst[c])} Betriebskosten im ersten Jahr</span></div>`;
   $("tiles").innerHTML = tile("", "wp") + tile("", "gas") + tile("", "oel");
   drawCum(r);
   const S = r.S, row = (n, a, b, c, cls = "") => `<tr class="${cls}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
   $("tk").innerHTML = `<thead><tr><th>Über ${fmt(V.dauer)} Jahre</th><th>Wärmepumpe</th><th>Gas</th><th>Öl</th></tr></thead><tbody>`
-    + row("Kauf und Einbau", eur(V.wpPreis), eur(V.gasPreis), eur(V.oelPreis))
+    + row(`Kauf und Einbau, für ${fmt(HP.kw, 1)} kW Heizlast`, eur(V.wpPreis), eur(V.gasPreis), eur(V.oelPreis))
     + (V.reform ? row("ohne Mehrwertsteuer (Reform)", "−" + eur(V.wpPreis - S.wp.preis), "–", "–") : row(`Förderung (${fmt(r.foe.satz * 100)} %)`, "−" + eur(r.foe.betrag), "–", "–"))
-    + row(V.reform ? "Zinsen, Wertzuwachs des Anteils" : "Zinsen", eur(S.wp.kauf - S.wp.preis), eur(S.gas.kauf - S.gas.preis), eur(S.oel.kauf - S.oel.preis))
+    + (V.reform ? row("Vorteil aus zinslosem Kredit und Anteil (Reform)", eur(S.wp.kauf - S.wp.preis), "–", "–") : "")
+    + (V.dauer !== lebJ(V.lebWp) || V.dauer !== lebJ(V.lebK) ? row(V.dauer > Math.min(lebJ(V.lebWp), lebJ(V.lebK)) ? `Ersatz ${lebJ(V.lebWp) === lebJ(V.lebK) ? `alle ${lebJ(V.lebK)} Jahre` : `alle ${lebJ(V.lebWp)} Jahre (Wärmepumpe) oder ${lebJ(V.lebK)} Jahre (Gas, Öl)`}, abzüglich Restwert` : "Restwert am Ende", eur(S.wp.ers), eur(S.gas.ers), eur(S.oel.ers)) : "")
     + row("Strom, Gas oder Öl", eur(S.wp.energie), eur(S.gas.energie), eur(S.oel.energie))
     + row("CO₂-Preis", "–", eur(S.gas.co2), eur(S.oel.co2))
     + row("Bio-Beimischung", "–", eur(S.gas.bio), eur(S.oel.bio))
     + row("Grundpreis, Wartung, Schornsteinfeger", eur(S.wp.fix), eur(S.gas.fix), eur(S.oel.fix))
     + row("Zusammen", eur(r.tot.wp), eur(r.tot.gas), eur(r.tot.oel), "sum")
     + row("CO₂ aus dem Schornstein", "0 t", fmt(S.gas.t, 0) + " t", fmt(S.oel.t, 0) + " t") + `</tbody>`;
+  { let b = $("hkAuf"); if (!b) { b = document.createElement("details"); b.id = "hkAuf"; b.open = true; b.innerHTML = '<summary>Was die Heizung kostet, Posten für Posten, mit Quellen</summary><div></div>'; $("tknote").after(b); }
+    const hk = DV.hk && DV.vl0 > 55 ? DV.kHk : 0; b.lastElementChild.innerHTML = Heizkosten.aufstellung({ kw: HP.kw, wp: V.wpPreis, wpEigen: V.wpEigen, gas: V.gasPreis, gasEigen: V.gasEigen, oel: V.oelPreis, oelEigen: V.oelEigen, hk, hkEigen: dHand.has("kHk"), hkN: Math.round(hkKosten(HP.kw, 55, DV.vl0).z) }) + (hk ? '<p class="note">Die Heizkörper zählen unter „Dämmen und Fenster“ mit. In dieser Kostenaufstellung bleiben die alten Heizkörper, dafür läuft die Wärmepumpe mit dem heutigen Vorlauf und braucht mehr Strom.</p>' : ""); }
   zeigeDaemmung();
   $("tknote").textContent = `${V.reform ? "Reform: Am Ende der Laufzeit zählt der noch offene Anteil am Hauswert für den Einbau der Wärmepumpe, daher der Sprung im letzten Jahr. " : ""}${V.wpTarif === "dyn" ? `Dynamischer Tarif: Strom im Schnitt ${fmt(a0.preis * 100, 1)} ct je kWh, Jahresarbeitszahl ${fmt(a0.jaz, 1)}. ` : ""}Verbrauch im ersten Jahr: Wärmepumpe ${fmt(r.kWp)} kWh Strom, Gas ${fmt(r.kGas)} kWh, Öl ${fmt(r.kOel / 10)} Liter. Der Strom für die Wärmepumpe ist im Strommix nur teilweise CO₂-frei; sein CO₂ ist über den Emissionshandel im Strompreis enthalten.`;
 }
@@ -659,15 +860,19 @@ let cumR = null;
 addEventListener("resize", () => { if (cumR) drawCum(cumR); });
 function drawCum(r) {
   cumR = r;
-  const W = Math.max(340, Math.min(640, Math.round($("cum").clientWidth || 560))), H = W < 500 ? 280 : 260, L = 50, R = W < 500 ? 104 : 130, T = 12, B = 28, keys = ["wp", "gas", "oel"];
+  const W = Math.max(340, Math.min(640, Math.round($("cum").clientWidth || 560))), H = W < 500 ? 280 : 260, L = 50, R = W < 500 ? 104 : 130, T = 18, B = 28, keys = ["wp", "gas", "oel"];
   const max = Math.max(...r.jahre.flatMap(q => keys.map(k => q[k])));
   const mag = Math.pow(10, Math.floor(Math.log10(max))), step = max / mag > 5 ? 2 * mag : max / mag > 2 ? mag : mag / 2;
   const ymax = Math.ceil(max / step) * step, n = r.jahre.length - 1;
   const x = j => L + (W - L - R) * j / n, y = v => T + (H - T - B) * (1 - v / ymax);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufsummierte Heizkosten über die Jahre">`;
+  { const q = step / (/^2(0|\.0)*$/.test(String(+(step).toPrecision(6)).replace(/^0\.0*/, "")) ? 4 : 5); for (let v = 0 + q; v < ymax - q / 2; v += q) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width=".7" opacity=".55"/>`; }
   for (let v = 0; v <= ymax + 1; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v / 1000)} T€</text>`;
-  const tick = n > 12 ? 5 : 2;
-  for (let j = 0; j <= n; j += tick) s += `<text x="${x(j)}" y="${H - 8}" text-anchor="middle">${j === 0 ? "Einbau" : W < 500 && j % 10 ? "" : V.jahr + j}</text>`;
+  // So viele Jahreszahlen, wie ohne Gedränge Platz haben; „Einbau“ braucht mehr Platz als eine Jahreszahl
+  const platz = (W - L - R) / n, tick = [1, 2, 5, 10, 20, 40].find(k => k * platz >= 52) || n;
+  for (let j = 0; j <= n; j += tick) s += `<line x1="${x(j)}" x2="${x(j)}" y1="${H - B}" y2="${H - B + 4}" stroke="var(--muted)"/><text x="${x(j)}" y="${H - 8}" text-anchor="middle">${j === 0 ? "Einbau" : V.jahr + j}</text>`;
+  // Stufen in den Linien: Nach Ablauf der Lebensdauer wird eine neue Heizung gekauft
+  for (const LZ of new Set([lebJ(V.lebWp), lebJ(V.lebK)])) for (let j = LZ; j < n; j += LZ) s += `<line x1="${x(j)}" x2="${x(j)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="2 4" opacity=".7"/><text x="${x(j)}" y="${T - 3}" text-anchor="middle" style="font-size:11px">${lebJ(V.lebWp) !== lebJ(V.lebK) ? (LZ === lebJ(V.lebWp) ? "neue WP" : "neuer Kessel") : LZ * platz > 92 ? "neue Heizung" : "Ersatz"}</text>`;
   keys.forEach(k => s += `<path d="${r.jahre.map((q, j) => (j ? "L" : "M") + x(j).toFixed(1) + " " + y(q[k]).toFixed(1)).join(" ")}" fill="none" stroke="var(--${k})" stroke-width="${k === "wp" ? 3.5 : 2.5}" stroke-linejoin="round"/>`);
   // Wo die Wärmepumpe die günstigere fossile Heizung einholt
   const fos = "gas";   // wie im Ergebnissatz: gegenüber Gas
@@ -695,19 +900,19 @@ function drawCum(r) {
 ["auto", "ets", "mzz"].forEach(p => $("p_" + p).onclick = () => { V.pfadWahl = p; ["auto", "ets", "mzz"].forEach(q => $("p_" + q).setAttribute("aria-pressed", q === p)); run(); });
 /* Ort nach Postleitzahl: mittlere Temperatur der Heizzeit und Vorschlag für die Jahresarbeitszahl nach dem Wetter des Orts */
 let PLZ = "";
-const BH0 = { ...BH }, JAZ0 = V.wpJaz, HGT0 = D.HGT;
-let jazEigen = new URLSearchParams(location.search).has("wpJaz");   // vom Energie-Rechner übernommen oder selbst eingetragen: bleibt
+const BH0 = { ...BH }, HGT0 = D.HGT;
+var JAZ_ORT = 1, jazEigen = new URLSearchParams(location.search).has("wpJaz");   // vom Energie-Rechner übernommen oder selbst eingetragen: bleibt
 document.addEventListener("input", e => { if (e.target && e.target.id === "i_wpJaz") jazEigen = true; });
 async function ortLaden(p) {
   const i = await Ort.info(p); if (!i) return null;
   const b = await Ort.bezug(); PLZ = p;
   BH.teMittel = BH0.teMittel + (i.th - b.th); D.HGT = HGT0 * (20 - i.th) / (20 - b.th);
-  if (!jazEigen) { V.wpJaz = Math.round(JAZ0 * i.jf * 10) / 10; const el = $("i_wpJaz"); if (el) el.value = V.wpJaz; }
-  $("ort_note").textContent = `Jahresarbeitszahl ${fmt(V.wpJaz, 1)}${jazEigen ? " (deine Angabe)" : ` (für ${i.n} geschätzt: ${fmt(JAZ0, 1)} × ${fmt(i.jf, 2)}, gerechnet wie im Energie-Rechner mit dem Wetter des Orts)`}. `
-    + `Mittel der Außentemperatur in der Heizzeit ${fmt(i.th, 1)} °C (Idstein ${fmt(b.th, 1)} °C). Wetter: PVGIS 5.3, © Europäische Union, CC BY 4.0.`;
+  JAZ_ORT = i.jf; WT = i.t && i.t.length >= 8760 ? i.t : null; JAZ_MERK.clear(); jazSchaetzen();
+  $("ort_note").textContent = `Jahresarbeitszahl ${fmt(V.wpJaz, 1)}${jazEigen ? " (deine Angabe)" : ` (für ${i.n} geschätzt, mit Vorlauf ${fmt(DV.vl0)} °C, gerechnet wie im Energie-Rechner mit dem Wetter des Orts)`}. `
+    + (i.welt || i.art !== "bisher" ? `Heizbedarf nach dem Wetter: ${fmt((20 - i.th) / (20 - b.th) * 100)} % von Idstein. ${Ort.quelle(i)}` : `Mittel der Außentemperatur in der Heizzeit ${fmt(i.th, 1)} °C (Idstein ${fmt(b.th, 1)} °C). Wetter: PVGIS 5.3, © Europäische Union, CC BY 4.0.`);
   run(); return i;
 }
-Ort.feld($("g_ort"), ortLaden, "Gib deine Postleitzahl ein, dann schätzt der Rechner die Jahresarbeitszahl für deinen Ort. Ohne: Idstein.", "Mit deiner Postleitzahl lädt der Rechner ein typisches Wetterjahr aus PVGIS der Europäischen Kommission (Wetter der Jahre 2005 bis 2023, vergleichbar mit dem Testreferenzjahr des Deutschen Wetterdienstes) für deinen Ort, 8.760 Stundenwerte. Daraus nimmt er die mittlere Temperatur der Heizzeit, passt den Wärmebedarf an das Klima an und schätzt die Jahresarbeitszahl der Wärmepumpe. Die Jahresarbeitszahl stammt aus der stündlichen Simulation des Energie-Rechners. Ohne Postleitzahl gilt das Wetter von Idstein im Taunus. Geladen werden nur die Wetterdaten für die ersten drei Ziffern, vom Server dieser Seite.");
+Ort.feld($("g_ort"), ortLaden, "Gib deinen Ort oder deine Postleitzahl ein, dann schätzt der Rechner die Jahresarbeitszahl für deinen Ort. Ohne: Idstein.", "Mit deiner Postleitzahl lädt der Rechner ein typisches Wetterjahr aus PVGIS der Europäischen Kommission (Wetter der Jahre 2005 bis 2023, vergleichbar mit dem Testreferenzjahr des Deutschen Wetterdienstes) für deinen Ort, 8.760 Stundenwerte. Daraus nimmt er die mittlere Temperatur der Heizzeit, passt den Wärmebedarf an das Klima an und schätzt die Jahresarbeitszahl der Wärmepumpe. Die Jahresarbeitszahl stammt aus der stündlichen Simulation des Energie-Rechners. Ohne Postleitzahl gilt das Wetter von Idstein im Taunus. Geladen werden nur die Wetterdaten für die ersten drei Ziffern, vom Server dieser Seite. Für jeden anderen Ort der Erde gibst du den Namen ein, zum Beispiel Mailand oder Dubai. Dann fragt unser Server die gerundeten Koordinaten bei PVGIS oder NASA POWER ab, dein Gerät tritt dabei nicht in Erscheinung.");
 $("g_ort").insertAdjacentHTML("beforeend", '<small class="note" id="ort_note"></small>');
 /* ---------- Neuer Aufbau: vorhandene Teile in die drei Spalten umziehen (Listener bleiben erhalten) ---------- */
 (() => {
@@ -716,7 +921,7 @@ $("g_ort").insertAdjacentHTML("beforeend", '<small class="note" id="ort_note"></
   mv($("r_heute").closest(".grp"), "c_recht");
   mv("#g_ort", "c_ort");
   ["i_waerme"].forEach(id => mv(fOf(id), "c_haus")); mv(fOf("d_bj"), "c_haus"); mv(fOf("d_fl"), "c_haus");
-  mv(fOf("i_foeSelbst"), "c_foe"); mv(fOf("i_foeEink"), "c_foe");
+  mv(fOf("i_we"), "c_foe"); mv(fOf("i_foeSelbst"), "c_foe"); mv(fOf("i_foeEink"), "c_foe");
   mv(".massn", "c_massn"); mv($("d_hk").closest("label"), "c_massn");
   ["verdict", "tiles"].forEach(id => mv("#" + id, "c_verdict"));
   ["cumT", "cum"].forEach(id => mv("#" + id, "t_verl"));
@@ -738,6 +943,7 @@ $("g_ort").insertAdjacentHTML("beforeend", '<small class="note" id="ort_note"></
 })();
 const V0 = JSON.parse(JSON.stringify(V)), DV0 = JSON.parse(JSON.stringify(DV));
 const PRESETS = [
+  ["Altbau vor 1918, unsaniert", 0],
   ["Altbau 1970, unsaniert", { waerme: 22000 }, { bj: 1968, fl: 140, m: true }],
   ["Reihenhaus 1985", { waerme: 15000 }, { bj: 1983, fl: 120, m: true }],
   ["Teilsaniert", { waerme: 14000 }, { bj: 1977, fl: 130, m: false }],
@@ -745,14 +951,16 @@ const PRESETS = [
 ];
 $("presets").innerHTML = PRESETS.map(([n], i) => `<button type="button" class="chip" data-i="${i}">${n}</button>`).join("");
 $("presets").querySelectorAll(".chip").forEach(b => b.onclick = () => {
-  const [, v, d] = PRESETS[+b.dataset.i]; Object.assign(V, v);
+  if (!PRESETS[+b.dataset.i][1]) return hausNehmen(HAEUSER[0]);
+  dHand.delete("uf"); const [, v, d] = PRESETS[+b.dataset.i]; Object.assign(V, v, { wEigen: true, we: 1 });
   const bj = $("d_bj"); if ([...bj.options].some(o => +o.value === d.bj)) bj.value = d.bj; else bj.value = [...bj.options].map(o => o.value).find(x => +x >= d.bj) || bj.value;
   ["mWand", "mDach", "mFen", "mKel"].forEach(k => { DV[k] = d.m; $("d_" + k).checked = d.m; });
   bj.dispatchEvent(new Event("change")); $("d_fl").value = d.fl; $("d_fl").dispatchEvent(new Event("input"));
+  Object.assign(WA, { w: v.waerme, bj: DV.bj, fl: DV.fl, g: DV.g }); V.wEigen = false;
   syncF(); run();
 });
 function syncF() { Object.values(FELDER).flat().forEach(f => { const el = $("i_" + f.k); if (el && document.activeElement !== el) el.value = V[f.k]; }); }
-$("reset").onclick = () => { Object.assign(V, JSON.parse(JSON.stringify(V0))); Object.assign(DV, JSON.parse(JSON.stringify(DV0))); $("d_bj").value = DV.bj; $("d_fl").value = DV.fl; ["mWand", "mDach", "mFen", "mKel"].forEach(k => $("d_" + k).checked = DV[k]); $("d_hk").checked = DV.hk; window.dSync && dSync(); dSchaetze(); syncF(); run(); };
+$("reset").onclick = () => { jazEigen = false; Object.assign(WA, { w: 18000, bj: 1968, fl: 140, g: 2 }); Object.assign(V, JSON.parse(JSON.stringify(V0))); Object.assign(DV, JSON.parse(JSON.stringify(DV0))); delete DV.cm; $("d_bj").value = DV.bj; $("d_fl").value = DV.fl; ["mWand", "mDach", "mFen", "mKel"].forEach(k => $("d_" + k).checked = DV[k]); $("d_hk").checked = DV.hk; window.dSync && dSync(); dSchaetze(); syncF(); run(); };
 let TAB = "t_verl";
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { TAB = b.dataset.tab; zeigeTab(); if (TAB === "t_verl") run(); });
 function zeigeTab() { document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === TAB)); ["t_verl", "t_tk", "t_daemm", "t_hr", "t_ref"].forEach(id => $(id).hidden = id !== TAB); }
@@ -761,44 +969,120 @@ document.querySelectorAll(".col-more details").forEach(d => {
   try { if (sessionStorage.getItem("hz-open-" + d.dataset.k) === "1") d.open = true; } catch (e) {}
   d.addEventListener("toggle", () => { try { sessionStorage.setItem("hz-open-" + d.dataset.k, d.open ? "1" : "0"); } catch (e) {} });
 });
+document.addEventListener("click", e => { const b = e.target.closest("[data-leb]"); if (b) ["lebWp", "lebK"].forEach(k => { $("i_" + k).value = b.dataset.leb; $("i_" + k).dispatchEvent(new Event("input", { bubbles: true })); }); });
 // Angaben merken (nur wenn eingeschaltet)
 try { const pf = window.Profil && Profil.laden("heizung"); if (pf) {
-  if (pf.eigene) { Object.keys(V0).forEach(k => { if (pf.eigene[k] !== undefined) V[k] = pf.eigene[k]; }); if (pf.eigene._dv) { Object.assign(DV, pf.eigene._dv); $("d_bj").value = DV.bj; $("d_fl").value = DV.fl; ["mWand", "mDach", "mFen", "mKel"].forEach(k => $("d_" + k).checked = DV[k]); $("d_hk").checked = DV.hk; window.dSync && dSync(); dSchaetze(); } syncF(); }
+  if (pf.eigene) { Object.keys(V0).forEach(k => { if (pf.eigene[k] !== undefined) V[k] = pf.eigene[k]; }); Object.entries(EIGEN).forEach(([k, e]) => { if (pf.eigene[e] === undefined) V[e] = pf.eigene[k] !== undefined && pf.eigene[k] !== V0[k]; }); if (pf.eigene._dv) { Object.assign(DV, pf.eigene._dv); $("d_bj").value = DV.bj; $("d_fl").value = DV.fl; ["mWand", "mDach", "mFen", "mKel"].forEach(k => $("d_" + k).checked = DV[k]); $("d_hk").checked = DV.hk; window.dSync && dSync(); dSchaetze(); } syncF(); }
   const plz = (pf.eigene && pf.eigene.plz) || pf.gemeinsam.plz;
-  if (plz && !new URLSearchParams(location.search).get("plz")) { const el = $("i_plz"); if (el) { el.value = plz; el.dispatchEvent(new Event("input")); } }
+  if (plz && !Ort.vorgabe()) Ort.setze($("i_plz"), plz);
 } } catch (e) {}
-{ const el = $("i_plz"); if (el) el.addEventListener("input", () => { const p = el.value.replace(/\D/g, ""); if (p.length === 5) V.plz = p; }); }
-const merk = () => { if (window.Profil) Profil.merken("heizung", { ...V, _dv: { ...DV } }, ["plz"]); };
+// Angaben, die für alle Rechner gelten (haus-daten.js); ein Wert im Link hat Vorrang
+// Gemerkter Antragstermin, der schon vorbei ist: auf heute stellen
+if (Heizkosten.STUFEN.indexOf(V.foeAntrag) < Heizkosten.STUFEN.indexOf(Heizkosten.antrag())) V.foeAntrag = Heizkosten.antrag();
+var hausWeiter = null; if (window.HausDaten) {
+  const p = HAUSPLAN(), wG = HausDaten.hol("waerme"), a = HausDaten.koppeln(V, { waerme: "waerme", we: "we", lebWp: "lebWp", lebK: "lebK", wpStrom: "wpStrom" }), b = HausDaten.koppeln(DV, { bj: "bj", fl: "fl", g: "g", geb: "geb", lebD: "lebD", lebF: "lebF", glN: "glN", glA: "glA", glP: "glP" });
+  if (![...$("d_bj").options].some(o => +o.value === DV.bj)) DV.bj = [...$("d_bj").options].map(o => +o.value).find(x => x >= DV.bj) || 2024;
+  if (p) { Object.assign(DV, { uw: p.uw, ud: p.ud, uf: p.uf, uk: p.uk, ...(p.vl ? { vl0: p.vl } : {}) }); ["uw", "ud", "uf", "uk", ...(p.vl ? ["vl0"] : [])].forEach(k => { dHand.add(k); $("d_" + k).value = DV[k]; $("d_" + k).classList.remove("auto"); }); }
+  $("d_bj").value = DV.bj; $("d_fl").value = DV.fl; $("d_g").value = DV.g; window.dSync && dSync(); dSchaetze(); syncF(); 
+  if (!V.wpGrund) { V.hStrom = V.wpStrom; V.wpStrom = V0.wpStrom; V.wpGrund = V0.wpGrund; syncF(); }   // früher gemerkt: Haushaltstarif ohne zweiten Grundpreis
+  if (wG !== undefined && !new URLSearchParams(location.search).has("waerme")) { V.wEigen = HausDaten.hol("wSch") !== wG; if (!V.wEigen) Object.assign(WA, { w: wG, bj: DV.bj, fl: DV.fl, g: DV.g }); }
+  hausWeiter = () => { a(); b(); HausDaten.setze({ wSch: V.wEigen || HausDaten.hol("waerme") !== V.waerme ? null : V.waerme }); };
+}
+document.addEventListener("ortgewaehlt", e => { V.plz = e.detail; });
+const merk = () => { if (hausWeiter) hausWeiter(); if (window.Profil) Profil.merken("heizung", { ...V, _dv: { ...DV } }, ["plz"]); };
 if (window.Profil) Profil.leiste($("profil"), { onEin: merk });
 { const _r = run; run = function () { _r(); merk();
   const h = $("c_recht").querySelector("h3"), t = $("r_txt").textContent.trim();
   if (h && h.dataset.info !== t) { h.dataset.info = t; const b = h.querySelector(".ib"); if (b) b.remove(); if (window.Info) Info.attribute(); }
   const c = $("co2txt"); }; }
 /* Gemeinsame Annahmen zur Wirtschaftlichkeit (Zins, Inflation, Energiepreise), gelten für alle Rechner */
-{ const setzeW = w => { V.zinsK = w.zins; V.steig = w.steig; }; setzeW(Wirtschaft.an(document.querySelector(".col-more"), w => { setzeW(w); run(); }));
+{ const setzeW = w => { V.zinsK = w.zins; V.steig = w.strom; V.steigG = w.gas; V.steigO = w.oel; V.infl = w.infl; if (V.dauer !== w.T) { V.dauer = w.T; syncF(); } };
+  // Die Laufzeit ist der gemeinsame Betrachtungszeitraum: Eingabe hier gilt auch in den anderen Rechnern
+  document.addEventListener("input", e => { if (e.target && e.target.id === "i_dauer") { const x = parseFloat(e.target.value); if (x >= 1 && x <= 80) Wirtschaft.setze({ T: x }); } }, true);
+  if (V.dauer !== 20 && Wirtschaft.werte().T === 20) Wirtschaft.setze({ T: V.dauer });   // früher gemerkte Laufzeit behalten
+  setzeW(Wirtschaft.an(document.querySelector(".col-more"), w => { setzeW(w); run(); }, { zeit: true, energie: ["strom", "gas", "oel", "co2"] }));
   const _rW = run; run = function () { setzeW(Wirtschaft.werte()); return _rW.apply(this, arguments); }; }
 /* So wird gerechnet: Annahmen, mit den Werten, die gerade gelten */
 Methode.an($("verdict"), () => { const v = V, ort = (document.querySelector("#plz_status") || {}).textContent || "", p = PFAD[pfadVon(v)]; return [
   ["Haus und Klima", [
     `<b>Wärme:</b> ${fmt(v.waerme)} kWh im Jahr für Heizung und Warmwasser.`,
-    `<b>Klima:</b> ${/Wetter von/.test(ort) ? ort.replace(/ für die Postleitzahlen.*/, "") : "Wetter von Idstein im Taunus"}, aus dem typischen Wetterjahr von PVGIS der Europäischen Kommission (8.760 Stundenwerte). Die mittlere Temperatur der Heizzeit passt Heizgradtage und Wärmebedarf an.`,
+    Ort.stand() ? `<b>Klima:</b> ${Ort.stand()} Danach richten sich Heizgradtage und Wärmebedarf.` : `<b>Klima:</b> ${/Wetter von/.test(ort) ? ort.replace(/ für die Postleitzahlen.*/, "") : "Wetter von Idstein im Taunus"}, aus dem typischen Wetterjahr von PVGIS der Europäischen Kommission (8.760 Stundenwerte). Die mittlere Temperatur der Heizzeit passt Heizgradtage und Wärmebedarf an.`,
     `<b>Wärmepumpe:</b> Jahresarbeitszahl ${fmt(v.wpJaz, 1)}, also ${fmt(v.wpJaz, 1)} kWh Wärme je kWh Strom. Sie stammt aus der stündlichen Simulation im Energie-Rechner und ist an deinen Ort angepasst.`,
     `<b>Gas und Öl:</b> Nutzungsgrad ${fmt(v.gasNutz)} % und ${fmt(v.oelNutz)} %. Neue Gas- und Ölheizungen müssen nach dem Gebäudeenergiegesetz steigende Anteile Biogas oder Bioöl nutzen.`]],
   ["Wirtschaftlichkeit", [
-    `<b>Zeitraum:</b> ${fmt(v.dauer)} Jahre ab ${v.jahr}. Alle Zahlungen dieser Jahre werden zusammengezählt, ohne Abzinsung.`,
-    `<b>Preissteigerung:</b> ${fmt(v.steig, 1)} % im Jahr für Gas, Öl und Strom (Inflation 2 % wie im Buch, Energie real gleich teuer). Der CO₂-Preis kommt eigens dazu: ${p ? p.txt : ""}`,
-    `<b>Kauf:</b> ${v.zinsK > 0 ? `über einen Kredit mit ${fmt(v.zinsK, 1)} % Zins, in gleichen Raten über die Laufzeit. Der Zins ist der Durchschnitt, den Unternehmen im Euroraum für neue Kredite zahlen (EZB, August 2026: 3,77 %). Rechts unter „Zins, Inflation, Energiepreise“ änderbar, gilt dann für alle Rechner.` : "bar bezahlt, ohne Zinsen."} Die Förderung ist abgezogen.`,
-    `<b>Wartung und Grundpreise:</b> bleiben gleich hoch.`,
+    `<b>Zeitraum:</b> ${fmt(v.dauer)} Jahre ab ${v.jahr}. Der Kauf zählt heute. Alle späteren Kosten werden mit <b>${fmt(v.zinsK, 1)} % Zins</b> auf ihren heutigen Wert umgerechnet, wie im Rechner „Kosten im Lebenszyklus“ nach VDI 4703.`,
+    `<b>Lebensdauer:</b> ${lebJ(v.lebWp) === lebJ(v.lebK) ? `${lebJ(v.lebK)} Jahre für jede Heizung` : `Wärmepumpe ${lebJ(v.lebWp)}, Gas- und Ölheizung ${lebJ(v.lebK)} Jahre`}, oben bei den Kosten änderbar (Normwert VDI 2067: 18 Jahre). Elektroanschluss und Fundament der Wärmepumpe (${eur(langTeil("wp", v.wpPreis))}) und die Abgasleitung bei Gas und Öl (${eur(LANG.gas)}) halten ${LEB_LANG} Jahre und werden nicht jedes Mal neu bezahlt. Ist der Zeitraum länger, rechnet der Rechner eine neue Heizung ohne Förderung und am Ende den Restwert ein. Ist er kürzer, zählt der Restwert der ersten.`,
+    `<b>Kaufpreise:</b> Sie richten sich nach der Heizlast, hier ${fmt(HP.kw, 1)} kW: Wärmepumpe ${eur(v.wpPreis)}, Gas ${eur(v.gasPreis)}, Öl ${eur(v.oelPreis)}. Die Posten und Quellen stehen unter der Kostenaufstellung.`,
+    `<b>Preissteigerung:</b> Strom ${fmt(v.steig, 1)} %, Gas ${fmt(v.steigG, 1)} %, Öl ${fmt(v.steigO, 1)} % im Jahr (wahrscheinlichster Wert aus Inflation und den letzten 20 Jahren, Eurostat). Der CO₂-Preis kommt eigens dazu: ${p ? p.txt : ""}`,
+    `<b>Kauf:</b> zählt voll beim Einbau. Mit einem Kredit zum selben Zins kommt dasselbe heraus. Er lässt sich nach Bauherr wählen: öffentliche Hand, Unternehmen oder privat, jeweils mit Quelle. Rechts unter „Zeitraum, Zins, Preise“ änderbar, gilt dann für alle Rechner. Die Förderung ist abgezogen.`,
+    `<b>Wartung und Grundpreise:</b> steigen mit der Inflation, ${fmt(v.infl, 1)} % im Jahr.`,
     v.reform && `<b>Vorschlag aus dem Buch:</b> zinsloser Kredit für die Wärmepumpe, weniger Mehrwertsteuer auf Strom und Handwerk, höherer CO₂-Preis mit Klimageld.`]],
 ]; }, "So wird gerechnet");
 { const _rM = run; run = function () { const r = _rM.apply(this, arguments); Methode.neu(); return r; }; }
 
 
 run();
+/* Stromtarif, gilt in allen Rechnern: siehe ../tarife.js. Der gewählte Tarif ist der des Haushalts; die Wärmepumpe nimmt den günstigeren Zähler. Der Preis des eigenen Zählers wird über haus-daten.js weitergegeben */
+const TZ = Tarife.zeile($("tarifbox"), { was: "Wärmepumpe", feld: "hStrom", kwh: () => V.waerme / V.wpJaz, preis: () => V.wpTarif === "dyn" ? NaN : V.hStrom,
+  eigen: (v = V) => [{ art: "fest", ap: v.hStrom }], std: V0, art: () => "fest",
+  ohne: () => V.wpTarif !== "dyn" ? Heizkosten.zaehlerSatz(wpFall(V, V.waerme, DV.vl0), V.wpTarif) : "Gerechnet mit einem dynamischen Tarif und gesteuerter Wärmepumpe.",
+  setze: t => { V.wpTarif = t.art === "dyn" ? "gem" : V.wpTarif === "wp" ? "wp" : "fest"; V.hStrom = t.ap; if (HausDaten.hol("wpStrom") === undefined) V.wpStrom = V0.wpStrom; run(); }, vorgabe: () => { ["wpTarif", "wpStrom", "hStrom", "wpGrund"].forEach(k => V[k] = V0[k]); run(); } });
+{ const _rT = run; run = function () { const r = _rT.apply(this, arguments); TZ.kopf(); zaehlerZeile(); return r; }; }
+// Mit einem gewählten Tarif: über welchen Zähler die Wärmepumpe läuft
+function zaehlerZeile() { let e = $("zaehler"); if (!e) { e = document.createElement("p"); e.id = "zaehler"; e.className = "note"; $("tarifbox").after(e); } const t = V.wpTarif !== "dyn" && HausDaten.hol("tarif"); e.hidden = !t; e.textContent = t ? "Wärmepumpe: g" + Heizkosten.zaehlerSatz(wpFall(V, V.waerme, DV.vl0), V.wpTarif).slice(1) : ""; }
+zaehlerZeile();
 </script>
 
-<script src="../tools-buchlinks.js"></script>
-<script src="../energie-link.js"></script>
+<script>/* Wirtschaftlichkeit nach VDI 4703 zum Anklicken, siehe wirtschaft-tafel.js */
+Tafel.an({ schalter: "#cum", quelle: "Heizungsrechner", nach: "#tiles", text: "Kauf, Förderung, Energie und Ersatz nach VDI 4703", finde: "Beste Vorlauftemperatur finden", findeSicht: "heizung", sichten: [["heizung", "Heizung"], ["daemmung", "Dämmen und Fenster"]], energie: ["strom", "gas", "oel", "co2"], daten(sicht) {
+  const v = V, w = Wirtschaft.werte(), N = Math.max(1, Math.round(v.dauer)), nm = { wp: "Wärmepumpe", gas: "Gasheizung", oel: "Ölheizung" };
+  const c0 = co2(pfadVon({ ...v, reform: false }), v.jahr), jE = { wp: w.strom, gas: w.gas, oel: w.oel };
+  // Zahlungen eines Falls als Produktmerkmale: gleichmäßig steigende Kosten mit Faktor, der Rest (CO₂-Preis, Bio-Anteil) als Verlauf
+  const teile = (r, x, k) => { const f = Wirtschaft.ffBetrieb(w.zins, jE[k], N), S = r.S[k], P = { wp: x.wpPreis, gas: x.gasPreis, oel: x.oelPreis }[k], LZ = lebJ(k === "wp" ? x.lebWp : x.lebK), F = Wirtschaft.ffInvest(w.zins, w.infl, N, LZ).ff, pl = langTeil(k, P), foe = S.kauf + S.ers - (P - pl) * F - pl * Wirtschaft.ffInvest(w.zins, w.infl, N, LEB_LANG).ff;
+    const e = { wp: [r.kWp, x.wpStrom, "strom"], gas: [r.kGas, x.gasKwh, "waerme"], oel: [r.kOel, x.oelLiter / 10] }[k], n = { wp: "Strom", gas: "Gas", oel: "Heizöl" }[k], rest = S.energie + S.co2 + S.bio - e[0] * e[1] * f;
+    const fix = { wp: x.wpGrund + x.wpWart, gas: x.gasGrund + x.gasWart, oel: x.oelWart }[k];
+    return [{ name: "Heizung mit Einbau", art: "invest", mf: P - pl, tn: LZ, j: w.infl }, { name: "Anschluss, Fundament, Abgasleitung", art: "invest", mf: pl, tn: LEB_LANG, j: w.infl }, ...(Math.abs(foe) > .5 ? [{ name: "Förderung", art: "einmal", mf: foe }] : []), { name: n, art: "jahr", mf: e[0], pf: e[1], j: jE[k], einheit: "€/kWh|€ je kWh/a", feld: e[2] },
+      ...(Math.abs(rest) > .5 ? [{ name: "Steigender CO₂-Preis, Biogas und Bioöl", art: "verlauf", mf: rest }] : []), { name: "Wartung und Grundpreis", art: "jahr", mf: fix, j: w.infl, feld: "wartung" }]; };
+  const a0 = wpFall(v, v.waerme, DV.vl0), xH = { ...v, reform: false, wpJaz: a0.jaz, wpStrom: a0.preis, wpGrund: a0.grund }, kleiner = q => ({ gasPreis: v.gasPreis - q.gasKleiner, oelPreis: v.oelPreis - q.oelKleiner }), setze = k => x => { Tafel.feld("i_" + k, x); run(); };
+  const projekt = { pStrom: a0.preis, pWaerme: v.gasKwh }, pWp = { name: "Wärmepumpe mit Einbau", wert: v.wpPreis, einheit: "€", von: "wp", richt: HP.wpPreis, text: `Richtpreis für ${fmt(HP.kw, 1)} kW Heizlast`, setze: setze("wpPreis") }, pGas = { name: "Gasheizung mit Einbau", wert: v.gasPreis, einheit: "€", von: "gas", richt: HP.gasPreis, text: `Richtpreis für ${fmt(HP.kw, 1)} kW Heizlast`, setze: setze("gasPreis") };
+  const energie = [...(a0.art === "haus" ? [{ art: "strom", name: "Strompreis, Zähler des Haushalts", wert: v.hStrom, setze: setze("hStrom") }] : a0.art === "eigen" ? [{ art: "strom", name: "Strompreis für die Wärmepumpe, eigener Zähler", wert: v.wpStrom, setze: setze("wpStrom") }] : []), { art: "gas", name: "Gaspreis", wert: v.gasKwh, setze: setze("gasKwh") }];
+  if (sicht === "heizung") { const r = rechne(xH);
+    // Beste Vorlauftemperatur: nur was vom Vorlauf abhängt, also Heizflächen, Strom und der Mehrpreis der Wärmepumpe
+    const kw0 = dRechne(v).kw0, vl0 = DV.vl0, hkF = dHand.has("kHk") && vl0 > 55 && DV.kHk > 0 ? DV.kHk / hkKosten(kw0, 55, vl0).k : 1;
+    const optimum = vl0 <= 35 ? [] : [{ name: "Vorlauftemperatur der Wärmepumpe", ist: vl0, achse: "Vorlauftemperatur am kältesten Tag in °C", nur: [["nur, was vom Vorlauf abhängt: Heizflächen, Strom, Mehrpreis der Wärmepumpe, Hausanschluss"], ["nur, was vom Vorlauf abhängt: Heizflächen,", "Strom, Mehrpreis Wärmepumpe, Hausanschluss"]],
+      linien: (w, S) => { const H = S({ art: "invest", mf: 1, tn: LEB_HK, j: w.infl }), P = S({ art: "invest", mf: 1, tn: lebJ(v.lebWp), j: w.infl }), E = S({ art: "jahr", mf: 1, pf: 1, j: jE.wp }), G = S({ art: "jahr", mf: 1, j: w.infl });
+        const p = (t, k, wort, was) => { const f = wpFall(v, v.waerme, t), kwh = v.waerme / f.jaz, m = wpMehr(kw0, t), a = anschluss(kw0, t); return { x: t, y: k * H + kwh * f.preis * E + (f.grund - a0.grund) * G + m * P + a, wort, zeile: [was, k > .5 ? eur(Math.round(k / 100) * 100) : "–", eur(Math.round(m / 100) * 100), fmt(f.jaz, 1), fmt(kwh) + " kWh", fmt(wpEl(kw0, t), 1) + " kW" + (a > .5 ? `, Anschluss verstärken: ${eur(Math.round(a / 100) * 100)}` : "")] }; };
+        const bis = Math.min(75, vl0 + 10), A = [], B = []; for (let t = 35; t <= bis; t++) { const h = hkKosten(kw0, t, vl0), z = Math.round(h.z); A.push(p(t, h.k * hkF, z ? `${z} von ${h.n} Heizkörpern tauschen` : "", z ? `${z} von ${h.n} Heizkörpern neu` : t > vl0 ? "heißer als nötig" : "nichts")); if (t <= Math.min(HKP.fbhMax, vl0)) B.push(p(t, DV.fl * HKP.fbh, "", "Fußbodenheizung")); }
+        return [{ name: "mit Heizkörpern (nur zu kleine werden getauscht)", punkt: "Bestpunkt Heizkörper", farbe: "--wt2", p: A }, { name: "mit eingefräster Fußbodenheizung", punkt: "Fußbodenheizung", farbe: "--wt1", p: B }]; },
+      satz: (K, tief, rund) => { const [A, B] = K.linien, a = tief(A), b = tief(B), h = A.p.find(q => q.x === vl0), d = h.y - a.y, e = a.y - b.y, je = ` über ${K.T} Jahre`; return (d < a.y * .01 ? `Mit Heizkörpern passt der heutige Vorlauf: <b>${fmt(vl0)} °C</b> ${a.x === vl0 ? "ist am günstigsten" : `und ${fmt(a.x)} °C kosten praktisch gleich viel`}.` : `Mit Heizkörpern ist <b>${fmt(a.x)} °C</b> am günstigsten. Das spart ${rund(d)}${je} gegenüber heute (${fmt(vl0)} °C).`) + (Math.abs(e) < a.y * .01 ? ` Eine Fußbodenheizung mit ${fmt(b.x)} °C kostet praktisch gleich viel.` : ` Eine Fußbodenheizung mit ${fmt(b.x)} °C ${e > 0 ? `wäre noch einmal ${rund(e)} günstiger` : `wäre ${rund(-e)} teurer`}.`) + (a.x > 55 ? " Achtung: Über 55 °C schafft nicht jede Wärmepumpe. Frag vorher den Fachbetrieb." : ""); },
+      erklaer: { titel: "So hängt das zusammen", html: `<p><b>Niedriger Vorlauf</b> spart Strom, braucht aber mehr Heizfläche. Erst sind nur wenige Heizkörper zu klein, bei sehr niedrigem Vorlauf fast alle. Deshalb steigen die Kosten links.</p>
+<p><b>Hoher Vorlauf</b> braucht mehr Strom, denn die Wärmepumpe muss das Wasser heißer machen. Außerdem leistet sie dann weniger und muss größer sein. Deshalb steigen die Kosten rechts. Dazwischen liegt der Bestpunkt.</p>
+<p><b>Hausanschluss:</b> Am kältesten Tag zieht die Wärmepumpe am meisten Strom. In deinem Haus sind das etwa ${fmt(wpEl(kw0, 35), 1)} kW bei 35 °C und ${fmt(wpEl(kw0, Math.min(75, Math.max(55, vl0))), 1)} kW bei ${fmt(Math.min(75, Math.max(55, vl0)))} °C, ohne Heizstab. Dazu kommt, was sonst gleichzeitig läuft (${fmt(v.haRest, 1)} kW). ${(() => { const A = Array.from({ length: Math.min(75, vl0 + 10) - 34 }, (_, i) => 35 + i), zu = A.filter(t => anschluss(kw0, t) > 0); return !zu.length ? `Dein Anschluss mit rund ${v.haKw} kW reicht dafür bei jedem Vorlauf.` : zu.length === A.length ? `<b>Dein Anschluss mit rund ${v.haKw} kW reicht dafür bei keinem Vorlauf.</b> Die Verstärkung mit rund ${eur(ANSCHL.mehr)} (ADAC, Stand 14.07.2026: 1.000 bis 3.000 €) ist eingerechnet.` : `<b>Ab ${zu[0]} °C reicht dein Anschluss mit rund ${v.haKw} kW nicht mehr.</b> Die Verstärkung mit rund ${eur(ANSCHL.mehr)} (ADAC, Stand 14.07.2026: 1.000 bis 3.000 €) ist dort eingerechnet, deshalb springt die Kurve.`; })()} Über 30 kW darf der Netzbetreiber zusätzlich einen Baukostenzuschuss verlangen (§ 11 NAV). Beides stellst du unter „Hausanschluss Strom“ bei der Wärmepumpe ein.</p>
+<p><b>Lebensdauer:</b> Heizkörper und Fußbodenheizung zählen mit ${LEB_HK} Jahren, die Wärmepumpe mit ${lebJ(v.lebWp)}. Ersatz und Restwert sind drin. Der Grundpreis des Zählers zählt nur mit, wenn bei einem anderen Vorlauf der andere Zähler günstiger wird.</p>
+<p class="wt-hin"><b>Das ist nur eine grobe Schätzung.</b> Ob dein Hausanschluss reicht, muss eine Elektrofachfirma prüfen und mit dem Netzbetreiber klären. Den Vorlauf legt eine Heizungsfachfirma nach der Heizlast je Raum fest.</p>` },
+      spalten: ["Heizflächen", "Kosten dafür", "Mehrpreis der Wärmepumpe", "Jahresarbeitszahl", "Strom im Jahr", "Strom bei −7 °C"],
+      hinweis: `In Euro von heute, die Skala beginnt nicht bei null. „Heute“ ist die Vorlauftemperatur, die dein Haus braucht; du änderst sie unter „Dämmen und Fenster“. Grobe Schätzung: Es werden nur die Heizkörper getauscht, die zu klein sind. Im Mittel sind Heizkörper 1,7-fach größer als nötig (OPTIMUS 2005); wie sich das auf die Räume verteilt, ist angenommen. Mehrverbrauch bei hohem Vorlauf nach Umweltbundesamt 2023 und Datenblättern. Heizflächen halten ${LEB_HK} Jahre, die Wärmepumpe ${lebJ(v.lebWp)}. Fußbodenheizung eingefräst für ${HKP.fbh} € je m², ohne neuen Bodenbelag (co2online, Stand 08.05.2026: 30 bis 100 €). Raum für Raum rechnet das Wärmepumpen-Konzept.` }];
+    return { optimum, projekt, energie: [...energie, { art: "oel", name: "Heizölpreis", wert: v.oelLiter, setze: setze("oelLiter") }], preise: [...(v.wpEigen ? [] : Heizkosten.teile(HP.kw).filter(t => !t[3]).map(t => ({ name: "In der Wärmepumpe: " + t[0], wert: Math.round(t[1]), einheit: "€", art: "Richtpreis", text: t[2].q, quelle: t[2].q }))), { name: "davon Elektroanschluss und Fundament der Wärmepumpe", wert: langTeil("wp", v.wpPreis), einheit: "€", art: "Richtpreis", text: "Steckt im Preis der Wärmepumpe, hält 50 Jahre", quelle: "VZ Rheinland-Pfalz, Stand Juli 2026" }, { name: "davon Abgasleitung bei Gas oder Öl", wert: LANG.gas, einheit: "€", art: "Richtpreis", text: "Steckt im Preis der Heizung, hält 50 Jahre", quelle: "600 bis 1.500 €, co2online, Stand Mai 2026" }, pWp, pGas, { name: "Ölheizung mit Einbau", wert: v.oelPreis, einheit: "€", von: "oel", richt: HP.oelPreis, text: `Richtpreis für ${fmt(HP.kw, 1)} kW Heizlast`, setze: setze("oelPreis") }],
+      varianten: ["wp", "gas", "oel"].map(k => ({ name: nm[k], posten: teile(r, xH, k), kumuliert: r.jahre.map(x => x[k]) })), hinweis: `Förderung nach den Angaben im Rechner: ${eur(r.foe.betrag)}. Neue Heizkörper und Leitungen sind nicht enthalten.` }; }
+  const d = dRechne(v); if (!d.irgend) return { leer: "Wähle im Rechner unter „Dämmen und Fenster“ aus, was gemacht wird. Dann vergleicht die Tafel mit und ohne Dämmung." };
+  // Dämmstärke: je Bauteil von „nicht dämmen“ bis 36 cm, mit Wärmepumpe und mit Gasheizung
+  const erg = q => { const F = dFall(q, false), dam = [{ name: "Dämmung", art: "einmal", mf: q.kosten - q.foe }, { name: "Ersatz der Dämmung", art: "einmal", mf: q.ers + q.glas1 }, { name: "Rest", art: "ende", mf: -q.rest }], x1 = { ...xH, waerme: q.w1, wpJaz: F.b.jaz, wpStrom: F.b.preis, wpGrund: F.b.grund, wpPreis: v.wpPreis - q.wpKleiner + q.hk1, ...kleiner(q) };
+    return [{ name: "Mit Wärmepumpe", posten: [...teile(F.r1, x1, "wp"), ...dam, ...(F.hkZ1 ? [{ name: "Rest", art: "ende", mf: F.hkZ1 }] : [])] }, { name: "Mit Gasheizung", posten: [...teile(F.r1, x1, "gas"), ...dam] }]; };
+  const optimum = Object.entries(DICK).filter(([k, q]) => DV[q[0]] && DV[k] > D.Ziel[k]).map(([k, [m, , , , uMax, name]]) => { const cm0 = Math.ceil(dickCm(DV[k], uMax)), soll = Math.ceil(dickCm(DV[k], D.Ziel[k] + .0049)), ist = DV.cm?.[k] || soll;
+    return { name: `Dämmstärke: ${name}`, einheit: "cm", achse: "Dämmstärke in cm", ohne: true, nullwort: "ohne Dämmung", ...(cm0 > 2 ? { luecke: { bis: cm0, fest: DICK[k][2] / (DICK[k][2] + DICK[k][3] * cm0), wofuer: k === "uw" ? ["Gerüst,", "Putz und Arbeit."] : ["Arbeit", "und Nebenkosten."] } } : {}), x: [0, ...new Set([...Array.from({ length: 19 }, (_, i) => 2 * i).filter(x => x >= cm0), cm0, soll])].sort((a, b) => a - b), ist, worte: c => c ? `${fmt(c)} cm Dämmung` : "Nicht dämmen", kurzwort: c => c ? `${fmt(c)} cm` : "nicht dämmen",
+      reihen: c => erg(c ? dRechne(v, DV, { ...DV.cm, [k]: c }) : dRechne(v, { ...DV, [m]: false })), neben: { kopf: ["U-Wert", "Kosten"], zeile: c => [fmt(c ? dickU(DV[k], c) : DV[k], 2), c ? eur(dickPreis(k, c)) : "–"] },
+      setze: c => { if (c) DV.cm = { ...DV.cm, [k]: c }; else { DV[m] = false; $("d_" + m).checked = false; } dSchaetze(); run(); },
+      hinweis: `Gerechnet zusammen mit den anderen Maßnahmen, die du gewählt hast. Einzeln gerechnet kommt etwas anderes heraus, weil dann die Förderung und die kleineren Heizkörper ganz auf diese Maßnahme fallen. Unter ${cm0} cm erlaubt das Gebäudemodernisierungsgesetz (Anlage 7) nicht, wenn das Bauteil erneuert wird. Ab ${soll} cm wird gefördert, solange der Höchstbetrag nicht ausgeschöpft ist. Der Preis enthält auch Gerüst, Putz und Anstrich. Muss das ohnehin gemacht werden, zählt nur der Mehrpreis für die Dämmung, und Dämmen lohnt sich viel eher. Dämmstoff mit 0,035 W/(mK), Mehrpreis je cm nach dem Institut Wohnen und Umwelt.` }; });
+  const D0 = dFall(d, false), geo = dGeo(DV.fl, DV.g), dam = [{ name: "Dämmung und Fenster", art: "einmal", mf: d.kosten }, { name: "Förderung der Dämmung", art: "einmal", mf: -d.foe }, { name: "Restwert der Dämmung", art: "ende", mf: -d.rest }, ...(d.ers > 0 ? [{ name: "Ersatz der Dämmung", art: "einmal", mf: d.ers }] : [])], scheiben = g => g > 0 ? [{ name: "Blinde Scheiben tauschen", art: "einmal", mf: g }] : [];
+  const x0 = { ...xH, wpJaz: D0.a.jaz, wpStrom: D0.a.preis, wpGrund: D0.a.grund, wpPreis: v.wpPreis + d.hk0 }, x1 = { ...xH, waerme: d.w1, wpJaz: D0.b.jaz, wpStrom: D0.b.preis, wpGrund: D0.b.grund, wpPreis: v.wpPreis - d.wpKleiner + d.hk1, ...kleiner(d) };
+  const kum = (r, k, an, ende) => r.jahre.map((x, n) => x[k] + an + (an ? d.ersBis(n) + d.glBis1(n) : d.glBis0(n)) + (n === N ? ende : 0));
+  const hk = h => h ? [...(d.hkErs ? [{ name: "Ersatz der Heizkörper", art: "einmal", mf: h * d.hkErs }] : []), { name: "Restwert der Heizkörper", art: "ende", mf: -h * d.rf }] : [], bau = (k, n, A, text, von) => A ? [{ name: `${n}, ${fmt(A)} m²`, wert: DV[k] / A, einheit: "€/m²", text, von, setze: x => { Tafel.feld("d_" + k, Math.round(x * A)); run(); } }] : [];
+  return { optimum, projekt, energie, preise: [...bau("kWand", "Fassade", DV.mWand ? geo.aw : 0, "Wärmedämmverbundsystem 160 bis 200 € je m²", "daemmung"), ...bau("kDach", "Oberste Decke", DV.mDach ? geo.ad : 0, "Oberste Geschossdecke 40 bis 80 € je m², Dach bis 200 €", "daemmung"),
+      ...bau("kFen", "Fenster", DV.mFen ? geo.af : 0, "Dreifachverglasung ab 350 € in Kunststoff, ab 680 € in Aluminium je m²", "fenster"), ...bau("kKel", "Kellerdecke", DV.mKel ? geo.ak : 0, "22 bis 66 € je m²", "daemmung"), { name: "Blinde Scheibe tauschen", wert: DV.glP, einheit: "€/m²", text: `${fmt(DV.glN)} % der neuen und ${fmt(DV.glA)} % der alten Scheiben in 25 Jahren`, art: DV.glP === 180 ? "Richtpreis" : "eigener Wert", quelle: "blauarbeit.de, Stand September 2026: 150 bis 400 € je Scheibe; Anteil nach Lingnell 2007, nach 25 Jahren Schätzung", setze: x => { Tafel.feld("d_glP", x); } }, pWp, pGas],
+    varianten: [{ name: "Wärmepumpe, ungedämmt", posten: [...teile(D0.r0, x0, "wp"), ...scheiben(d.glas0), ...hk(d.hk0)], kumuliert: kum(D0.r0, "wp", 0, D0.hkZ0) }, { name: "Wärmepumpe, gedämmt", posten: [...teile(D0.r1, x1, "wp"), ...dam, ...scheiben(d.glas1), ...hk(d.hk1)], kumuliert: kum(D0.r1, "wp", d.kosten - d.foe, D0.hkZ1 - d.rest) }, { name: "Gas, ungedämmt", posten: [...teile(D0.r0, x0, "gas"), ...scheiben(d.glas0)], kumuliert: kum(D0.r0, "gas", 0, 0) }, { name: "Gas, gedämmt", posten: [...teile(D0.r1, x1, "gas"), ...dam, ...scheiben(d.glas1)], kumuliert: kum(D0.r1, "gas", d.kosten - d.foe, -d.rest) }],
+    hinweis: "Die Flächen schätzt der Rechner aus Wohnfläche und Geschossen. Die Wärmepumpe enthält größere Heizkörper, wenn sie nötig sind." };
+} });
+</script>
 <script src="../info.js"></script>
 <script src="info-texte.js"></script>
 <script>try { run(); } catch (e) {}</script>
@@ -817,5 +1101,20 @@ run();
   addEventListener("afterprint", () => { document.body.classList.remove("druck-teil"); document.querySelectorAll(".druck-dieser").forEach(e => e.classList.remove("druck-dieser")); const r = document.documentElement; alt === null ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", alt); zu.forEach(d => d.open = false); });
 })();</script>
 <script src="../satz.js" defer></script>
+<script src="../tools-buchlinks.js"></script>
+<script id="druck-js">(() => {
+  let alt = null, zu = [];
+  addEventListener("beforeprint", () => {
+    const r = document.documentElement; alt = r.getAttribute("data-theme"); r.setAttribute("data-theme", "light");
+    zu = [...document.querySelectorAll("details:not([open])")].filter(d => d.querySelector("input,select") && !d.closest("#quellen,#fragen")); zu.forEach(d => d.open = true);
+    if (!document.querySelector(".druckkopf")) { const k = document.createElement("div"); k.className = "druckkopf";
+      k.textContent = `${document.title} · Ausdruck vom ${new Date().toLocaleDateString("de-DE")} · ${location.href.split("#")[0]}`; document.body.prepend(k); }
+  });
+  // Steuerrechner: jeden Rechner-Teil einzeln drucken
+  document.querySelectorAll("section.block[id]").forEach(sec => { const h = sec.querySelector("h2"); if (!h || !sec.querySelector(".calc, form")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "teil-druck"; b.textContent = "Diesen Teil drucken";
+    b.onclick = () => { document.body.classList.add("druck-teil"); sec.classList.add("druck-dieser"); print(); }; h.after(b); });
+  addEventListener("afterprint", () => { document.body.classList.remove("druck-teil"); document.querySelectorAll(".druck-dieser").forEach(e => e.classList.remove("druck-dieser")); const r = document.documentElement; alt === null ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", alt); zu.forEach(d => d.open = false); });
+})();</script>
 </body>
 </html>

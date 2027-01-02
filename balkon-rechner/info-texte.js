@@ -28,7 +28,7 @@
     steuer: e("Mit einem Sensor am Stromzähler gibt der Speicher genau so viel ab, wie gerade gebraucht wird. Ohne Sensor gibt er eine feste Leistung ab, dann geht manches ungenutzt ins Netz."),
     grund: e("Wie viel Watt der Speicher ohne Sensor gleichmäßig abgibt. Etwa so viel, wie Kühlschrank, Router und Geräte im Bereitschaftsbetrieb immer brauchen."),
     tarif: e("Fester Preis: jede kWh kostet gleich viel. Dynamisch: der Preis folgt der Strombörse, Stunde für Stunde.", MARKT),
-    fest: e("Was eine kWh in deinem Stromvertrag kostet, mit allem."),
+    fest: e("Was eine kWh in deinem Stromvertrag kostet, ohne den Grundpreis."),
     netz: e("Beim dynamischen Tarif: was der Netzbetreiber je kWh bekommt, ohne Mehrwertsteuer."),
     abg: e("Beim dynamischen Tarif: Stromsteuer, Konzessionsabgabe und Umlagen je kWh, ohne Mehrwertsteuer.", STR),
     aufs: e("Was der Anbieter beim dynamischen Tarif zusätzlich zum Börsenpreis verlangt."),

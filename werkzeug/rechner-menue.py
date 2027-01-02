@@ -74,10 +74,10 @@ h1,h2,h3{break-after:avoid}
 @media (max-width:640px){.sitenav .sn-links{gap:2px 14px;font-size:14px}.sitenav .sn-logo span{display:none}}
 </style>'''
 def nav(cur, flush):
-    links = [('../', 'Start'), ('../steuerrechner/', 'Steuerrechner'), ('../eauto-rechner/', 'E-Auto-Rechner'), ('../heizungsrechner/', 'Heizung und Dämmung'), ('../energie-rechner/', 'Energie-Rechner'), ('../balkon-rechner/', 'Balkon-Rechner'), ('../gesundheitsrechner/', 'Gesundheitsrechner'), ('../ueber-mich.html', 'Über mich')]
+    links = [('../', 'Start'), ('../steuerrechner/', 'Steuerrechner'), ('../haus/', 'Mein Haus'), ('../eauto-rechner/', 'E-Auto-Rechner'), ('../heizungsrechner/', 'Heizung und Dämmung'), ('../energie-rechner/', 'Energie-Rechner'), ('../balkon-rechner/', 'Balkon-Rechner'), ('../gesundheitsrechner/', 'Gesundheitsrechner'), ('../ueber-mich.html', 'Über mich')]
     a = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if t == cur else ""}>{t}</a>' for h, t in links)
     return (f'<nav class="sitenav{" flush" if flush else ""}" aria-label="Hauptmenü"><div class="sn-in"><a class="sn-logo" href="../" aria-label="Mut zur Zukunft, zur Startseite">{LOGO}<span>Mut zur <b>Zukunft</b></span></a>'
-            f'<div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a>{a}<button type="button" class="sn-druck" onclick="print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>')
+            f'<div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a>{a}<button type="button" class="sn-druck" onclick="window.Bericht ? Bericht.auf() : print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>')
 HINWEIS = ('<div class="sitehinweis" role="note"><p><b>Prototyp, noch nicht unabhängig geprüft.</b> Dieser Rechner ist ein vereinfachtes Modell zum Buch „Wir können uns die Zukunft leisten“. '
            'Die Ergebnisse sind Größenordnungen, können Fehler enthalten und ersetzen keine ärztliche, Steuer-, Rechts-, Finanz- oder Energieberatung. '
            'Alle Angaben ohne Gewähr. <a href="../impressum.html#haftung">Haftungsausschluss</a></p></div>')

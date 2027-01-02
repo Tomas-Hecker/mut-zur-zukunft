@@ -1,0 +1,15 @@
+/* Teile der HeCoAir-Gestaltung, die die Rechner brauchen (Kurzanleitung, große Bildschirme), in den Farben dieser Seite. Erzeugt von werkzeug/hecoair-abgleich.py */
+.anleitung { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #e0a52b; border-radius: 6px; font: 400 15.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); margin: 0 0 14px }
+.anleitung > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none }
+.anleitung > summary::-webkit-details-marker { display: none }
+.anleitung > summary::before { content: "\25B8"; display: inline-block; width: 1.2em; color: var(--muted) }
+.anleitung[open] > summary::before { content: "\25BE" }
+.anleitung .al-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 32px; padding: 4px 18px 18px }
+.anleitung h2 { font-size: 16px !important; line-height: 1.3; margin: 0 0 4px !important }
+.anleitung p, .anleitung li { margin: 0 0 6px; max-width: 62ch; font-size: 15.5px; color: var(--fg) }
+.anleitung ul, .anleitung ol { margin: 0; padding-left: 1.25em }
+@media print { .anleitung { display: none } }
+@media screen and (min-width: 1400px) {
+  .cockpit { grid-template-columns: clamp(320px, 22vw, 440px) minmax(0, 1fr) clamp(320px, 21vw, 430px) !important; gap: 20px }
+  :is(#c_ort, #g_ort).row2 { grid-template-columns: minmax(0, 1fr) } #c_ort .f, #c_ort .f > * { max-width: none }
+}
