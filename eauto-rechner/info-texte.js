@@ -39,6 +39,7 @@
     "Verbrenner gesamt": e("Alles, was der Verbrenner über die ganze Nutzungsdauer kostet: Kauf, Sprit, Steuer, Versicherung und Werkstatt, zusammengezählt. Darunter steht, was das je 100 km sind."),
     "Elektroauto gesamt": e("Alles, was das Elektroauto über die ganze Nutzungsdauer kostet: Kauf, Wallbox, Strom, Steuer, Versicherung und Werkstatt, abzüglich THG-Prämie. Darunter steht, was das je 100 km sind."),
     "Energie je 100 km": e("Was Sprit und Strom für 100 km kosten, heute. Beim Strom ist der Mix aus Laden zu Hause und unterwegs eingerechnet, mit Ladeverlusten.", K10),
+    "Tanken / Laden je 100 km": e("Was 100 km an Sprit kosten (erste Zahl) und was sie an Strom kosten (zweite Zahl), zu Preisen von heute. Beim Strom ist der Mix aus deinen Ladeorten eingerechnet, mit Ladeverlusten.", K10),
     "Kfz-Steuer E-Auto": e("Bis zu diesem Jahr zahlt das Elektroauto keine Kfz-Steuer, danach den Betrag, den du eingetragen hast."),
   });
   Info.texte("#cumT", { "": e("Die Linien zählen alle Kosten seit dem Kauf zusammen. Am Anfang liegt das Elektroauto höher, weil es teurer ist. Weil jeder Kilometer billiger ist, holt es auf. Wo sich die Linien kreuzen, hat es sich bezahlt gemacht. Im letzten Jahr fallen beide Linien senkrecht: Dann wird das Auto verkauft und der Restwert abgezogen.") });

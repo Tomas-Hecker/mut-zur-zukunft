@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Wetterdaten weltweit</title>
+<meta name="description" content="Stündliche Wetterdaten für jeden Ort der Erde: Temperatur, Feuchte, Wind und Sonne als Excel-Datei, mit Lagekarte. Auf Wunsch rechnen alle Rechner mit diesem Ort. Kostenlos.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../schriften/schriften.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip;padding:28px max(16px,env(safe-area-inset-left,0px)) 40px;background:var(--bg)}
+main,.kopf,.sitehinweis,.anleitung{max-width:1180px;margin-inline:auto}.anleitung{margin-bottom:18px}
+.kopf{margin-bottom:18px}.kopf h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 8px}.kopf p{margin:0;max-width:70ch}.kopf .eyebrow{font-size:12.5px;text-transform:uppercase}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px;max-width:75ch}.note{font-size:14px;color:var(--muted)}
+button:not(.ib):not(.x),.knopf{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--fg);display:inline-flex;align-items:center;text-decoration:none}
+button:not(.ib):not(.x):hover{border-color:var(--hc-oliv)}button:disabled{opacity:.5;cursor:default}
+button.haupt.haupt.haupt{background:var(--hc-gruen);border-color:var(--hc-gruen);color:#fff;font-weight:600}
+input,select{font:inherit;color:inherit;width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--field);padding:6px 10px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--hc-oliv);flex:none}
+:focus-visible{outline:3px solid var(--hh);outline-offset:1px}
+label,legend{font-weight:500}fieldset{border:0;padding:0;margin:0}
+.oben{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:12px}.oben input{font-size:19px;min-height:52px}
+.zoom{display:flex}.zoom button:not(.x){border-radius:0;margin-left:-1px;min-height:52px}.zoom button:first-child{border-radius:4px 0 0 4px}.zoom button:last-child{border-radius:0 4px 4px 0}
+[aria-pressed=true]:not(.x),.seg input:checked+span{background:var(--sel)!important;border-color:var(--hc-oliv)!important}
+#karte{display:block;width:100%;border:1px solid var(--line);border-radius:6px;touch-action:manipulation}
+#lage{margin:8px 0 0}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,150px)) auto;gap:10px;align-items:end;margin:8px 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}.seg label{position:relative;display:block;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;height:100%}.seg span{display:block;height:100%;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:10px 12px}.seg small{display:block;font-weight:400;color:var(--muted);font-size:14px;line-height:1.35}.seg input:focus-visible+span{outline:3px solid var(--hh);outline-offset:1px}
+.jahre{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.jahre label{width:120px}
+#stand{border-left:4px solid var(--hc-oliv);background:var(--hl);padding:8px 12px;margin:0;max-width:none}#stand.schlecht{border-color:var(--hc-orange)}#stand:empty{display:none}
+.tasten{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.kz{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:12px 0}.kz div{background:var(--panel);padding:10px 12px}.kz span{display:block;font-size:14px;color:var(--muted);line-height:1.3}.kz b{font-size:21px;font-weight:600;white-space:nowrap}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bild{position:relative}.bild svg{display:block;width:100%;overflow:visible}.bild text{font-size:13px;fill:var(--muted);font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px rgb(0 0 0/.16);padding:6px 10px;font-size:14px;white-space:nowrap;z-index:5}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600}tr.sum td{font-weight:700}
+.anb td,.anb th{text-align:left}.anb td:first-child{font-weight:600}
+.alle{display:flex;gap:10px;align-items:flex-start;padding:12px;background:var(--hl);border-radius:6px;font-weight:500}.alle small{display:block;font-weight:400;color:var(--muted)}
+details>summary{cursor:pointer;padding:8px 0;font-weight:600}
+.sitehinweis p{padding:12px 16px;font-size:15px;max-width:none}
+@media(max-width:800px){.zwei,.oben{grid-template-columns:minmax(0,1fr)}.zoom button:not(.x){flex:1;justify-content:center;padding:6px 4px;min-height:44px}.seg{grid-template-columns:minmax(0,1fr)}.hand{grid-template-columns:1fr 1fr}}
+.satz{font-size:19px;line-height:1.45;margin:4px 0 14px;max-width:46em}details.tief{border-top:1px solid var(--line)}details.tief:last-of-type{border-bottom:1px solid var(--line)}details.tief>summary{min-height:44px;display:flex;align-items:center;gap:8px}details.tief>summary::before{content:"▸";color:var(--muted)}details.tief[open]>summary::before{content:"▾"}details.tief>summary::-webkit-details-marker{display:none}details.tief[open]{padding-bottom:16px}.echt{display:block;position:relative;cursor:pointer;max-width:420px}.echt input{position:absolute;opacity:0;inset:0;height:100%}.echt span{display:block;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:10px 12px}.echt small{display:block;font-weight:400;color:var(--muted);font-size:14px}.echt input:checked+span{background:var(--sel);border-color:var(--hc-oliv)}.echt input:focus-visible+span{outline:3px solid var(--hh);outline-offset:1px}
+.kz{background:none!important;border:0!important;gap:1px;padding:1px}.kz>div{outline:1px solid var(--line)}
+</style>
+<style id="sitenav-css">
+.sitenav{background:#12372a;color:#fbf8f1;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sitenav{background:#0a1913}}
+:root[data-theme="dark"] .sitenav{background:#0a1913}
+.sitenav.flush{margin:-28px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:10px max(16px, env(safe-area-inset-left, 0px));display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.sitenav a{color:#fbf8f1;text-decoration:none}
+.sitenav .sn-logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.sitenav .sn-logo b{color:#f2b33d;font-weight:800}
+.sitenav .sn-links{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.sitenav .sn-links a{padding:5px 0;border-bottom:2px solid transparent}
+.sitenav .sn-links a:hover,.sitenav .sn-links a[aria-current]{border-color:#f2b33d}
+.sitenav .sn-links a.sn-buch{background:#f2b33d;color:#12372a;border:0;border-radius:999px;padding:6px 14px;font-weight:700}
+.sitenav .sn-links a.sn-buch:hover{background:#ffc75a}
+.sitenav a:focus-visible{outline:2px solid #f2b33d;outline-offset:3px}
+.sitehinweis{max-width:1180px;margin:28px auto 8px;padding:0 max(16px, env(safe-area-inset-left, 0px));font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sitehinweis p{max-width:none;margin:0;padding:10px 14px;border:1px solid #e0a52b;border-left-width:5px;border-radius:8px;background:#fff6dd;color:#3d2e05}
+.sitehinweis b{color:#7a4f00}
+.sitehinweis a{color:inherit;text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sitehinweis p{background:#2e2410;color:#f3e6c4;border-color:#a8790f}:root:not([data-theme="light"]) .sitehinweis b{color:#f2b33d}}
+:root[data-theme="dark"] .sitehinweis p{background:#2e2410;color:#f3e6c4;border-color:#a8790f}
+:root[data-theme="dark"] .sitehinweis b{color:#f2b33d}
+.sitenav .sn-links button.sn-druck{font:inherit;color:#fbf8f1;background:none;border:1px solid rgba(251,248,241,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.sitenav .sn-links button.sn-druck:hover{border-color:#f2b33d}
+.druckkopf{display:none}
+.teil-druck{font:600 13px system-ui,sans-serif;border:1px solid currentColor;border-radius:999px;padding:4px 12px;background:none;color:inherit;opacity:.75;cursor:pointer;margin:0 0 10px}
+.teil-druck:hover{opacity:1}
+@media print{
+@page{margin:14mm 12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff!important}
+#quellen,#fragen,#idee{display:none!important}
+body.druck-teil main > section:not(.druck-dieser){display:none!important}
+body.druck-teil header.top{display:none!important}
+.teil-druck{display:none!important}
+.sitenav,footer,.mbar,.tip,.ttip,.presets,.seg,button,.sn-druck{display:none!important}
+.druckkopf{display:block;font:12px/1.4 system-ui,sans-serif;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:12px}
+.panel,.main > .panel{position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}
+svg,table,.verdict,.tile,.sitehinweis{break-inside:avoid}
+h1,h2,h3{break-after:avoid}
+.sitehinweis{max-width:none!important;margin:20px 0 0!important;padding:0!important;font-size:11.5px}
+.sitehinweis p{background:#fff6dd!important;color:#3d2e05!important;border-color:#e0a52b!important}
+.sitehinweis b{color:#7a4f00!important}
+}
+/* Große Bildschirme: ganze Breite nutzen */
+@media (min-width:1240px){.wrap,.sitenav .sn-in,.sitehinweis{max-width:none!important}.sitenav .sn-in,.sitehinweis{padding-left:max(32px, env(safe-area-inset-left, 0px));padding-right:max(32px, env(safe-area-inset-right, 0px))}}
+/* Cockpit (Energie, E-Auto, Heizung): Eingaben links, Ergebnis rechts, beide Spalten bleiben stehen und scrollen einzeln */
+@media (min-width:1200px) and (min-height:620px){
+.sitenav.flush ~ .wrap{gap:14px}
+.sitenav.flush ~ .wrap > header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:end}
+.sitenav.flush ~ .wrap > header > *{grid-column:1/-1}
+.sitenav.flush ~ .wrap > header > h1{grid-column:1}
+.sitenav.flush ~ .wrap > header > .lead{grid-column:2}
+.sitenav.flush ~ .wrap > header h1{font-size:26px;max-width:22em}
+.sitenav.flush ~ .wrap > header .lead{font-size:13.5px;line-height:1.45;margin:0}
+.sitenav.flush ~ .wrap .main{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.sitenav.flush ~ .wrap .main > .panel{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:14px;gap:12px;scrollbar-width:thin}
+.sitenav.flush ~ .wrap .main .f label{font-size:12.5px}
+.sitenav.flush ~ .wrap .main .f input,.sitenav.flush ~ .wrap .main .f select{font-size:14px;padding:4px 8px}
+.sitenav.flush ~ .wrap .main .f small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitenav.flush ~ .wrap .main .row2{gap:8px}
+.sitenav.flush ~ .wrap .main h2{font-size:18px}
+.sitenav.flush ~ .wrap .main h3{font-size:15px}
+.sitenav.flush ~ .wrap .main .verdict{font-size:15.5px;padding:10px 14px}
+.sitenav.flush ~ .sitehinweis{margin-bottom:10px}
+.sitenav.flush ~ .sitehinweis p{padding:6px 12px;font-size:12.5px}
+}
+@media (max-width:640px){.sitenav .sn-links{gap:2px 14px;font-size:14px}.sitenav .sn-logo span{display:none}}
+</style>
+<link rel="stylesheet" href="../rechner-zusatz.css">
+</head><body>
+<nav class="sitenav flush" aria-label="Hauptmenü"><div class="sn-in"><a class="sn-logo" href="../" aria-label="Mut zur Zukunft, zur Startseite"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="3"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="4" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mut zur <b>Zukunft</b></span></a><div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a><a href="../">Start</a><a href="../steuerrechner/">Steuerrechner</a><a href="../haus/">Mein Haus</a><a href="../eauto-rechner/">E-Auto-Rechner</a><a href="../heizungsrechner/">Heizung und Dämmung</a><a href="../energie-rechner/">Energie-Rechner</a><a href="../balkon-rechner/">Balkon-Rechner</a><a href="../gesundheitsrechner/">Gesundheitsrechner</a><a href="../ueber-mich.html">Über mich</a><button type="button" class="sn-druck" onclick="window.Bericht ? Bericht.auf() : print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>
+<div class="kopf"><p class="eyebrow">Wetterdaten</p><h1>Wetterdaten weltweit</h1><p>Ort wählen, Karte ansehen, Stundenwerte als Excel-Datei laden. Auf Wunsch rechnen alle Rechner mit diesem Ort.</p></div>
+<details class="anleitung"><summary>Kurzanleitung</summary><div class="anl">
+<div><h2>Wofür ist die Seite da?</h2><p>Sie liefert für jeden Ort der Erde Temperatur, Feuchte, Luftdruck, Wind und Sonne, Stunde für Stunde über ein ganzes Jahr.</p></div>
+<div><h2>So gehst du vor</h2><ol><li>Ort oder deutsche Postleitzahl eingeben, oder in die Karte klicken.</li><li>Wetter wählen. „Nächste 10 Jahre“ passt für Energie und Kosten, „Heißer Sommer“ zum Prüfen von Hitzeschutz und Kühlung.</li><li>Excel-Datei laden oder den Ort für alle Rechner übernehmen.</li></ol></div>
+<div><h2>Das solltest du wissen</h2><ul><li>Oben steht das Wichtigste. Mehr Zahlen, Diagramme und die Methode findest du in den Zeilen zum Aufklappen.</li><li>Niemand kann das Wetter einzelner Tage in den nächsten Jahren vorhersagen. Die Daten zeigen, womit im Mittel zu rechnen ist.</li><li>Das kleine „i“ erklärt, wie die Daten entstehen und wie unsicher sie sind.</li></ul></div>
+</div></details>
+<main>
+<section aria-label="Ort">
+<div class="oben"><div><label for="ort">Ort oder Postleitzahl</label><input id="ort" placeholder="z. B. Mailand, Dubai oder 65510"></div>
+<div class="zoom" role="group" aria-label="Kartenausschnitt"><button type="button" data-st="0">Welt</button><button type="button" data-st="1">Kontinent</button><button type="button" data-st="2">Land</button><button type="button" data-st="3">Region</button></div></div>
+<svg id="karte"></svg>
+<p id="lage"></p>
+<details><summary>Koordinaten von Hand eingeben</summary><form class="hand" id="hand"><label>Breite in °<input id="h_lat" inputmode="decimal" required></label><label>Länge in °<input id="h_lon" inputmode="decimal" required></label><label>Uhrzeit: UTC +/− h<input id="h_tz" inputmode="decimal" required></label><button>Übernehmen</button></form><p class="note">Nord und Ost sind positiv, Süd und West negativ. Die Uhrzeit ist die Normalzeit ohne Sommerzeit, in Mitteleuropa 1.</p></details>
+</section>
+<section aria-label="Zeitraum">
+<fieldset><legend><h2 id="zt" style="display:inline">Welches Wetter?</h2></legend>
+<div class="seg"><label><input type="radio" name="zr" value="zehn"><span><span id="a_zehn" style="all:unset"></span><small id="s_zehn"></small></span></label>
+<label><input type="radio" name="zr" value="bisher"><span><span id="a_bisher" style="all:unset"></span><small id="s_bisher"></small></span></label>
+<label><input type="radio" name="zr" value="heiss"><span><span id="a_heiss" style="all:unset"></span><small id="s_heiss"></small></span></label>
+</div></fieldset>
+<details id="tief_z"><summary>Mehr Auswahl: wirkliche Jahre ab 2002</summary><label class="echt"><input type="radio" name="zr" value="real"><span>Wirkliche Jahre<small>So war das Wetter, Jahr für Jahr. Zum Nachrechnen von Verbräuchen.</small></span></label>
+<div class="jahre" id="jahre" hidden><label>Von<select id="j0"></select></label><label>Bis<select id="j1"></select></label><button type="button" id="los">Abrufen</button></div></details>
+<p id="stand" role="status"></p>
+</section>
+<section id="erg" hidden aria-label="Ergebnis">
+<h2 id="et"></h2>
+<p id="satz" class="satz"></p>
+<div class="kz" id="kz"></div>
+<div class="tasten"><button type="button" class="haupt" id="xl">Als Excel-Datei laden</button></div>
+<label class="alle"><input type="checkbox" id="alle"><span>Alle Rechner mit diesem Wetter rechnen lassen<small id="alle_s">Gilt, bis du den Browser-Tab schließt. Du kannst den Ort in jedem Rechner ändern.</small></span></label>
+<div class="tasten" id="links" hidden></div>
+<h3>Temperatur im Monat in °C</h3><p class="note">Linie: Mittel. Fläche: von der kältesten bis zur wärmsten Stunde.</p><div class="bild" id="b_t"></div>
+<details class="tief"><summary>Mehr Zahlen: Heizen, Feuchte, Sonne und Monatswerte</summary>
+<div class="kz" id="kz2"></div>
+<h3>Sonne im Monat in kWh/m²</h3><p class="note">Globalstrahlung auf eine waagerechte Fläche.</p><div class="bild" id="b_g"></div>
+<h3>Monatswerte</h3><div class="scroll"><table id="mt"></table></div></details>
+<details class="tief" id="jv" hidden><summary>Jedes Jahr ist anders: letzte 20 Jahre und Prognose</summary><p class="note">Jahresmittel der Temperatur in °C. Punkte: einzelne Jahre. Dunkle Linie: bisheriges Wetter. Farbige Linie mit Fläche: Prognose mit Spanne.</p><div class="bild" id="b_j"></div><div class="scroll"><table id="jt" class="anb"></table></div><p class="note" id="jx"></p></details>
+<details class="tief"><summary>Andere Dateiformate und Quelle</summary><div class="tasten"><button type="button" id="csv">Als CSV laden</button><button type="button" id="epw">Als EPW für Simulationen laden</button></div><p class="note" id="qu"></p></details>
+</section>
+<section>
+<h2>So entsteht das Wetter der nächsten 10 Jahre</h2>
+<p>Wir nehmen ein typisches Jahr mit echten Stunden und erhöhen die Temperatur um die Erwärmung, die bis dahin zu erwarten ist. Einzelne Tage kann niemand so weit vorhersagen, das mittlere Wetter schon.</p>
+<details class="tief"><summary>Die Methode in drei Schritten</summary>
+<ol><li><b>Typisches Jahr nach Norm.</b> Die ISO 15927-4 beschreibt, wie aus langen Messreihen ein Referenzjahr für den Heiz- und Kühlbedarf entsteht: Für jeden Monat wird ein wirklicher Monat gewählt, der dem langjährigen Verlauf am nächsten kommt. PVGIS der Europäischen Kommission macht das mit 19 Jahren, 2005 bis 2023.</li>
+<li><b>Erwärmung je Monat und Region.</b> 34 Klimamodelle zeigen, wie viel stärker sich eine Region in jedem Monat erwärmt als die Erde im Mittel. In Mitteleuropa ist es im Jahr rund das 1,3-Fache, im August das 1,6-Fache. Das nehmen wir mal der weltweiten Erwärmung von 0,27 °C je Jahrzehnt.</li>
+<li><b>Abgleich mit den letzten zehn Jahren am Ort.</b> War es dort wärmer oder kälter, als die Modelle sagen, geht die Hälfte dieses Unterschieds ein.</li></ol>
+<p>Relative Feuchte, Wind und Sonne bleiben wie im typischen Jahr. Wärmere Luft enthält dadurch mehr Wasser, das ist für Kühlung und Entfeuchtung wichtig.</p>
+</details>
+<details class="tief"><summary>Reicht nicht der Durchschnitt der letzten 5 oder 10 Jahre?</summary>
+<p>Er ist besser als ein einzelnes Jahr, hinkt der Erwärmung aber hinterher. Wir haben es im Rückblick geprüft: Was hätte man für die jeweils folgenden zehn Jahre vorhergesagt, und wie weit lag das im Jahresmittel daneben?</p>
+<div class="scroll"><table class="anb"><thead><tr><th>Prognose aus</th><th>Fehler weltweit</th><th>Fehler in Europa</th></tr></thead><tbody>
+<tr><td>nur dem letzten Jahr</td><td>0,45 °C</td><td>0,67 °C</td></tr>
+<tr><td>typischem Jahr ohne Erwärmung</td><td>0,38 °C</td><td>0,53 °C</td></tr>
+<tr><td>Mittel der letzten 10 Jahre</td><td>0,35 °C</td><td>0,41 °C</td></tr>
+<tr><td>Mittel der letzten 5 Jahre</td><td>0,33 °C</td><td>0,36 °C</td></tr>
+<tr><td><b>typischem Jahr, Erwärmung und letzten 10 Jahren (hier genutzt)</b></td><td><b>0,18 °C</b></td><td><b>0,19 °C</b></td></tr></tbody></table></div>
+<p class="note">Acht Zeiträume von 1991 bis 2007, 54 Regionen der Erde, Beobachtungen W5E5. Die Klimamodelle sind neuer als diese Jahre, und die Höhe der weltweiten Erwärmung war im Rückblick bekannt. Das macht den Vergleich etwas zu günstig.</p>
+</details>
+<details class="tief"><summary>Warum gibt es zusätzlich den heißen Sommer?</summary>
+<p>Ein typisches Jahr zeigt das Mittel, keine Extreme. Das sagt auch die Norm: Für extreme Jahre ist sie nicht gedacht. Ob ein Raum in der Hitze kühl bleibt, zeigt erst ein wirklich heißer Sommer. Hier ist es das Jahr mit den wärmsten drei Sommermonaten der letzten 20 Jahre, je Monat auf den Ort abgeglichen und um die Erwärmung seither erhöht.</p>
+</details>
+<details class="tief"><summary>Wie sicher ist das?</summary>
+<p>Dass es wärmer wird, ist sicher, wie viel genau nicht. Die farbige Fläche im Bild „Jedes Jahr ist anders“ zeigt, wo acht von zehn Klimamodellen liegen. Einzelne Jahre liegen auch außerhalb. In Westeuropa sind die heißesten Tage bisher stärker wärmer geworden als in fast allen Modellen. Rechne Kühlung deshalb immer auch mit dem heißen Sommer.</p>
+<p>Für Nachweise nach einer Norm oder einem Gesetz gelten die dort vorgeschriebenen Klimadaten. Die ISO 15927-4 von 2005 ist gültig und wird seit Februar 2026 überarbeitet.</p>
+</details>
+<details class="tief"><summary>Welche Anbieter wurden verglichen?</summary>
+<div class="scroll"><table class="anb"><thead><tr><th>Quelle</th><th>Stärke</th><th>Schwäche</th><th>Hier genutzt</th></tr></thead><tbody>
+<tr><td>PVGIS 5.3, Europäische Kommission</td><td>Fertiges typisches Jahr aus 2005 bis 2023, stündlich. In Europa, Afrika und Asien Sonne aus Satellitenbildern.</td><td>Enthält die künftige Erwärmung nicht. In den Bergen ungenauer.</td><td>Ja, Grundlage</td></tr>
+<tr><td>NASA POWER</td><td>Wirkliche Jahre ab 2001 für jeden Punkt der Erde, frei nutzbar.</td><td>Grobes Raster, rund 50 km beim Wetter und 100 km bei der Sonne.</td><td>Ja, für den Abgleich, den heißen Sommer und wirkliche Jahre</td></tr>
+<tr><td>Klimamodelle CMIP6 aus dem Atlas des Weltklimarats (IPCC)</td><td>34 Modelle, monatlich, für jede Region der Erde, frei nutzbar.</td><td>Große Regionen, keine Stundenwerte.</td><td>Ja, für die Erwärmung</td></tr>
+<tr><td>Open-Meteo, Archiv</td><td>Feineres Raster von 9 bis 25 km, Jahre ab 1940.</td><td>Für Firmen nur mit bezahltem Zugang.</td><td>Nein</td></tr>
+<tr><td>Open-Meteo, Klimamodelle</td><td>Sieben Klimamodelle bis 2050.</td><td>Nur Tageswerte. Für Firmen nur mit bezahltem Zugang.</td><td>Nein</td></tr>
+<tr><td>Testreferenzjahre des Deutschen Wetterdienstes</td><td>Für Deutschland sehr fein, auch mit Zukunftsjahren.</td><td>Nur Deutschland. Eine neue Ausgabe für 2006 bis 2024 ist angekündigt.</td><td>Nein</td></tr>
+</tbody></table></div>
+<p class="note">Quellen: <a href="https://www.iso.org/standard/41371.html" rel="noopener">ISO 15927-4</a> und <a href="https://www.iso.org/standard/85644.html" rel="noopener">ihre Überarbeitung</a> · <a href="https://github.com/IPCC-WG1/Atlas" rel="noopener">IPCC-Atlas</a>, <a href="https://doi.org/10.1038/s41597-022-01739-y" rel="noopener">Iturbide u. a. 2022</a>, CC BY 4.0, eigene Auswertung · <a href="https://essd.copernicus.org/articles/18/3889/2026/" rel="noopener">Weltweite Erwärmung, Stand 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10603106/" rel="noopener">Hitze in Westeuropa, Vautard u. a. 2023</a> · NASA POWER, CC BY 4.0 · <a href="https://climate.copernicus.eu/esotc/2025/why-europe-warming-faster" rel="noopener">Copernicus, European State of the Climate 2025</a> · <a href="https://wmo.int/media/press-release/new-report-suggests-more-global-temperature-records-ahead" rel="noopener">WMO, Ausblick 2026 bis 2035</a> · <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/pvgis-releases/pvgis-53_en" rel="noopener">PVGIS 5.3</a> · <a href="https://mdpi.com/2073-4433/14/12/1803" rel="noopener">Vergleich von PVGIS mit Wetterstationen in Italien</a> · <a href="https://open-meteo.com/en/docs/climate-api" rel="noopener">Open-Meteo, Klimamodelle</a> · <a href="https://meetingorganizer.copernicus.org/EMS2026/EMS2026-497.html" rel="noopener">Neue Testreferenzjahre</a>. Karte: Natural Earth. Orte: GeoNames, CC BY 4.0.</p>
+</details>
+</section>
+</main>
+<div class="sitehinweis" role="note"><p><b>Prototyp, noch nicht unabhängig geprüft.</b> Dieser Rechner ist ein vereinfachtes Modell zum Buch „Wir können uns die Zukunft leisten“. Die Ergebnisse sind Größenordnungen, können Fehler enthalten und ersetzen keine ärztliche, Steuer-, Rechts-, Finanz- oder Energieberatung. Alle Angaben ohne Gewähr. <a href="../impressum.html#haftung">Haftungsausschluss</a></p></div>
+<footer style="max-width:1180px;margin:24px auto 0;font-size:14px;color:var(--muted)"><p>Der Rechner läuft im Browser. Deine Angaben bleiben auf deinem Gerät und werden nur gemerkt, wenn du das einschaltest. <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../wetter/ort.js?v=3"></script>
+<script src="../wetter/karte.js?v=3"></script>
+<script src="excel.js"></script>
+<script src="seite.js"></script>
+<script src="../info.js"></script>
+<script src="../tools-buchlinks.js"></script>
+<script id="druck-js">(() => {
+  let alt = null, zu = [];
+  addEventListener("beforeprint", () => {
+    const r = document.documentElement; alt = r.getAttribute("data-theme"); r.setAttribute("data-theme", "light");
+    zu = [...document.querySelectorAll("details:not([open])")].filter(d => d.querySelector("input,select") && !d.closest("#quellen,#fragen")); zu.forEach(d => d.open = true);
+    if (!document.querySelector(".druckkopf")) { const k = document.createElement("div"); k.className = "druckkopf";
+      k.textContent = `${document.title} · Ausdruck vom ${new Date().toLocaleDateString("de-DE")} · ${location.href.split("#")[0]}`; document.body.prepend(k); }
+  });
+  // Steuerrechner: jeden Rechner-Teil einzeln drucken
+  document.querySelectorAll("section.block[id]").forEach(sec => { const h = sec.querySelector("h2"); if (!h || !sec.querySelector(".calc, form")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "teil-druck"; b.textContent = "Diesen Teil drucken";
+    b.onclick = () => { document.body.classList.add("druck-teil"); sec.classList.add("druck-dieser"); print(); }; h.after(b); });
+  addEventListener("afterprint", () => { document.body.classList.remove("druck-teil"); document.querySelectorAll(".druck-dieser").forEach(e => e.classList.remove("druck-dieser")); const r = document.documentElement; alt === null ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", alt); zu.forEach(d => d.open = false); });
+})();</script>
+</body></html>

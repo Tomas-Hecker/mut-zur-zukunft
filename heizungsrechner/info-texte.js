@@ -12,7 +12,7 @@
     jahr: e("Das Jahr, in dem die neue Heizung eingebaut wird. Davon hängen Förderung, CO₂-Preis und Bio-Pflicht ab."),
     dauer: e("Über so viele Jahre vergleicht der Rechner die Heizungen. Eine Heizung hält etwa 20 Jahre."),
     steig: e("Wie stark Strom, Gas und Öl jedes Jahr teurer werden, ohne den CO₂-Preis, der extra gerechnet wird. 2 % entsprechen etwa der Inflation."),
-    zinsK: e("Wer die Heizung mit einem Bankkredit bezahlt, zahlt diesen Zins. Bei 0 % rechnet der Rechner, als ob du bar bezahlst."),
+    zinsK: e("Mit diesem Zins rechnet der Rechner künftige Kosten auf ihren heutigen Wert um."),
     gasNeu: e("Neue Gas- und Ölheizungen müssen ab 2029 einen Teil Biogas, Bioöl oder Wasserstoff nutzen: 10 %, ab 2030 15 %, ab 2035 30 %, ab 2040 60 %. Das ist teurer als fossiler Brennstoff."),
     wpPreis: e("Was die Wärmepumpe mit Einbau kostet, vor der Förderung. Für ein Einfamilienhaus sind 25.000 bis 35.000 € üblich, mit größeren Heizkörpern mehr.", WP),
     wpJaz: e("Wie viel Wärme die Wärmepumpe aus einer Kilowattstunde Strom macht, im Schnitt übers Jahr. 3,2 heißt: aus 1 kWh Strom werden 3,2 kWh Wärme. Je wärmer der Ort und je niedriger die Vorlauftemperatur, desto höher. Mit Postleitzahl schätzt der Rechner sie für deinen Ort.", K10),
@@ -97,7 +97,7 @@
     "Zusammen": e("Alle Kosten der Maßnahmen zusammen, abzüglich dessen, was Dämmung und Fenster am Ende der Laufzeit noch wert sind."),
   });
   Info.texte("#tk", {
-    "Kauf und Einbau": e("Was die Heizung kostet, nach heutigem Recht abzüglich Förderung. Mit Bankkredit inklusive Zinsen."),
+    "Kauf und Einbau": e("Was die Heizung kostet. Die Förderung steht in der Zeile darunter."),
     "ohne Mehrwertsteuer": e("Mit der Reform: Kauf ohne Mehrwertsteuer und mit zinslosem Kredit für die Wärmepumpe.", WPB),
     "Strom, Gas oder Öl": e("Was du über die ganze Laufzeit für Strom, Gas oder Öl bezahlst, ohne CO₂-Preis."),
     "CO₂-Preis": e("Was der CO₂-Preis auf Gas und Öl über die Laufzeit kostet. Er steigt jedes Jahr. Im Vorschlag aus dem Buch fließt er als Klimageld an alle zurück.", CO2),

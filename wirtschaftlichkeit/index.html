@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Kosten im Lebenszyklus</title>
+<meta name="description" content="Lebenszykluskosten nach VDI 4703 vergleichen: Anschaffung, Ersatz, Restwert, Energie und Wartung für bis zu vier Varianten. Mit Finanzfaktor, Nutzungsfaktor und Preisfaktor für 1 Euro, Schritt für Schritt erklärt. Kostenlos, die Angaben bleiben auf deinem Gerät.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../schriften/schriften.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--fg);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip}
+:root{--v0:var(--wp);--v1:var(--hh);--v2:var(--ev);--v3:var(--pv);--k0:var(--acc);--k1:var(--hh);--k2:var(--bad);--k3:var(--pv);--k4:var(--muted);--k5:#7a5c86}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--k5:#b394c0}}:root[data-theme=dark]{--k5:#b394c0}
+.anleitung{max-width:1180px;margin:0 auto 18px}
+body{padding:28px max(16px,env(safe-area-inset-left,0px)) 40px;background:var(--bg)}
+main,.kopf,.sitehinweis{max-width:1180px;margin-inline:auto}
+.kopf{margin-bottom:18px}.kopf h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 8px}.kopf p{margin:0;max-width:70ch}.kopf .eyebrow{font-size:12.5px;text-transform:uppercase}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px}h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:75ch}.note{font-size:14px;color:var(--muted)}
+button:not(.ib):not(.x){font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--fg)}
+button:not(.ib):hover{border-color:var(--hc-oliv)}button.link.link.link{min-height:0;border:0;background:none;padding:4px 0;text-decoration:underline;color:inherit}
+input{font:inherit;color:inherit;width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--field);padding:6px 8px;font-variant-numeric:tabular-nums}
+input:invalid{border-color:var(--bad);outline-color:var(--bad)}
+:focus-visible{outline:3px solid var(--hh);outline-offset:1px}
+.start{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;max-width:1180px;margin-inline:auto}
+.start b{margin-right:6px}
+#fazit{font-size:21px;line-height:1.4;margin:0;max-width:62ch}
+#fazit+p{margin:8px 0 0}
+.zwei{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0;font-weight:500;color:var(--fg)}
+thead th{font-weight:600}#ein th,#tab th,#bf th{color:var(--fg)}#tab td,#tab th,#bf td:not(:first-child){white-space:nowrap}#tab td:first-child{white-space:normal}tr.sum td{font-weight:700;border-top:2px solid var(--fg);border-bottom:0}
+#ein th,#ein td{border-bottom:0;padding:3px 4px}#ein td:first-child,#ein th:first-child{width:31%;padding-left:0}
+#ein small{display:block;color:var(--muted);font-weight:400;font-size:13px;line-height:1.25}
+#ein input{text-align:right;min-width:92px}#ein thead input{text-align:left;font-weight:600;border-top:4px solid var(--c)}
+.weg{font-size:14px}
+.f{margin-bottom:8px}.f label{display:block;font-size:15px;margin-bottom:2px}.in{display:flex;align-items:center;gap:8px}.in input{text-align:right;max-width:120px}.u{color:var(--muted);font-size:14px;white-space:nowrap}
+.row2{display:grid;gap:0}details>summary{cursor:pointer;padding:8px 0;font-weight:600}
+.balken{display:grid;gap:14px}.bz{display:flex;justify-content:space-between;gap:12px;font-size:16px}.bz b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:flex;height:30px;border-radius:3px;overflow:hidden;gap:2px;margin-top:3px}.bar i{display:block;min-width:1px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:12px 0 0;color:var(--muted)}.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%}svg text{font-size:13px;fill:var(--muted);font-family:inherit}svg .nm{font-weight:600}
+.meld{border-left:4px solid var(--hc-orange);padding:8px 12px;background:var(--hl);margin-bottom:12px}
+.sitehinweis p{padding:12px 16px;font-size:15px;max-width:none}
+.pf{margin-top:10px}.pf input{width:22px;min-height:22px;height:22px}
+#fehler:empty{display:none}
+.wirt{margin-bottom:6px}
+.weg5{max-width:1180px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.weg5 a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);text-decoration:none}.weg5 a:hover{border-color:var(--hc-oliv)}
+.nr{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--hc-gruen);color:#fff;font-weight:600;font-size:15px}h2 .nr{margin-right:10px;vertical-align:2px}
+section{scroll-margin-top:12px}h3.t{font-size:18px;margin:22px 0 6px}
+.arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.arten button{display:grid;gap:2px;text-align:left;padding:10px 12px!important;align-content:start}.arten button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--hl)}
+.arten small{color:var(--muted);font-size:14px;line-height:1.3}.arten b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.satz{font-size:18px;line-height:1.45;max-width:66ch}
+.formel{background:var(--hl);border-radius:4px;padding:10px 14px;margin:0 0 12px;font-size:16px;line-height:1.7;overflow-x:auto;font-variant-numeric:tabular-nums}.formel b{white-space:nowrap}
+#eT td,#eT th,#iT td:not(:first-child),#iT th{white-space:nowrap}#iT td:first-child small,#bf td small{display:block;color:var(--muted);font-weight:400;font-size:14px;line-height:1.35;white-space:normal}
+.kurz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}.kurz label.l{display:block;font-size:15px;margin-bottom:4px}
+.rgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}#proj .rgl{border-bottom:1px solid var(--line)}#ein .nz-wahl{margin:4px 0 0;font-size:14px!important;min-height:38px!important}#pt td:not(:first-child),#pt th{white-space:nowrap}
+.zt{display:grid;gap:8px;margin:0 0 6px}.zt p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:1000px){.rgs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.rgs,.kurz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.arten{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#iT td:nth-child(2),#iT th:nth-child(2){display:none}section{padding:14px}#fazit{font-size:19px}#ein td:first-child,#ein th:first-child{position:sticky;left:0;background:var(--panel);width:120px;min-width:120px;z-index:1;font-size:14px}}
+@media print{.start,.weg,#neu,.pf,button{display:none!important}section{break-inside:avoid}}
+.vfw{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 14px}.vfw label{font-weight:600;font-size:15px;flex:1 1 260px;min-width:0}.vfw select{display:block;width:100%;margin-top:4px;min-height:44px;font:inherit;font-weight:400;color:var(--fg);background:var(--field,var(--panel));border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+#exp>details>summary{font-size:18px}#vfE{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:0 0 18px}#vfE .er{font-size:18px}.vfl{margin:0 0 10px;padding-left:20px;max-width:75ch}.vfl li{margin:0 0 8px}
+#exp table th,#exp table td{white-space:nowrap}#exp thead th{color:var(--fg)}#exp td:first-child,#exp #vfB td,#exp #vfB th{white-space:normal}td.best{font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--pv) 22%,transparent)}#exp td small{display:block;color:var(--muted);font-weight:400}tr.gr th{text-align:left;padding-top:14px;color:var(--muted);font-size:14px;white-space:normal}#exp #vfB td,#exp #vfB th{text-align:left;vertical-align:top}@media(max-width:600px){#vfT td:first-child,#vfI td:first-child{min-width:150px}}
+</style>
+<style id="sitenav-css">
+.sitenav{background:#12372a;color:#fbf8f1;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sitenav{background:#0a1913}}
+:root[data-theme="dark"] .sitenav{background:#0a1913}
+.sitenav.flush{margin:-28px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 24px}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:10px max(16px, env(safe-area-inset-left, 0px));display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.sitenav a{color:#fbf8f1;text-decoration:none}
+.sitenav .sn-logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.sitenav .sn-logo b{color:#f2b33d;font-weight:800}
+.sitenav .sn-links{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.sitenav .sn-links a{padding:5px 0;border-bottom:2px solid transparent}
+.sitenav .sn-links a:hover,.sitenav .sn-links a[aria-current]{border-color:#f2b33d}
+.sitenav .sn-links a.sn-buch{background:#f2b33d;color:#12372a;border:0;border-radius:999px;padding:6px 14px;font-weight:700}
+.sitenav .sn-links a.sn-buch:hover{background:#ffc75a}
+.sitenav a:focus-visible{outline:2px solid #f2b33d;outline-offset:3px}
+.sitehinweis{max-width:1180px;margin:28px auto 8px;padding:0 max(16px, env(safe-area-inset-left, 0px));font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sitehinweis p{max-width:none;margin:0;padding:10px 14px;border:1px solid #e0a52b;border-left-width:5px;border-radius:8px;background:#fff6dd;color:#3d2e05}
+.sitehinweis b{color:#7a4f00}
+.sitehinweis a{color:inherit;text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sitehinweis p{background:#2e2410;color:#f3e6c4;border-color:#a8790f}:root:not([data-theme="light"]) .sitehinweis b{color:#f2b33d}}
+:root[data-theme="dark"] .sitehinweis p{background:#2e2410;color:#f3e6c4;border-color:#a8790f}
+:root[data-theme="dark"] .sitehinweis b{color:#f2b33d}
+.sitenav .sn-links button.sn-druck{font:inherit;color:#fbf8f1;background:none;border:1px solid rgba(251,248,241,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.sitenav .sn-links button.sn-druck:hover{border-color:#f2b33d}
+.druckkopf{display:none}
+.teil-druck{font:600 13px system-ui,sans-serif;border:1px solid currentColor;border-radius:999px;padding:4px 12px;background:none;color:inherit;opacity:.75;cursor:pointer;margin:0 0 10px}
+.teil-druck:hover{opacity:1}
+@media print{
+@page{margin:14mm 12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff!important}
+#quellen,#fragen,#idee{display:none!important}
+body.druck-teil main > section:not(.druck-dieser){display:none!important}
+body.druck-teil header.top{display:none!important}
+.teil-druck{display:none!important}
+.sitenav,footer,.mbar,.tip,.ttip,.presets,.seg,button,.sn-druck{display:none!important}
+.druckkopf{display:block;font:12px/1.4 system-ui,sans-serif;color:#444;border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:12px}
+.panel,.main > .panel{position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}
+svg,table,.verdict,.tile,.sitehinweis{break-inside:avoid}
+h1,h2,h3{break-after:avoid}
+.sitehinweis{max-width:none!important;margin:20px 0 0!important;padding:0!important;font-size:11.5px}
+.sitehinweis p{background:#fff6dd!important;color:#3d2e05!important;border-color:#e0a52b!important}
+.sitehinweis b{color:#7a4f00!important}
+}
+/* Große Bildschirme: ganze Breite nutzen */
+@media (min-width:1240px){.wrap,.sitenav .sn-in,.sitehinweis{max-width:none!important}.sitenav .sn-in,.sitehinweis{padding-left:max(32px, env(safe-area-inset-left, 0px));padding-right:max(32px, env(safe-area-inset-right, 0px))}}
+/* Cockpit (Energie, E-Auto, Heizung): Eingaben links, Ergebnis rechts, beide Spalten bleiben stehen und scrollen einzeln */
+@media (min-width:1200px) and (min-height:620px){
+.sitenav.flush ~ .wrap{gap:14px}
+.sitenav.flush ~ .wrap > header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:end}
+.sitenav.flush ~ .wrap > header > *{grid-column:1/-1}
+.sitenav.flush ~ .wrap > header > h1{grid-column:1}
+.sitenav.flush ~ .wrap > header > .lead{grid-column:2}
+.sitenav.flush ~ .wrap > header h1{font-size:26px;max-width:22em}
+.sitenav.flush ~ .wrap > header .lead{font-size:13.5px;line-height:1.45;margin:0}
+.sitenav.flush ~ .wrap .main{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.sitenav.flush ~ .wrap .main > .panel{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:14px;gap:12px;scrollbar-width:thin}
+.sitenav.flush ~ .wrap .main .f label{font-size:12.5px}
+.sitenav.flush ~ .wrap .main .f input,.sitenav.flush ~ .wrap .main .f select{font-size:14px;padding:4px 8px}
+.sitenav.flush ~ .wrap .main .f small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitenav.flush ~ .wrap .main .row2{gap:8px}
+.sitenav.flush ~ .wrap .main h2{font-size:18px}
+.sitenav.flush ~ .wrap .main h3{font-size:15px}
+.sitenav.flush ~ .wrap .main .verdict{font-size:15.5px;padding:10px 14px}
+.sitenav.flush ~ .sitehinweis{margin-bottom:10px}
+.sitenav.flush ~ .sitehinweis p{padding:6px 12px;font-size:12.5px}
+}
+@media (max-width:640px){.sitenav .sn-links{gap:2px 14px;font-size:14px}.sitenav .sn-logo span{display:none}}
+</style>
+<link rel="stylesheet" href="../rechner-zusatz.css">
+</head><body>
+<nav class="sitenav flush" aria-label="Hauptmenü"><div class="sn-in"><a class="sn-logo" href="../" aria-label="Mut zur Zukunft, zur Startseite"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#f2b33d" stroke-width="3"/><path d="M30,64 A20,20 0 0 1 70,64 Z" fill="#f2b33d"/><path d="M50,64 L50,33" stroke="#fbf8f1" stroke-width="4" stroke-linecap="round"/><path d="M50,47 C41,46 33,39 31,28 C41,29 48,36 50,47 Z" fill="#9fd8b0"/><path d="M50,40 C57,37 65,30 68,19 C58,20 51,28 50,40 Z" fill="#9fd8b0"/><line x1="17" y1="64" x2="83" y2="64" stroke="#fbf8f1" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mut zur <b>Zukunft</b></span></a><div class="sn-links"><a class="sn-buch" href="../buch/">Zum Buch</a><a href="../">Start</a><a href="../steuerrechner/">Steuerrechner</a><a href="../haus/">Mein Haus</a><a href="../eauto-rechner/">E-Auto-Rechner</a><a href="../heizungsrechner/">Heizung und Dämmung</a><a href="../energie-rechner/">Energie-Rechner</a><a href="../balkon-rechner/">Balkon-Rechner</a><a href="../gesundheitsrechner/">Gesundheitsrechner</a><a href="../ueber-mich.html">Über mich</a><button type="button" class="sn-druck" onclick="window.Bericht ? Bericht.auf() : print()" title="Eingaben und Ergebnisse drucken oder als PDF speichern">Drucken / PDF</button></div></div></nav>
+<div class="kopf"><p class="eyebrow">Rechner</p><h1>Kosten im Lebenszyklus</h1><p>Was wird aus 1 Euro über die ganze Lebensdauer? Der Rechner ermittelt zuerst die Faktoren der VDI 4703 und erklärt jeden davon. Danach vergleichst du damit Planungen oder Angebote, in Euro von heute.</p></div>
+<details class="anleitung" id="anleitung"><summary>Kurzanleitung: So nutzt du diesen Rechner</summary><div class="al-in">
+  <div><h2>Wofür ist er da?</h2><p>Er vergleicht Angebote nach allen Kosten über ihre Lebensdauer, nicht nur nach dem Kaufpreis. Das geht in der Planung mit Entwürfen genauso wie in der Ausschreibung mit Angeboten. Gedacht für Planer, Einkäufer und Bauherren.</p></div>
+  <div><h2>Das brauchst du</h2><ul><li>den Preis und die Lebensdauer jeder Variante</li><li>den Verbrauch an Strom und Wärme im Jahr</li><li>die Kosten für Wartung im Jahr</li></ul></div>
+  <div><h2>So gehst du vor</h2><ol><li>In Schritt 1 Zeitraum, Zins, Inflation und Energiepreise prüfen. Diese Werte gelten auch in den anderen Rechnern. Daraus entsteht der Finanzfaktor für 1 Euro.</li><li>In Schritt 2 und 3 Betriebsstunden und Preise eintragen. Schritt 4 multipliziert alles zum Berechnungsfaktor.</li><li>In Schritt 5 ein Beispiel wählen, das deinem Fall ähnelt, und die Werte überschreiben. Bis zu vier Varianten passen nebeneinander.</li></ol></div>
+  <div><h2>So liest du das Ergebnis</h2><ul><li>Der Satz in Schritt 5 nennt die günstigste Variante.</li><li>Alle Summen sind Euro von heute: Was erst in Jahren bezahlt wird, zählt weniger.</li><li>Die Kurve zeigt, ab wann eine teurere Variante ihren Mehrpreis hereinholt.</li></ul></div>
+  <div><h2>Für die Ausschreibung</h2><p>Die Berechnungsfaktoren kannst du ins Leistungsverzeichnis übernehmen. Dann rechnen alle Bieter gleich.</p></div>
+  <div><h2>Das solltest du wissen</h2><p>Wie sich Zins und Energiepreise entwickeln, weiß niemand genau. Ändere sie und prüfe, ob dieselbe Variante vorn bleibt.</p></div>
+</div></details>
+<ol class="weg5" aria-label="Schritte">
+<li><a href="#s1"><span class="nr">1</span>Finanzfaktor</a></li><li><a href="#s2"><span class="nr">2</span>Nutzungsfaktor</a></li><li><a href="#s3"><span class="nr">3</span>Preisfaktor</a></li><li><a href="#s4"><span class="nr">4</span>Berechnungsfaktor</a></li><li><a href="#s5"><span class="nr">5</span>Varianten vergleichen</a></li></ol>
+<main>
+<div class="zwei">
+<section id="s1"><h2><span class="nr">1</span>Finanzfaktor Ff: Was wird aus 1 Euro?</h2>
+ <p>Ein Euro, den du erst in zehn Jahren zahlst, belastet dich heute weniger als ein Euro sofort: Bis dahin bringt er Zinsen. Gleichzeitig steigen die Preise. Der Finanzfaktor rechnet beides zusammen und sagt, wie viele Euro von heute aus 1 Euro werden.</p>
+ <h3 class="t">1 Euro, der jedes Jahr anfällt</h3>
+ <p>So rechnest du Strom, Wärme und Wartung. Wähle eine Kostenart:</p>
+ <div class="arten" id="arten"></div>
+ <p class="satz" id="eS" aria-live="polite"></p>
+ <svg id="eB" height="200" role="img"></svg>
+ <p class="leg"><span><i style="border:1.5px solid var(--muted)"></i>Betrag in diesem Jahr</span><span><i style="background:var(--acc)"></i>sein Wert heute</span></p>
+ <h3>Formel und eingesetzte Zahlen</h3><div class="formel" id="eF"></div>
+ <details><summary>Jahr für Jahr nachrechnen</summary><div class="scroll"><table id="eT"></table></div></details>
+ <h3 class="t">1 Euro für die Anschaffung</h3>
+ <p>Der Kauf zählt sofort und voll. Hält die Anlage kürzer als der Betrachtungszeitraum, kommt ein neuer Kauf dazu. Hält sie länger, ist am Ende noch etwas wert.</p>
+ <div class="kurz"><div><label class="l" for="nzE">Was wird angeschafft?</label><span id="nzEb"></span></div><div class="f"><label for="tnE">Rechnerische Nutzungsdauer T<sub>N</sub></label><div class="in"><input id="tnE" type="number" inputmode="decimal" min="1" max="100" step="1" value="15" required><span class="u">Jahre</span></div></div></div><p class="note" id="nzT"></p>
+ <div class="scroll"><table id="iT"></table></div>
+ <p class="satz" id="iS" style="margin-top:12px"></p>
+</section>
+<section class="col-more"><h2>Vorgaben</h2>
+ <details id="genau"><summary>Welcher Zeitraum passt?</summary><div class="zt" id="zt"></div><p class="note">Nimm für alle Varianten denselben Zeitraum. Wenn du unsicher bist, rechne mit 20 Jahren und prüfe danach, ob die Reihenfolge bei einem längeren Zeitraum gleich bleibt.</p></details>
+ <h3>Was die Buchstaben bedeuten</h3>
+ <p class="note"><b>T</b> Betrachtungszeitraum in Jahren: So lange wird gerechnet.<br><b>T<sub>N</sub></b> rechnerische Nutzungsdauer: So lange hält die Anlage.<br><b>i</b> Kalkulationszinssatz: Was Geld im Jahr kostet oder bringt.<br><b>j</b> Preissteigerungsrate: Um so viel wird die Kostenart im Jahr teurer.<br><b>Mf</b> Produktmerkmal: Angabe aus Angebot oder Planung, zum Beispiel Preis oder Leistung.</p>
+ <div id="profil"></div>
+</section>
+</div>
+<section id="s1b"><h2>Preissteigerungsrate j: Um wie viel wird es teurer?</h2>
+ <p>Jede Kostenart steigt anders. Die Regler stehen auf dem wahrscheinlichsten Wert, du kannst sie also stehen lassen. Der gelbe Bereich zeigt, was üblich ist.</p>
+ <div class="rgs" id="raten"></div>
+ <details><summary>So sind die Vorgaben entstanden</summary><p>In den letzten 20 Jahren sind Strom, Gas und Fernwärme etwa doppelt so schnell gestiegen wie die Inflation. Ob das so weitergeht, weiß niemand. Der wahrscheinliche Wert ist deshalb die Mitte zwischen 2 % Inflation und dem Durchschnitt der letzten 20 Jahre, gerundet auf halbe Prozent. „Wenig“ und „viel“ sind der kleinste und der größte Wert aus Inflation und den Durchschnitten über 10, 15, 20 und 25 Jahre, ebenso gerundet.</p>
+ <div class="scroll"><table id="pt"></table></div><p class="note" id="ptn" style="margin-top:8px"></p></details>
+</section>
+<div class="zwei" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<section id="s2"><h2><span class="nr">2</span>Nutzungsfaktor Nf: Wie oft?</h2>
+ <p>Er sagt, wie viel die Anlage im Jahr genutzt wird. Bei einer elektrischen Leistung in kW sind das die Betriebsstunden.</p>
+ <div class="projf" id="projh"></div><p class="satz" id="nS"></p>
+ <p class="note">Ist das Merkmal schon ein Jahreswert, etwa Wartung in Euro im Jahr oder Wärme in Kilowattstunden im Jahr, ist Nf = 1. Auch beim Angebotspreis ist Nf = 1.</p></section>
+<section id="s3"><h2><span class="nr">3</span>Preisfaktor Pf: Was kostet eine Einheit?</h2>
+ <p>Er macht aus einer Menge Euro. Wähle, wer die Rechnung bezahlt. Hier steht immer der Preis von heute, denn die Preissteigerung steckt schon im Finanzfaktor.</p>
+ <div class="projf" id="proj"></div>
+ <p class="note">Ist das Merkmal schon ein Betrag in Euro, ist Pf = 1.</p></section>
+</div>
+<section id="s4"><h2><span class="nr">4</span>Berechnungsfaktor Bf: Alles multipliziert</h2>
+ <div class="formel"><b>Bf = Ff × Nf × Pf</b></div>
+ <p>Er sagt, was eine Einheit des Merkmals über den ganzen Zeitraum kostet. Diese Faktoren gibst du auch im Leistungsverzeichnis vor. Jeder Bieter multipliziert sie mit seinen Angaben und erhält die Lebenszykluskosten seines Angebots.</p>
+ <div class="scroll"><table id="bf"></table></div><p class="note" id="bfn" style="margin-top:10px"></p>
+ <details><summary>Probe mit dem Beispiel aus Anhang A der VDI 4703</summary><p id="probe"></p></details></section>
+<div id="s5" style="scroll-margin-top:12px"></div>
+<section aria-live="polite"><h2><span class="nr">5</span>Varianten vergleichen</h2>
+ <p>Lebenszykluskosten sind die Summe aus allen Merkmalen, jedes mit seinem Berechnungsfaktor multipliziert: <b>LzK = Σ Mf × Bf</b>.</p>
+ <p id="fehler" class="meld"></p><p class="meld" id="herkunft" hidden></p><p id="fazit"></p><p class="note" id="fazit2"></p></section>
+<section><h2>Produktmerkmale Mf der Varianten</h2>
+ <div class="start"><b>Schnellstart:</b><span id="bsp" style="display:contents"></span></div>
+ <div class="scroll"><table id="ein"><thead></thead><tbody></tbody></table></div>
+ <p style="margin:10px 0 0"><button type="button" id="neu">Variante hinzufügen</button> <button type="button" class="link" id="mehr">Zweites Bauteil und feste Einnahmen eingeben</button></p>
+</section>
+<section><h2 id="bt"></h2><div class="balken" id="balken"></div><p class="leg" id="leg"></p></section>
+<section><h2>Wann holt die teurere Variante ihren Mehrpreis herein?</h2><svg id="kurve" height="320" role="img"></svg><p class="note" id="kn"></p></section>
+<section><h2>Lebenszykluskosten im Einzelnen</h2><div class="scroll"><table id="tab"></table></div></section>
+<section id="exp"><details id="vf"><summary>Für Experten: andere Verfahren wie Kapitalwert, Annuität, interner Zinsfuß und Amortisation</summary>
+<p>Schreibt der Bauherr ein anderes Verfahren vor? Wähle es hier aus. Alle Verfahren rechnen mit denselben Zahlungen wie die Lebenszykluskosten oben.</p>
+<div class="vfw"><label>Verfahren<select id="vfA"></select></label><label>Vergleich mit<select id="vfR"></select></label></div>
+<div id="vfE" aria-live="polite"></div>
+<h3 class="t">Alle Verfahren im Überblick</h3><p id="vfS"></p><div class="scroll"><table id="vfT"></table></div><p class="note" id="vfN"></p>
+<div id="vfI"></div>
+<details><summary>Wann kommen die Verfahren zu verschiedenen Ergebnissen?</summary><ul class="vfl">
+<li><b>Immer gleich:</b> Lebenszykluskosten, Kapitalwert, Annuität, Endwert und Gesamtkosten zählen alle Zahlungen im selben Zeitraum mit demselben Zins. Sie bringen die Varianten immer in dieselbe Reihenfolge. Das gilt nur, wenn alle denselben Betrachtungszeitraum und denselben Restwert verwenden.</li>
+<li><b>Zwei Varianten:</b> Auch interner Zinsfuß und Kapitalwertrate geben dann dieselbe Antwort, solange nach dem Mehrpreis nur noch Ersparnisse kommen. Die Amortisationszeit kann abweichen, wenn erst der Restwert am Ende den Ausschlag gibt.</li>
+<li><b>Drei und mehr Varianten:</b> Interner Zinsfuß, Kapitalwertrate und Amortisation bevorzugen oft die kleinere Investition. Sie zeigen, wie gut sich jeder Euro verzinst oder wie schnell er zurück ist, nicht, was am Ende am wenigsten kostet. Rechne deshalb Schritt für Schritt: Lohnt sich der nächste Aufpreis?</li>
+<li><b>Interner Zinsfuß:</b> Kommen später noch große Ausgaben, etwa für einen Ersatz, kann es mehrere oder gar keine Lösung geben. Dann zählt der Kapitalwert.</li>
+<li><b>Statische Verfahren:</b> Sie lassen Preissteigerung und Zinseszins weg. Je länger die Nutzung, desto weiter liegen sie daneben.</li></ul></details>
+<details><summary>Dieselbe Sache, andere Wörter</summary><div class="scroll"><table id="vfB"></table></div></details>
+<details><summary>Quellen</summary><ul class="vfl">
+<li>Lebenszykluskosten und Berechnungsfaktoren: VDI 4703, Mai 2015</li>
+<li>Annuitätsmethode: <a href="https://www.vdi.de/richtlinien/details/vdi-2067-blatt-1-wirtschaftlichkeit-gebaeudetechnischer-anlagen-grundlagen-und-kostenberechnung-1" target="_blank" rel="noopener">VDI 2067 Blatt 1</a>, September 2012</li>
+<li>Kapitalwert, Annuität, Zinsfuß und Amortisation: <a href="https://www.vdi.de/richtlinien/details/vdi-6025-betriebswirtschaftliche-berechnungen-fuer-investitionsgueter-und-anlagen" target="_blank" rel="noopener">VDI 6025</a>, November 2012</li>
+<li>Gesamtkosten: <a href="https://www.dinmedia.de/de/norm/din-en-15459-1/258798042" target="_blank" rel="noopener">DIN EN 15459-1</a></li>
+<li>Öffentliche Hand, Kapitalwert als Regelfall: <a href="https://www.gesetze-bayern.de/Content/Document/VVBayHO-NN118" target="_blank" rel="noopener">Arbeitsanleitung zu Art. 7 BayHO</a>, Kostenvergleich: <a href="https://bravors.brandenburg.de/sixcms/detail.php/241083" target="_blank" rel="noopener">Brandenburg zu § 7 LHO</a></li>
+<li>Warum Verzinsung und Amortisation nicht die beste Variante bestimmen: <a href="https://nvlpubs.nist.gov/nistpubs/hb/2022/NIST.HB.135e2022.pdf" target="_blank" rel="noopener">NIST Handbook 135</a>, 2022, und <a href="https://www.iwu.de/fileadmin/publikationen/wohnen/2004_IWU_Kirchner_Investitionsrechnungen-in-der-Wohnungswirtschaft-Wohnungswirtschaftliche-Theorie-I.pdf" target="_blank" rel="noopener">Institut Wohnen und Umwelt</a>, 2004</li></ul></details>
+</details></section>
+<section><details><summary>So wird gerechnet</summary>
+<p><b>Lebenszykluskosten LzK</b> sind die Summe über alle Produktmerkmale: Mf × Bf. Das Produktmerkmal Mf ist die Angabe des Bieters oder der Wert der Planungsvariante. Der Berechnungsfaktor ist Bf = Ff × Nf × Pf, also Finanzfaktor × Nutzungsfaktor × Preisfaktor.</p>
+<p><b>Jährliche Kosten:</b> Sie steigen jedes Jahr mit ihrer Preissteigerungsrate j und werden mit dem Kalkulationszinssatz i auf heute abgezinst. Finanzfaktor Ff = (1 − ((1 + j) / (1 + i))<sup>T</sup>) / (i − j). Sind i und j gleich, gilt T / (1 + i).</p>
+<p><b>Investition:</b> Ist die rechnerische Nutzungsdauer T<sub>N</sub> kürzer als der Betrachtungszeitraum T, kauft der Rechner die Anlage nach T<sub>N</sub> Jahren zum dann gestiegenen Preis neu (Ersatzinvestition). Was am Ende noch nicht abgeschrieben ist, zieht er als Restwert ab, linear und vom Ende des Betrachtungszeitraums T auf heute abgezinst.</p>
+<p><b>Zweites Bauteil:</b> Hält ein Teil kürzer oder länger als der Rest, zum Beispiel ein Batteriespeicher, bekommt es einen eigenen Preis und eine eigene Nutzungsdauer. <b>Feste Einnahmen</b> wie die Einspeisevergütung steigen nicht, sie werden nur abgezinst.</p>
+<p><b>Der Infrastrukturbedarf</b>, also der umbaute Raum für die Anlage, zählt einmal am Anfang, ohne Ersatz und ohne Restwert.</p>
+<p><b>Kalkulationszinssatz und Preissteigerungsraten</b> sind beide mit Inflation gerechnet. Steuern und Förderung sind nicht enthalten.</p>
+<p class="note">Bezeichnungen und Formelzeichen folgen der VDI 4703 (Mai 2015), dazu VDI 2067 Blatt 1. „Zins“ in den gemeinsamen Annahmen ist der Kalkulationszinssatz i. Wärme, Wartung, weitere Kosten, Nutzen, zweites Bauteil und feste Einnahmen sind eigene Produktmerkmale dieses Rechners, gerechnet nach denselben Formeln. Die Beispiele im Schnellstart sind frei gewählte Werte, keine Angebote.</p></details></section>
+</main>
+<div class="sitehinweis" role="note"><p><b>Prototyp, noch nicht unabhängig geprüft.</b> Dieser Rechner ist ein vereinfachtes Modell zum Buch „Wir können uns die Zukunft leisten“. Die Ergebnisse sind Größenordnungen, können Fehler enthalten und ersetzen keine ärztliche, Steuer-, Rechts-, Finanz- oder Energieberatung. Alle Angaben ohne Gewähr. <a href="../impressum.html#haftung">Haftungsausschluss</a></p></div>
+<footer style="max-width:1180px;margin:24px auto 0;font-size:14px;color:var(--muted)"><p>Der Rechner läuft im Browser. Deine Angaben bleiben auf deinem Gerät und werden nur gemerkt, wenn du das einschaltest. <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../profil.js"></script>
+<script src="../standardwerte.js?v=6"></script>
+<script src="../wirtschaft.js?v=4"></script>
+<script src="../energie-link.js"></script>
+<script src="../verfahren.js?v=3"></script>
+<script src="../bericht.js?v=7" defer></script>
+<script>
+"use strict";
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const fmt = (x, d = 0) => (Object.is(x, -0) ? 0 : x).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const eur = x => fmt(Math.round(x)) + " €";
+const FELD = [   // Eingaben je Variante
+  ["preis", "Angebotspreis", "€ mit Einbau"], ["tn", "Rechnerische Nutzungsdauer", "Jahre"], ["kw", "Mittlere elektrische Leistung", "kW"],
+  ["waerme", "Wärme", "kWh im Jahr"], ["wartung", "Wartung, Instandhaltung", "€ im Jahr"], ["raum", "Infrastrukturbedarf", "m³ umbauter Raum"],
+  ["sonst", "Weitere Kosten", "€ im Jahr"], ["nutzen", "Nutzen", "€ im Jahr, z. B. Mehrertrag"]];
+const ZUS = [   // zusätzliche Zeilen, auf Wunsch eingeblendet
+  ["strom", "Strombezug", "kWh im Jahr"], ["preis2", "Zweites Bauteil", "€, z. B. Batteriespeicher"], ["tn2", "Rechnerische Nutzungsdauer zweites Bauteil", "Jahre"], ["fest", "Feste Einnahmen", "€ im Jahr, z. B. Einspeisung"]];
+const LEER = { strom: 0, preis2: 0, tn2: 10, fest: 0 }, hatZus = () => S.v.some(x => x.strom || x.preis2 || x.fest);
+let mehr = false;
+const PROJ = [["h", "Betriebsstunden", "h im Jahr"], ["pStrom", "Strompreis", "€/kWh"], ["pWaerme", "Wärmepreis", "€/kWh"], ["pRaum", "Umbauter Raum", "€/m³"]];
+const RATE = [["jStrom", "Strom", "strom"], ["jWaerme", "Wärme", "gas"], ["jDienst", "Wartung, weitere Kosten, Nutzen", "lohn"], ["jInvest", "Ersatzinvestition", "bau"]];
+const KOST = ["Investition mit Ersatz, abzüglich Restwert", "Strom", "Wärme", "Wartung", "Infrastruktur", "Weitere Kosten", "Nutzen"];
+const v = (name, preis, tn, kw, waerme, wartung, raum, sonst = 0, nutzen = 0, zus = {}) => ({ name, preis, tn, kw, waerme, wartung, raum, sonst, nutzen, ...LEER, ...zus });
+const BSP = {
+  "Lüftungsgerät": { p: { h: 3000, pStrom: 0.237, pWaerme: 0.09, pRaum: 450 }, v: [v("Klein und günstig", 28000, 20, 7.5, 24000, 900, 40), v("Mittlere Größe", 36000, 20, 4.6, 17000, 900, 55), v("Groß und sparsam", 52000, 20, 3.6, 15000, 1000, 80)] },
+  "Umwälzpumpe": { p: { h: 5000, pStrom: 0.237, pWaerme: 0.09, pRaum: 450 }, v: [v("Standard", 2600, 10, 0.62, 0, 60, 0), v("Hocheffizienz", 3900, 10, 0.31, 0, 60, 0)] },
+  "Beleuchtung": { p: { h: 2500, pStrom: 0.237, pWaerme: 0.09, pRaum: 450 }, v: [v("Bestand", 0, 10, 8.7, 0, 1100, 0), v("LED", 21000, 20, 3.1, 0, 200, 0)] },
+  "Vorlauf der Wärmepumpe": { p: { h: 3000, pStrom: 0.24, pWaerme: 0.09, pRaum: 450 }, v: [v("55 °C Vorlauf", 8000, 20, 0, 0, 0, 0, 0, 0, { strom: 35891 }), v("45 °C Vorlauf", 20000, 20, 0, 0, 0, 0, 0, 0, { strom: 30035 }), v("35 °C Vorlauf", 40000, 20, 0, 0, 0, 0, 0, 0, { strom: 23798 })] },
+  "Solarstrom mit Speicher": { p: { h: 3000, pStrom: 0.324, pWaerme: 0.136, pRaum: 450 }, v: [v("Ohne Solaranlage", 0, 20, 0, 0, 0, 0, 0, 0, { strom: 10000 }), v("Solaranlage", 14000, 20, 0, 0, 150, 0, 0, 0, { strom: 7000, fest: 530 }), v("Mit Speicher", 14000, 20, 0, 0, 150, 0, 0, 0, { strom: 4600, preis2: 5000, tn2: 12, fest: 340 })] }
+};
+const satz = k => S.p[k] ?? w[k === "jWaerme" ? S.p.tr || "gas" : RATE.find(r => r[0] === k)[2]];   // Preissteigerung: aus einem anderen Rechner übernommen oder vom Regler
+const JAHR = Math.max(2026, new Date().getFullYear()), KG = { gas: .181 / .9, oel: .266 / .9 };   // kg CO₂ je kWh Wärme bei 90 % Nutzungsgrad
+const co2mehr = t => (KG[S.p.tr] || 0) * S.p.mw * (Wirtschaft.co2(JAHR + t - 1) - Wirtschaft.co2(JAHR)) / 1000;   // € je kWh Wärme, die der steigende CO₂-Preis im Jahr t mehr kostet
+const kopie = o => JSON.parse(JSON.stringify(o));
+const NEU = () => ({ p: { ...kopie(BSP["Lüftungsgerät"].p), tr: "gas", mw: 1, jStrom: null, jWaerme: null, jDienst: null, jInvest: null }, v: kopie(BSP["Lüftungsgerät"].v) });
+let S = NEU(), w = Wirtschaft.werte();
+const zahl = s => { const x = parseFloat(String(s).replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : null; };
+
+function posten(x) {   // Variante → Produktmerkmale nach VDI 4703
+  const p = S.p, j = satz;
+  return [
+    { name: KOST[0], art: "invest", mf: x.preis, tn: x.tn, j: j("jInvest") },
+    { name: KOST[1], art: "jahr", mf: x.kw, nf: p.h, pf: p.pStrom, j: j("jStrom") },
+    { name: KOST[2], art: "jahr", mf: x.waerme, pf: p.pWaerme, j: j("jWaerme") },
+    { name: KOST[3], art: "jahr", mf: x.wartung, j: j("jDienst") },
+    { name: KOST[4], art: "einmal", mf: x.raum, pf: p.pRaum },
+    { name: KOST[5], art: "jahr", mf: x.sonst, j: j("jDienst") },
+    { name: KOST[6], art: "jahr", mf: -x.nutzen, j: j("jDienst") },
+    { name: "Strombezug", art: "jahr", mf: x.strom, pf: p.pStrom, j: j("jStrom") },
+    { name: "Zweites Bauteil", art: "invest", mf: x.preis2, tn: x.tn2, j: j("jInvest") },
+    { name: "Feste Einnahmen", art: "jahr", mf: -x.fest, j: 0 },
+    { name: "Steigender CO₂-Preis", art: "reihe", mf: x.waerme, reihe: co2mehr }];   // z. B. Einspeisevergütung: bleibt über die Jahre gleich
+}
+function rechne(x) {   // Ergebnis je Variante; k = Summen je Kostenart wie in KOST
+  const e = Wirtschaft.lzk(posten(x), w), P = e.posten, l = P.map(p => p.lzk), inv = [[P[0], x.preis], [P[8], x.preis2]];
+  return { x, ...e, k: [l[0] + l[8], l[1] + l[7], l[2] + l[10], l[3], l[4], l[5], l[6]], fest: l[9], co2: l[10], t: ((x.kw * S.p.h + x.strom) * Standard.CO2.kg.strom + x.waerme * (S.p.tr === "strom" ? Standard.CO2.kg.strom / 3 : KG[S.p.tr] || 0)) * w.T / 1000, kauf: x.preis + x.preis2,
+    ers: inv.reduce((s, [p, a]) => s + a * (p.ff - 1 + p.rf), 0), rest: inv.reduce((s, [p, a]) => s + a * p.rf, 0) };
+}
+function eingaben() {
+  const an = mehr || hatZus(), F = an ? [...FELD, ...ZUS] : FELD, jahre = k => k === "tn" || k === "tn2"; $("mehr").hidden = an;
+  $("ein").tHead.innerHTML = `<tr><th></th>${S.v.map((x, i) => `<th style="--c:var(--v${i})"><input id="n_${i}" data-i="${i}" data-k="name" value="${esc(x.name)}" maxlength="40" aria-label="Name der Variante ${i + 1}"></th>`).join("")}</tr>`;
+  $("ein").tBodies[0].innerHTML = F.map(([k, l, u]) => `<tr><td>${l}<small>${u}</small></td>${S.v.map((x, i) => `<td><input id="${k}_${i}" type="number" inputmode="decimal" step="any" min="${jahre(k) ? 1 : 0}" ${jahre(k) ? 'max="100"' : ""} required data-i="${i}" data-k="${k}" value="${x[k]}" aria-label="${l}, Variante ${i + 1}">${jahre(k) ? Standard.nutzungsliste(`nz_${k}_${i}`, `Produktgruppe, Variante ${i + 1}`, x["g" + k]) : ""}</td>`).join("")}</tr>`).join("")
+    + (S.v.length > 2 ? `<tr class="weg"><td></td>${S.v.map((x, i) => `<td><button type="button" class="link" data-weg="${i}">Entfernen</button></td>`).join("")}</tr>` : "");
+  $("neu").hidden = S.v.length >= 4;
+  const pf = ([k, l, u]) => `<div class="f"><label for="p_${k}">${l}</label><div class="in"><input id="p_${k}" type="number" inputmode="decimal" step="any" min="0" ${k === "h" ? 'max="8784"' : ""} required data-p="${k}" value="${S.p[k]}"><span class="u">${u}</span></div></div>`;
+  $("projh").innerHTML = pf(PROJ[0]); $("proj").innerHTML = "";
+  const E1 = Standard.ENERGIE.strom, preis = (k, name, o) => { const r = Standard.regler({ id: "p_" + k, name, einheit: "€/kWh", min: E1.min, max: E1.max, gmin: 0, gmax: 20, schritt: .001, d: 3, hole: () => S.p[k], setze: (x, wahl) => { S.p[k] = x; if (o.neu) o.neu(wahl); run(); }, ...o }); $("proj").append(r.el); return r; };
+  preise = [preis("pStrom", "Strompreis", { wahl: E1.w }), preis("pWaerme", "Wärmepreis", { min: .03, max: .4, wahl: Standard.WAERME, art: () => S.p.tr, neu: x => { if (x) { S.p.tr = x.art; S.p.mw = x.mw; S.p.jWaerme = null; } },
+    text: () => S.p.jWaerme !== null ? "" : `Der Preis steigt wie bei ${{ gas: "Gas", oel: "Heizöl", fern: "Fernwärme", strom: "Strom" }[S.p.tr] || "Gas"}.` })];
+  $("proj").insertAdjacentHTML("beforeend", `<div style="padding-top:10px">${pf(PROJ[3])}</div>`);
+  raten();
+}
+const raten = () => { RG.forEach(r => r.zeige()); preise.forEach(r => r.zeige()); };
+let preise = [];
+// Regler je Kostenart; sie gelten für alle Rechner
+const RG = ["strom", "gas", "oel", "fern", "lohn", "bau", "co2"].map(k => { const r = Standard.regler(Wirtschaft.REGLER(k, "r_" + k)); $("raten").append(r.el); return r; });
+$("nzEb").innerHTML = Standard.nutzungsliste("nzE", "Was wird angeschafft?");
+$("zt").innerHTML = Standard.ZEIT.map(z => `<p><b>${z.T} Jahre, ${z.n}:</b> ${z.t}</p>`).join("");
+$("pt").innerHTML = `<thead><tr><th>Kostenart</th><th>letzte 10 Jahre</th><th>letzte 20 Jahre</th><th>wahrscheinlich</th><th>über Inflation</th></tr></thead><tbody>${Object.values(Standard.TEUER).map(t => `<tr><td>${t.n}</td><td>${fmt(t.r10, 1)} %</td><td>${fmt(t.r20, 1)} %</td><td><b>${fmt(t.wahr, 1)} %</b></td><td>${t.n === "Inflation" ? "–" : fmt(t.wahr - 2, 1)}</td></tr>`).join("")}</tbody>`;
+$("ptn").innerHTML = `Durchschnitt je Jahr bis 2025. Quellen: ${[...new Set(Object.values(Standard.TEUER).map(Standard.quelle))].join("; ")}. Zuletzt geprüft am ${Standard.STAND}. Im Gaspreis der letzten Jahre steckt schon ein CO₂-Preis.`;
+
+let E = [];
+function run() {
+  raten();
+  const falsch = [...document.querySelectorAll("#ein input[type=number],.projf input")].filter(e => !e.validity.valid);
+  $("fehler").textContent = falsch.length ? "Mindestens ein Feld ist leer oder außerhalb des möglichen Bereichs (rot umrandet). Das Ergebnis zeigt den letzten gültigen Stand." : "";
+  einEuro();
+  if (falsch.length) return;
+  E = S.v.map(rechne);
+  const rang = E.map((e, i) => i).sort((a, b) => E[a].summe - E[b].summe), b = E[rang[0]], z = E[rang[1]];
+  const billig = E.map((e, i) => i).sort((a, c) => E[a].kauf - E[c].kauf)[0], B = E[billig];
+  const nm = e => `<b>${esc(e.x.name || "Ohne Namen")}</b>`;
+  $("fazit").innerHTML = Math.round(z.summe - b.summe) === 0 ? `${nm(b)} und ${nm(z)} kosten über ${w.T} Jahre gleich viel: ${eur(b.summe)}.`
+    : `Über ${w.T} Jahre ist ${nm(b)} am günstigsten: ${eur(b.summe)}. Das sind ${eur(z.summe - b.summe)} weniger als bei ${nm(z)}.`;
+  $("fazit2").textContent = `Alle Beträge in Euro von heute, mit ${fmt(w.zins, 1)} % Zins. Umgerechnet auf gleich hohe Jahresbeträge: ${E.map(e => `${e.x.name} ${eur(e.annuitaet)}`).join(", ")}.`;
+  // Balken
+  $("bt").textContent = `Was die Varianten über ${w.T} Jahre kosten`;
+  const pos = e => e.k.slice(0, 6).map((lzk, k) => ({ name: KOST[k], lzk })), ein = e => e.k[6] + e.fest, max = Math.max(1, ...E.map(e => pos(e).reduce((s, p) => s + Math.max(0, p.lzk), 0)));
+  $("balken").innerHTML = E.map((e, i) => `<div><div class="bz"><span>${esc(e.x.name)}</span><b>${eur(e.summe)}</b></div><div class="bar" role="img" aria-label="${esc(e.x.name)}: ${pos(e).filter(p => p.lzk > 0).map(p => `${p.name} ${eur(p.lzk)}`).join(", ")}">${pos(e).map((p, k) => p.lzk > 0 ? `<i style="width:${p.lzk / max * 100}%;background:var(--k${k})" title="${p.name}: ${eur(p.lzk)}"></i>` : "").join("")}</div>${ein(e) ? `<span class="note">Kosten ${eur(e.summe - ein(e))}, davon ab ${e.fest ? "Einnahmen" : "Nutzen"} ${eur(-ein(e))}</span>` : ""}</div>`).join("");
+  $("leg").innerHTML = KOST.slice(0, 6).map((n, k) => E.some(e => e.k[k]) ? `<span><i style="background:var(--k${k})"></i>${n}</span>` : "").join("");
+  // Tabelle
+  const kopf = `<thead><tr><th></th>${E.map(e => `<th>${esc(e.x.name)}</th>`).join("")}</tr></thead>`;
+  const inv = (l, f) => `<tr><td>${l}</td>${E.map(e => `<td>${eur(f(e))}</td>`).join("")}</tr>`;
+  $("tab").innerHTML = kopf + "<tbody>" + inv("Erstinvestition", e => e.kauf) + inv("Ersatzinvestition", e => e.ers) + inv("Restwert", e => -e.rest)
+    + KOST.slice(1).map((n, k) => E.some(e => e.k[k + 1]) ? `<tr><td>${n}</td>${E.map(e => `<td>${eur(e.k[k + 1])}</td>`).join("")}</tr>${k === 1 && E.some(e => e.co2 >= .5) ? `<tr><td>davon steigender CO₂-Preis</td>${E.map(e => `<td>${eur(e.co2)}</td>`).join("")}</tr>` : ""}` : "").join("")
+    + (E.some(e => e.fest) ? inv("Feste Einnahmen", e => e.fest) : "")
+    + `<tr class="sum"><td>Lebenszykluskosten LzK</td>${E.map(e => `<td>${eur(e.summe)}</td>`).join("")}</tr>${E.some(e => e.t) ? `<tr><td>Zur Information: CO₂ in ${w.T} Jahren</td>${E.map(e => `<td>${fmt(e.t, e.t < 100 ? 1 : 0)} t</td>`).join("")}</tr>` : ""}</tbody>`;
+  // Berechnungsfaktoren
+  const tns = [...new Set(E.flatMap(e => e.x.preis2 ? [e.x.tn, e.x.tn2] : [e.x.tn]))].sort((a, c) => a - c), P = E[0].posten, F = (n, ff, nf, pf, bf, u, w = "") => `<tr><td>${n}${w ? `<small>${w}</small>` : ""}</td><td>${fmt(ff, 3)}</td><td>${nf}</td><td>${pf}</td><td><b>${bf}</b> ${u}</td></tr>`;
+  const pr = x => fmt(x, x < 10 ? 3 : 0);
+  $("bf").innerHTML = `<thead><tr><th>Produkt&shy;merkmal Mf</th><th>Finanz&shy;faktor Ff</th><th>Nutzungs&shy;faktor Nf</th><th>Preis&shy;faktor Pf</th><th>Berechnungs&shy;faktor Bf</th></tr></thead><tbody>`
+    + tns.map(tn => { const r = Wirtschaft.ffInvest(w.zins, P[0].j, w.T, tn).ff; return F(`Angebotspreis, rechnerische Nutzungsdauer ${fmt(tn, tn % 1 ? 1 : 0)} Jahre`, r, "1", "1", fmt(r, 3), "€ je €", `1 € Kaufpreis kostet mit Ersatz und Restwert ${fmt(r, 2)} €.`); }).join("")
+    + F("Mittlere elektrische Leistung", P[1].ff, fmt(S.p.h) + " h", pr(S.p.pStrom) + " €/kWh", fmt(P[1].bf), "€/kW", `1 kW, das ${fmt(S.p.h)} Stunden im Jahr läuft, kostet über ${w.T} Jahre ${eur(P[1].bf)}.`) + F("Wärme im Jahr", P[2].ff, "1", pr(S.p.pWaerme) + " €/kWh", fmt(P[2].bf, 3), "€ je kWh/a", `1 kWh Wärme, jedes Jahr gebraucht, kostet zusammen ${fmt(P[2].bf, 2)} €.`)
+    + (KG[S.p.tr] ? F("Steigender CO₂-Preis der Wärme", P[10].ff, "1", "1", fmt(P[10].bf, 3), "€ je kWh/a", `Was 1 kWh Wärme im Jahr mehr kostet, wenn der CO₂-Preis bis 2040 auf ${fmt(w.co2)} € je Tonne steigt.`) : "") + F("Wartung und weitere Kosten im Jahr", P[3].ff, "1", "1", fmt(P[3].bf, 3), "€ je €/a", `1 € Wartung im Jahr kostet zusammen ${fmt(P[3].bf, 2)} €.`) + (E.some(e => e.x.strom) ? F("Strombezug im Jahr", P[7].ff, "1", pr(S.p.pStrom) + " €/kWh", fmt(P[7].bf, 3), "€ je kWh/a") : "") + (E.some(e => e.fest) ? F("Feste Einnahmen im Jahr", P[9].ff, "1", "1", "−" + fmt(P[9].bf, 3), "€ je €/a") : "")
+    + F("Infrastrukturbedarf", 1, "1", pr(S.p.pRaum) + " €/m³", fmt(P[4].bf), "€/m³", "1 m³ Raum für die Anlage wird einmal gebaut, ohne Ersatz und ohne Restwert.") + "</tbody>";
+  $("bfn").textContent = `Betrachtungszeitraum T ${w.T} Jahre, Kalkulationszinssatz i ${fmt(w.zins, 1)} %, Preissteigerungsrate j im Jahr: Strom ${fmt(P[1].j, 1)} %, Wärme ${fmt(P[2].j, 1)} %, Wartung ${fmt(P[3].j, 1)} %, Ersatzinvestition ${fmt(P[0].j, 1)} %.`;
+  // Wann ist der Mehrpreis herein? Vergleich mit der Variante, die am wenigsten kostet beim Kauf; Restwert zählt erst am Ende
+  $("kn").textContent = E.map((e, i) => {
+    if (i === billig) return "";
+    const T = w.T, d = t => (B.verlauf[t] + (t === T ? B.rest : 0)) - (e.verlauf[t] + (t === T ? e.rest : 0));
+    let t = T + 1; while (t > 0 && d(t - 1) >= 0) t--;
+    return t > T ? `${e.x.name} holt seinen höheren Preis gegenüber ${B.x.name} in ${T} Jahren nicht herein${e.summe < B.summe ? ", erst der Restwert am Ende gibt den Ausschlag" : ""}.`
+      : t === 0 ? `${e.x.name} ist von Anfang an nicht teurer als ${B.x.name}.` : `${e.x.name} hat seinen höheren Preis gegenüber ${B.x.name} nach ${t} ${t === 1 ? "Jahr" : "Jahren"} hereingeholt.`;
+  }).filter(Boolean).join(" ") + " Die Linien zeigen alle Kosten bis zum jeweiligen Jahr, in Euro von heute. Am Ende fallen sie um den Restwert.";
+  $("nS").innerHTML = `1 kW, das ${fmt(S.p.h)} Stunden läuft, braucht <b>${fmt(S.p.h)} kWh</b> im Jahr. Nf = ${fmt(S.p.h)} h.`;
+  zeichne(); merken(); verfahren();
+}
+/* ---- Für Experten: dieselben Zahlungen nach anderen Verfahren. Wert je Variante, r = Index der Vergleichsvariante ---- */
+let vfR = -1;   // -1 = Variante mit dem kleinsten Kaufpreis
+const pz = x => fmt(x, 1) + " %", ja = x => { const t = fmt(x, 1); return `${t} ${t === "1,0" ? "Jahr" : "Jahre"}`; };
+const VFG = ["Zählen alle Kosten über den ganzen Zeitraum", "Vergleichen jeden Aufpreis mit seiner Ersparnis", "Einfache Verfahren ohne Preissteigerung"];
+// [Kennung, Name, Gruppe, klein = kleinster Wert gewinnt, Formel, Erklärung, Vorgabe]
+const VF = [
+  ["lzk", "Lebenszykluskosten", 0, 1, "LzK = Σ Mf × Bf", "Alle Kosten im Zeitraum in Euro von heute. Die kleinste Summe gewinnt.", "VDI 4703"],
+  ["ges", "Gesamtkosten", 0, 1, "C = Anschaffung + Σ abgezinste Kosten je Jahr − Restwert", "Barwert aller Kosten mit Ersatz und Restwert. Die Zahl ist hier dieselbe wie bei den Lebenszykluskosten.", "DIN EN 15459-1"],
+  ["kw", "Kapitalwert", 0, 0, "KW = Σ Ersparnis im Jahr t / (1 + i)<sup>t</sup> − Mehrpreis", "Was eine Variante gegenüber der Vergleichsvariante unterm Strich bringt, in Euro von heute. Der größte Wert gewinnt. Unter null lohnt sie sich nicht.", "Kapitalwertmethode nach VDI 6025, DIN EN 17463, öffentliche Haushalte"],
+  ["ann", "Annuität der Kosten", 0, 1, "A = LzK × i / (1 − (1 + i)<sup>−T</sup>)", "Alle Kosten auf gleich hohe Jahresbeträge verteilt. Der kleinste Betrag gewinnt.", "Annuitätsmethode nach VDI 2067 Blatt 1 und VDI 6025"],
+  ["end", "Endwert", 0, 0, "EW = KW × (1 + i)<sup>T</sup>", "Der Kapitalwert, aufgezinst auf das Ende des Zeitraums: so viel Geld wäre dann mehr da. Der größte Wert gewinnt.", "Vermögensendwert, Investitionsrechnung"],
+  ["izf", "Interner Zinsfuß", 1, 0, "Zins, bei dem der Kapitalwert null wird", "Mit so viel Prozent verzinst sich der Aufpreis. Er lohnt sich, wenn der Wert über dem Kalkulationszinssatz liegt.", "Interne Zinsfußmethode nach VDI 6025"],
+  ["mizf", "Modifizierter interner Zinsfuß", 1, 0, "(1 + i) × (1 + KW / Mehrpreis)<sup>1/T</sup> − 1", "Wie der interne Zinsfuß, aber die Ersparnisse werden nur zum Kalkulationszinssatz wieder angelegt. Das ist vorsichtiger und immer eindeutig.", "Modifiziert-interne Zinsfußmethode nach VDI 6025"],
+  ["rate", "Kapitalwertrate", 1, 0, "Kapitalwert / Mehrpreis", "Gewinn je Euro Aufpreis. Hilft, wenn das Geld nicht für alle Maßnahmen reicht.", "Investitionsrechnung"],
+  ["dyn", "Amortisationszeit mit Zins", 1, 1, "Zeit, bis Σ abgezinste Ersparnisse = Mehrpreis", "So lange dauert es, bis der Aufpreis mit Zinsen zurück ist, ohne Restwert. Was danach kommt, zählt nicht mehr.", "Amortisationsmethode nach VDI 6025"],
+  ["kvr", "Kostenvergleich, Kosten im Jahr", 2, 1, "Preis / T<sub>N</sub> + Preis / 2 × i + Kosten im ersten Jahr", "Abschreibung, Zinsen auf das halbe Kapital und laufende Kosten des ersten Jahres. Steigende Preise fehlen.", "Kostenvergleichsrechnung, nur für kleine Vorhaben"],
+  ["stat", "Amortisationszeit ohne Zins", 2, 1, "Mehrpreis / Ersparnis im ersten Jahr", "Die einfachste Faustformel. Zins, Preissteigerung, Ersatz und Restwert fehlen.", "Statische Amortisation"]];
+$("vfA").innerHTML = VF.map(([k, n, , , , , q]) => `<option value="${k}">${n} (${q.split(",")[0].replace(/^.* nach /, "")})</option>`).join(""); $("vfA").value = "kw";
+$("vfB").innerHTML = `<thead><tr><th>In diesem Rechner, VDI 4703</th><th>In anderen Verfahren</th></tr></thead><tbody>${[["Lebenszykluskosten LzK", "Barwert der Kosten, Gesamtkosten, negativer Kapitalwert ohne Einnahmen"], ["Kalkulationszinssatz i", "Kalkulationszinsfuß, Diskontsatz, Mindestverzinsung"], ["Preissteigerungsrate j", "Preisänderungsfaktor r = 1 + j, Änderungsrate"], ["Finanzfaktor Ff für jährliche Kosten", "Preisdynamischer Barwertfaktor"], ["Erstinvestition, Ersatzinvestition, Restwert", "Kapitalgebundene Kosten"], ["Strom und Wärme", "Bedarfsgebundene Kosten, in VDI 6025 verbrauchsgebundene Zahlungen"], ["Wartung, Instandhaltung", "Betriebsgebundene Kosten"], ["Nutzen und feste Einnahmen", "Erlöse, Einzahlungen"], ["Rechnerische Nutzungsdauer T<sub>N</sub>", "Nutzungsdauer, Abschreibungszeit"]].map(z => `<tr><td>${z[0]}</td><td>${z[1]}</td></tr>`).join("")}</tbody>`;
+function verfahren() {
+  if (!$("vf").open) return;
+  const Z = E.map(e => Verfahren.zahlungen(e.posten, w)), a0 = Z.map(z => z.filter(q => q[0] === 0).reduce((s, q) => s + q[1], 0)), i = w.zins, T = w.T, n = E.length, nm = k => esc(E[k].x.name || "Ohne Namen");
+  const ord = E.map((e, k) => k).sort((a, b) => a0[a] - a0[b] || E[a].summe - E[b].summe); if (vfR >= n) vfR = -1; const r = vfR < 0 ? ord[0] : vfR;
+  $("vfR").innerHTML = `<option value="-1">Kleinster Kaufpreis: ${nm(ord[0])}</option>` + E.map((e, k) => `<option value="${k}">${nm(k)}</option>`).join(""); $("vfR").value = vfR;
+  const V = E.map((e, k) => k === r ? null : Verfahren.vergleich(Z[r], Z[k], w));
+  const kvr = e => e.posten.reduce((s, p) => { const a = p.mf * p.nf * p.pf; return s + (p.art === "invest" ? a / p.tn + a / 2 * i / 100 : p.art === "einmal" ? a / T + a / 2 * i / 100 : p.art === "reihe" ? a * p.reihe(1) : a); }, 0);
+  const wert = (k, v) => { const e = E[k], q = V[k]; if (v === "lzk" || v === "ges") return e.summe; if (v === "ann") return e.annuitaet; if (v === "kvr") return kvr(e); if (!q) return v === "kw" || v === "end" ? 0 : null; return v === "izf" ? (q.izf.length === 1 ? q.izf[0] : null) : q[v]; };
+  const text = (k, v) => { const x = wert(k, v), q = V[k]; if (["lzk", "ges", "ann", "kvr", "kw", "end"].includes(v)) return k === r && (v === "kw" || v === "end") ? "Vergleich" : eur(x); if (k === r) return "Vergleich"; if (q.mehr <= .005) return "kein Aufpreis";
+    if (v === "izf") return q.izf.length > 1 ? "nicht eindeutig" : x === null ? "keiner" : pz(x); if (x === null || !isFinite(x)) return v === "dyn" ? `über ${T} Jahre` : v === "stat" ? "nie" : "–"; return v === "mizf" ? pz(x) : v === "rate" ? fmt(x, 2) + " € je €" : ja(x); };
+  // Welche Variante wählt das Verfahren? Lohnt sich kein Aufpreis, bleibt es bei der Vergleichsvariante. Unklar, wenn eine Variante billiger im Kauf ist oder der Zinsfuß nicht eindeutig ist.
+  const wahl = ([v, , g, klein]) => { const K = E.map((e, k) => k), ganz = g === 0 || v === "kvr"; if (!ganz && V.some(q => q && (q.mehr <= .005 || v === "izf" && q.izf.length > 1))) return null;
+    const lohnt = k => ganz || k !== r && wert(k, v) !== null && isFinite(wert(k, v)) && (v === "izf" || v === "mizf" ? wert(k, v) > i : v === "rate" ? wert(k, v) > 0 : wert(k, v) <= T), M = K.filter(lohnt); if (!M.length) return r;
+    return M.reduce((a, b) => { const d = wert(b, v) - wert(a, v); return Math.abs(d) < 1e-9 ? a : (klein ? d < 0 : d > 0) ? b : a; }); };
+  const W = VF.map(wahl), b0 = W[0], ab = VF.filter((f, k) => W[k] !== null && W[k] !== b0 && Math.round(E[W[k]].summe - E[b0].summe) !== 0);
+  const kopf = `<thead><tr><th>Verfahren</th>${E.map((e, k) => `<th>${nm(k)}</th>`).join("")}</tr></thead>`;
+  $("vfT").innerHTML = kopf + "<tbody>" + VFG.map((g, gi) => `<tr class="gr"><th colspan="${n + 1}">${g}</th></tr>` + VF.map((f, z) => f[2] !== gi ? "" : `<tr><td>${f[1]}</td>${E.map((e, k) => `<td${W[z] === k ? ' class="best"' : ""}>${text(k, f[0])}</td>`).join("")}</tr>`).join("")).join("") + "</tbody>";
+  const liste = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " und " + a.at(-1), un = VF.filter((f, k) => W[k] === null).map(f => f[1]);
+  $("vfS").innerHTML = (ab.length ? `Nicht alle Verfahren sind sich einig. Am wenigsten kostet <b>${nm(b0)}</b>. ` + [...new Set(ab.map(f => W[VF.indexOf(f)]))].map(k => `<b>${nm(k)}</b> liegt vorn bei: ${liste(ab.filter(f => W[VF.indexOf(f)] === k).map(f => f[1]))}.`).join(" ") + " Wenn du nur eine Variante bauen kannst, entscheiden Lebenszykluskosten, Kapitalwert oder Annuität."
+    : `Alle Verfahren${un.length ? ", die hier eine Antwort geben," : ""} kommen zum selben Ergebnis: <b>${nm(b0)}</b>.`) + (un.length ? ` Keine Antwort geben hier: ${liste(un)}.` : "");
+  $("vfN").textContent = `Hervorgehoben ist, was das Verfahren wählt. Kapitalwert, Endwert und der zweite Block vergleichen mit „${E[r].x.name}“. Zeitraum ${T} Jahre, Kalkulationszinssatz ${fmt(i, 1)} %, Zahlungen am Jahresende.`;
+  // Schritt für Schritt: lohnt sich der nächste Aufpreis? Entscheidet der Kapitalwert, der Zinsfuß steht daneben
+  let akt = ord[0]; const sch = ord.slice(1).map(k => { const q = Verfahren.vergleich(Z[akt], Z[k], w), gut = q.kw > 0, z = `<tr><td>Von ${nm(akt)} zu ${nm(k)}</td><td>${eur(q.mehr)}</td><td>${eur(q.kw)}</td><td>${q.mehr <= .005 ? "–" : q.izf.length === 1 ? pz(q.izf[0]) : q.izf.length ? "nicht eindeutig" : "keiner"}</td><td>${gut ? "ja" : "nein"}</td></tr>`; if (gut) akt = k; return z; });
+  $("vfI").innerHTML = n > 2 ? `<h3 class="t">Schritt für Schritt: Lohnt sich der nächste Aufpreis?</h3><div class="scroll"><table><thead><tr><th>Schritt</th><th>Aufpreis</th><th>Kapitalwert</th><th>Interner Zinsfuß</th><th>lohnt sich</th></tr></thead><tbody>${sch.join("")}</tbody></table></div><p class="note">So gerechnet landet auch der interne Zinsfuß bei der Variante mit den kleinsten Lebenszykluskosten: ${nm(akt)}.</p>` : "";
+  // Gewähltes Verfahren in seinen eigenen Begriffen
+  const f = VF.find(x => x[0] === $("vfA").value), z = VF.indexOf(f), k = W[z], satz = k === null ? "Dieses Verfahren gibt hier keine eindeutige Antwort. Nimm den Kapitalwert." : ["izf", "mizf", "rate", "dyn", "stat"].includes(f[0]) && k === r ? `Kein Aufpreis lohnt sich nach diesem Verfahren. Es bleibt bei <b>${nm(r)}</b>.` : `Nach diesem Verfahren liegt <b>${nm(k)}</b> vorn${text(k, f[0]) === "Vergleich" ? "" : ": " + text(k, f[0])}.`;
+  let zus = ""; if (f[0] === "ann") { const A = Wirtschaft.annuitaet(i, T), G = [["Kapitalgebundene Kosten", e => e.k[0] + e.k[4]], ["Bedarfsgebundene Kosten", e => e.k[1] + e.k[2]], ["Betriebsgebundene Kosten", e => e.k[3]], ["Sonstige Kosten", e => e.k[5]], ["Erlöse", e => e.k[6] + e.fest]];
+    zus = `<div class="scroll"><table>${kopf.replace("Verfahren", "Annuität im Jahr")}<tbody>${G.filter(g => E.some(e => Math.abs(g[1](e)) > .5)).map(g => `<tr><td>${g[0]}</td>${E.map(e => `<td>${eur(g[1](e) * A)}</td>`).join("")}</tr>`).join("")}<tr class="sum"><td>Annuität der Kosten</td>${E.map(e => `<td>${eur(e.annuitaet)}</td>`).join("")}</tr></tbody></table></div><p class="note">VDI 2067 rechnet Erlöse minus Kosten. Dort steht die Summe deshalb mit umgekehrtem Vorzeichen als Annuität der Jahresgesamtzahlungen.</p>`; }
+  $("vfE").innerHTML = `<p class="er">${satz}${k !== null && k !== b0 && ab.includes(f) ? ` Über den ganzen Zeitraum kostet aber <b>${nm(b0)}</b> am wenigsten, ${eur(E[k].summe - E[b0].summe)} weniger.` : ""}</p><p>${f[5]}</p><p class="formel">${f[4]}</p><p class="note">Üblich nach: ${f[6]}.</p>${zus}`;
+}
+$("vf").addEventListener("toggle", verfahren); $("vfA").addEventListener("change", verfahren); $("vfR").addEventListener("change", e => { vfR = +e.target.value; verfahren(); });
+/* ---- Schritt 1: Was aus 1 Euro wird ---- */
+const ARTEN = [["Strom", "strom", "1 € Strom im Jahr"], ["Gas", "gas", "1 € Gas im Jahr"], ["Heizöl", "oel", "1 € Heizöl im Jahr"], ["Fernwärme", "fern", "1 € Fernwärme im Jahr"], ["Wartung", "lohn", "1 € Wartung im Jahr"], ["Feste Zahlung", null, "1 € im Jahr, der nie steigt"]];
+let art = 0;
+const rate = k => k === null ? 0 : w[k], z2 = x => fmt(x, 2), z3 = x => fmt(x, 3), faktor = p => fmt(1 + p / 100, 4).replace(/0{1,2}$/, "");
+function einEuro() {
+  const i = w.zins, T = w.T;
+  $("arten").innerHTML = ARTEN.map(([n, k], a) => `<button type="button" data-art="${a}" aria-pressed="${a === art}">${n}<b>${z2(Wirtschaft.ffBetrieb(i, rate(k), T))}</b><small>steigt ${fmt(rate(k), 1)} % im Jahr</small></button>`).join("");
+  const j = rate(ARTEN[art][1]), Ff = Wirtschaft.ffBetrieb(i, j, T), Z = []; let su = 0;
+  for (let t = 1; t <= T; t++) { const b = (1 + j / 100) ** (t - 1), h = b / (1 + i / 100) ** t; su += h; Z.push([t, b, h, su]); }
+  $("eS").innerHTML = `${ARTEN[art][2]} kostet über ${T} ${T === 1 ? "Jahr" : "Jahre"} nicht ${fmt(T)} €, sondern <b>${z2(Ff)} €</b> in Euro von heute. Das ist der Finanzfaktor Ff.`;
+  $("eF").innerHTML = Math.abs(i - j) < 1e-9 ? `<b>Ff = T / (1 + i)</b>, weil Zins und Preissteigerung gleich sind<br>Ff = ${T} / ${faktor(i)} = <b>${z3(Ff)}</b>`
+    : `<b>Ff = (1 − ((1 + j) / (1 + i))<sup>T</sup>) / (i − j)</b><br>Ff = (1 − (${faktor(j)} / ${faktor(i)})<sup>${T}</sup>) / (${fmt(i / 100, 4)} − ${fmt(j / 100, 4)}) = <b>${z3(Ff)}</b>`;
+  $("eT").innerHTML = `<thead><tr><th>Jahr</th><th>Betrag</th><th>Wert heute</th><th>Summe</th></tr></thead><tbody>${Z.map(z => `<tr><td>${z[0]}</td><td>${z3(z[1])} €</td><td>${z3(z[2])} €</td><td>${z3(z[3])} €</td></tr>`).join("")}</tbody>`;
+  const s = $("eB"), W = s.clientWidth || 600, H = 200, u = 26, o = 8, hi = Math.max(1, ...Z.map(z => z[1]), ...Z.map(z => z[2])), m = 10 ** Math.floor(Math.log10(hi / 5)), st = [1, 2, 5, 10].map(k => k * m).find(k => k >= hi / 5 - 1e-9), sk = Array.from({ length: Math.floor(hi / st + 1e-9) + 1 }, (_, k) => [k * st, fmt(k * st, k && st < 1 ? 1 : 0) + " €"]), l = Math.max(44, 14 + 7 * Math.max(...sk.map(q => q[1].length))), Y = x => o + (1 - x / hi) * (H - o - u), br = (W - l - 10) / T, d = Math.min(26, br * .74);
+  let h = sk.map(([x, n]) => `<line x1="${l}" x2="${W}" y1="${Y(x)}" y2="${Y(x)}" stroke="var(--grid)"/><text x="${l - 6}" y="${Y(x) + 4}" text-anchor="end">${n}</text>`).join("");
+  const sch = T > 40 ? 10 : T > 12 ? 5 : T > 6 ? 2 : 1;
+  Z.forEach(([t, b, x]) => { const c = l + br * (t - .5); h += `<rect x="${c - d / 2}" y="${Y(x)}" width="${d}" height="${Math.max(0, H - u - Y(x))}" fill="var(--acc)"/><rect x="${c - d / 2}" y="${Y(b)}" width="${d}" height="${Math.max(0, H - u - Y(b))}" fill="none" stroke="var(--muted)"/>`; if (t === 1 || t % sch === 0) h += `<text x="${c}" y="${H - 8}" text-anchor="middle">${t === 1 ? "Jahr 1" : t}</text>`; });
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.innerHTML = h; s.setAttribute("aria-label", `Betrag je Jahr und sein Wert heute, Summe ${z2(Ff)} Euro`);
+  // 1 Euro für die Anschaffung
+  if ($("tnE").validity.valid) {
+    const tn = zahl($("tnE").value), ji = w.bau, F = Wirtschaft.ffInvest(i, ji, T, tn), Zl = (n, t, f, x) => `<tr><td>${n}<small>${t}</small></td><td>${f}</td><td>${x}</td></tr>`;
+    const letzter = F.n * tn, rest = letzter + tn - T;
+    $("iT").innerHTML = `<thead><tr><th>Was passiert</th><th>Rechnung</th><th>Euro von heute</th></tr></thead><tbody>` + Zl("Erstinvestition Af<sub>0</sub>", "Kauf heute, zählt voll.", "", "1,000 €")
+      + F.af.slice(1).map((x, k) => Zl(`Ersatzinvestition Af<sub>${k + 1}</sub>`, `Neukauf nach ${fmt((k + 1) * tn)} Jahren. Der Preis ist bis dahin auf ${z2((1 + ji / 100) ** ((k + 1) * tn))} € gestiegen, abgezinst auf heute.`, `(${faktor(ji)} / ${faktor(i)})<sup>${fmt((k + 1) * tn)}</sup>`, z3(x) + " €")).join("")
+      + Zl("Restwert Rf", rest > 0 ? `Am Ende sind noch ${fmt(rest)} von ${fmt(tn)} Jahren Nutzung übrig. Dieser Anteil am letzten Kaufpreis wird abgezogen.` : "Die Anlage ist am Ende genau aufgebraucht. Es bleibt nichts übrig.", rest > 0 ? `${z2((1 + ji / 100) ** letzter)} × ${fmt(rest)}/${fmt(tn)} / ${faktor(i)}<sup>${T}</sup>` : "", (rest > 0 ? "−" : "") + z3(F.rf) + " €")
+      + `<tr class="sum"><td>Finanzfaktor Ff</td><td>Af<sub>0</sub>${F.n ? " + Af" : ""} − Rf</td><td>${z3(F.ff)} €</td></tr></tbody>`;
+    $("iS").innerHTML = `1 € Kaufpreis kostet über ${T} Jahre also <b>${z2(F.ff)} €</b>, wenn die Anlage ${fmt(tn)} Jahre hält.`;
+  }
+}
+{ const f = Wirtschaft.ffBetrieb(5.5, 4, 30), g = Wirtschaft.ffBetrieb(5.5, 2, 30), k = Wirtschaft.ffInvest(5.5, 2, 30, 20).ff;
+  $("probe").innerHTML = `Anhang A rechnet mit T = 30 Jahren, i = 5,5 %, Preissteigerung 2 %, beim Strom 4 %, und T<sub>N</sub> = 20 Jahren. Dieser Rechner kommt damit auf Ff = ${fmt(f, 2)} für Strom (Richtlinie: 23), ${fmt(g, 2)} für jährliche Leistungen (18) und ${fmt(k, 2)} für die Investition (1,36). Mit 3.250 Stunden und 0,16 € je kWh ist der Berechnungsfaktor 23 × 3.250 × 0,16 = <b>${fmt(23 * 3250 * .16)} € je kW</b>.`; }
+$("arten").addEventListener("click", e => { const b = e.target.closest("[data-art]"); if (!b) return; art = +b.dataset.art; einEuro(); $("arten").children[art].focus(); });
+$("tnE").addEventListener("input", () => { const g = Standard.nutzung($("nzE").value); if (g && g.jahre !== zahl($("tnE").value)) { $("nzE").value = ""; $("nzT").textContent = ""; } einEuro(); });
+$("nzE").addEventListener("change", () => { const g = Standard.nutzung($("nzE").value); $("nzT").textContent = g ? `${g.n}: ${g.jahre} ${g.jahre === 1 ? "Jahr" : "Jahre"}. Quelle: ${g.q}.` : ""; if (g) { $("tnE").value = g.jahre; einEuro(); } });
+function zeichne() {
+  if (!E.length) return;
+  const s = $("kurve"), W = s.clientWidth || 700, H = 320, r = W < 560 ? 14 : 170, o = 14, u = 34, T = w.T;
+  const alle = E.flatMap(e => e.verlauf), hi = Math.max(1, ...alle), lo = Math.min(0, ...alle), roh = (hi - lo) / 5, m = 10 ** Math.floor(Math.log10(roh)), st = [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= roh);
+  const y1 = Math.ceil(hi / st) * st, y0 = Math.floor(lo / st) * st, yt = x => Math.abs(y1) >= 20000 || y0 < -20000 ? fmt(x / 1000) + " T€" : fmt(x) + " €", l = Math.max(62, 14 + 7 * Math.max(yt(y0).length, yt(y1).length)), X = t => l + t / T * (W - l - r), Y = x => o + (y1 - x) / (y1 - y0) * (H - o - u);
+  let h = "";
+  { const q = st / (/^2(0|\.0)*$/.test(String(+(st).toPrecision(6)).replace(/^0\.0*/, "")) ? 4 : 5); for (let v = y0 + q; v < y1 - q / 2; v += q) h += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width=".7" opacity=".55"/>`; }
+  for (let x = y0; x <= y1 + st / 2; x += st) h += `<line x1="${l}" x2="${W - r}" y1="${Y(x)}" y2="${Y(x)}" stroke="var(--grid)"/><text x="${l - 8}" y="${Y(x) + 4}" text-anchor="end">${yt(x)}</text>`;
+  const ts = [1, 2, 5, 10, 20, 40].find(k => k * (W - l - r) / T >= 44) || T; for (let t = 0; t <= T; t += ts) h += `<text x="${X(t)}" y="${H - 12}" text-anchor="middle">${t ? t : "heute"}</text>`;
+  const zeilen = E.map((e, i) => ({ i, y: Y(e.verlauf[T]) })).sort((a, b) => a.y - b.y); zeilen.forEach((z, k) => { if (k) z.y = Math.max(z.y, zeilen[k - 1].y + 17); });
+  const zuviel = zeilen.at(-1).y - (H - u); if (zuviel > 0) zeilen.forEach(z => z.y -= zuviel);
+  E.forEach((e, i) => { h += `<polyline fill="none" stroke="var(--v${i})" stroke-width="2.5" stroke-linejoin="round" points="${e.verlauf.map((x, t) => X(t) + "," + Y(x)).join(" ")}"/>`; });
+  if (r > 100) zeilen.forEach(z => { const n = E[z.i].x.name; h += `<text class="nm" x="${W - r + 8}" y="${z.y + 4}" style="fill:var(--v${z.i})">${esc(n.length > 21 ? n.slice(0, 20) + "…" : n)}</text>`; });
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.innerHTML = h; s.setAttribute("aria-label", `Kosten bis zum jeweiligen Jahr. Nach ${T} Jahren: ${E.map(e => `${e.x.name} ${eur(e.summe)}`).join(", ")}`);
+}
+const merken = () => { if (window.Profil) Profil.merken("lzk", S); };
+function gueltig(x) {   // Werte aus Speicher oder Übergabe nur mit sinnvollen Zahlen übernehmen
+  const n = (a, d, lo = 0, hi = 1e9) => typeof a === "number" && isFinite(a) && a >= lo && a <= hi ? a : d, D = NEU(), p = x.p || {};
+  D.v = (x.v || []).slice(0, 4).map((y, i) => ({ name: String(y.name || `Variante ${i + 1}`).slice(0, 40), preis: n(y.preis, 0), tn: n(y.tn, 20, 1, 100), kw: n(y.kw, 0), waerme: n(y.waerme, 0), wartung: n(y.wartung, 0), raum: n(y.raum, 0), sonst: n(y.sonst, 0), nutzen: n(y.nutzen, 0),
+    strom: n(y.strom, 0), preis2: n(y.preis2, 0), tn2: n(y.tn2, 10, 1, 100), fest: n(y.fest, 0), gtn: Standard.nutzung(y.gtn) ? y.gtn : "", gtn2: Standard.nutzung(y.gtn2) ? y.gtn2 : "" }));
+  if (!D.v.length) return NEU();
+  if (D.v.length === 1) D.v.push(v("Vergleich", 0, 20, 0, 0, 0, 0));
+  PROJ.forEach(([k]) => { D.p[k] = n(p[k], D.p[k], 0, k === "h" ? 8784 : 1e6); }); RATE.forEach(([k]) => { D.p[k] = n(p[k], null, -10, 30); }); D.p.tr = p.tr === null ? null : ["gas", "oel", "fern", "strom"].includes(p.tr) ? p.tr : "gas"; D.p.mw = p.mw === 1.19 ? 1.19 : 1;
+  return D;
+}
+$("mehr").addEventListener("click", () => { mehr = true; eingaben(); $("strom_0").focus(); });
+$("bsp").innerHTML = Object.keys(BSP).map(k => `<button type="button" data-b="${k}">${k}</button>`).join("");
+$("bsp").addEventListener("click", e => { const k = e.target.dataset.b; if (!k) return; S = gueltig({ p: { ...BSP[k].p, mw: BSP[k].p.pStrom > .3 ? 1.19 : 1 }, v: BSP[k].v }); $("herkunft").hidden = true; eingaben(); run(); });
+document.addEventListener("input", e => {
+  const d = e.target.dataset, x = zahl(e.target.value);
+  if (d.k === "name") S.v[d.i].name = e.target.value; else if (d.k) { if (e.target.validity.valid) { S.v[d.i][d.k] = x; const g = Standard.nutzung(S.v[d.i]["g" + d.k]); if (g && g.jahre !== x) { S.v[d.i]["g" + d.k] = ""; $(`nz_${d.k}_${d.i}`).value = ""; } } }
+  else if (d.p) { if (e.target.validity.valid) S.p[d.p] = x; } else return;
+  run();
+});
+$("ein").addEventListener("change", e => { const m = /^nz_(tn2?)_(\d)$/.exec(e.target.id); if (!m) return; const g = Standard.nutzung(e.target.value); S.v[m[2]]["g" + m[1]] = g ? g.n : ""; if (g) { S.v[m[2]][m[1]] = g.jahre; $(`${m[1]}_${m[2]}`).value = g.jahre; } run(); });
+$("ein").addEventListener("click", e => { const i = e.target.dataset.weg; if (i === undefined) return; S.v.splice(+i, 1); eingaben(); run(); });
+$("neu").addEventListener("click", () => { S.v.push({ ...S.v.at(-1), name: `Variante ${S.v.length + 1}` }); eingaben(); run(); $("n_" + (S.v.length - 1)).select(); });
+
+const alt = window.Profil && Profil.laden("lzk"); if (alt && alt.eigene) S = gueltig(alt.eigene);
+const ueb = Wirtschaft.uebergabe();
+if (ueb) { S = gueltig({ p: { ...S.p, tr: null, ...ueb.projekt }, v: ueb.varianten }); $("herkunft").hidden = false; $("herkunft").textContent = `Werte übernommen aus: ${String(ueb.quelle).slice(0, 60)}. Du kannst sie hier ändern. Die Preissteigerungen gelten wie dort, bis du oben einen Regler bewegst.`; }
+eingaben();
+w = Wirtschaft.an(document.querySelector(".col-more"), x => { if (["strom", "gas", "oel", "fern", "lohn", "bau"].some(k => x[k] !== w[k])) RATE.forEach(([k]) => { S.p[k] = null; }); w = x; run(); }, { zeit: true, energie: [] });
+{ const d = document.querySelector(".col-more .wirt"); d.open = true; d.querySelector("summary").textContent = "Zeitraum, Zins, Inflation"; $("genau").before(d); }
+if (window.Profil) Profil.leiste($("profil"), { onEin: merken });
+run();
+let br = 0; const ro = new ResizeObserver(() => { const n = $("kurve").clientWidth; if (n !== br) { br = n; zeichne(); } }); ro.observe($("kurve"));
+let bE = 0; new ResizeObserver(() => { const n = $("eB").clientWidth; if (n !== bE) { bE = n; einEuro(); } }).observe($("eB"));
+if (ueb) requestAnimationFrame(() => $("s5").scrollIntoView());
+}
+</script>
+<script src="../info.js"></script>
+<script src="../tools-buchlinks.js"></script>
+<script id="druck-js">(() => {
+  let alt = null, zu = [];
+  addEventListener("beforeprint", () => {
+    const r = document.documentElement; alt = r.getAttribute("data-theme"); r.setAttribute("data-theme", "light");
+    zu = [...document.querySelectorAll("details:not([open])")].filter(d => d.querySelector("input,select") && !d.closest("#quellen,#fragen")); zu.forEach(d => d.open = true);
+    if (!document.querySelector(".druckkopf")) { const k = document.createElement("div"); k.className = "druckkopf";
+      k.textContent = `${document.title} · Ausdruck vom ${new Date().toLocaleDateString("de-DE")} · ${location.href.split("#")[0]}`; document.body.prepend(k); }
+  });
+  // Steuerrechner: jeden Rechner-Teil einzeln drucken
+  document.querySelectorAll("section.block[id]").forEach(sec => { const h = sec.querySelector("h2"); if (!h || !sec.querySelector(".calc, form")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "teil-druck"; b.textContent = "Diesen Teil drucken";
+    b.onclick = () => { document.body.classList.add("druck-teil"); sec.classList.add("druck-dieser"); print(); }; h.after(b); });
+  addEventListener("afterprint", () => { document.body.classList.remove("druck-teil"); document.querySelectorAll(".druck-dieser").forEach(e => e.classList.remove("druck-dieser")); const r = document.documentElement; alt === null ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", alt); zu.forEach(d => d.open = false); });
+})();</script>
+</body></html>
